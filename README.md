@@ -11,6 +11,12 @@ This repository contains the **bot** (the only way to post a listing), the
 - Website: https://almasu.vercel.app
 - Bot: [@almasu_ex_bot](https://t.me/almasu_ex_bot)
 - Stack: Python + aiogram 3, Supabase (PostgreSQL + file storage)
+- Code: https://github.com/noko31909-crypto/ALMASU (moved from Quantelteam/SilkRoad)
+
+**Deploys are automatic.** Both Vercel projects are connected to this repository:
+a merge into `main` deploys the website (`silkroad-exchange`, root `site/`) and the
+bot (`silkroad-bot`, root `bot/`). Other branches get preview deployments.
+`scripts/deploy-vercel.sh` still works for a manual deploy.
 
 ## What the bot does
 
@@ -84,7 +90,7 @@ The bot runs on Vercel as a webhook (project `silkroad-bot`, https://silkroad-bo
   because each message may run in a fresh process.
 - Environment variables on the Vercel project: `BOT_TOKEN`, `SUPABASE_URL`,
   `SUPABASE_SERVICE_KEY`, `SITE_URL`, `WEBHOOK_SECRET`, optional `ADMIN_IDS`.
-- Deploy: `scripts/deploy-vercel.sh bot`. After the first deploy, or a domain
+- Deploy: automatic on merge into `main` (or `scripts/deploy-vercel.sh bot`). After the first deploy, or a domain
   change, register the webhook once:
   `curl -H "X-Setup-Secret: <WEBHOOK_SECRET>" https://silkroad-bot.vercel.app/api/setup`
   Add `?check` to only read the webhook status (pending updates, last error);
