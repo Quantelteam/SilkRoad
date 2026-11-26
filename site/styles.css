@@ -1347,19 +1347,22 @@ a.band-link:hover { text-decoration: underline; }
 /* ---- Phones: a compact header and a tighter first screen ---------------- */
 @media (max-width: 719px) {
   .topbar { flex-wrap: nowrap; flex-direction: column; align-items: stretch; gap: 4px; padding: 12px 0 8px; }
+  /* The three links share the row in equal thirds, so none hides off the edge;
+     long Russian and Kazakh names wrap onto a second line inside their tab. */
   .nav-links {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    scrollbar-width: none;
-    margin: 0 calc(-1 * var(--gutter));
-    padding: 0 var(--gutter);
-    -webkit-mask-image: linear-gradient(to right, #000 85%, transparent);
-    mask-image: linear-gradient(to right, #000 85%, transparent);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(min-content, 1fr));
+    gap: 4px;
   }
-  .nav-links::-webkit-scrollbar { display: none; }
-  .nav-links a { min-height: 40px; padding: 0 12px; white-space: nowrap; }
-  .nav-links li:first-child a { margin-left: -12px; }
-  .nav-links a[aria-current='page'] { margin-left: 0; }
+  .nav-links a {
+    justify-content: center;
+    width: 100%;
+    min-height: 44px;
+    padding: 4px 6px;
+    text-align: center;
+    line-height: 1.2;
+    font-size: 0.9375rem;
+  }
   .landing-hero { padding: 20px 0 32px; }
   .eyebrow { margin-bottom: 12px; font-size: 0.75rem; }
   .landing-hero .hero-sub { font-size: var(--step-0); }
@@ -1438,3 +1441,32 @@ a.band-link:hover { text-decoration: underline; }
 }
 :root:lang(ru) .footer .quattuor .footer-credit,
 :root:lang(kk) .footer .quattuor .footer-credit { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+
+/* ---- Phones and tablets: touch sizes ------------------------------------ */
+
+/* Fingers, not a mouse: language buttons, the bot link and the "all listings"
+   links get a full tap height. */
+@media (pointer: coarse) {
+  .lang-btn { min-width: 40px; min-height: 40px; }
+  .band-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .part-name a { display: inline-block; padding: 6px 0; }
+}
+
+/* iPhone and iPad zoom the page into any field under 16px when it's tapped. */
+@media (max-width: 719px), (pointer: coarse) {
+  input, select, textarea { font-size: 16px; }
+}
+
+@media (max-width: 719px) {
+  /* Long team names wrap instead of pushing the check mark off the card. */
+  .card-meta .team { white-space: normal; overflow-wrap: anywhere; }
+  .part-sku { overflow-wrap: anywhere; }
+  .part-count { white-space: normal; text-align: end; }
+}
+
+/* The narrowest phones (320 px): a smaller wordmark keeps KZ / RU / EN on its row. */
+@media (max-width: 359px) {
+  .wordmark { gap: 8px; font-size: 1.0625rem; letter-spacing: 0.08em; }
+  .wordmark-logo { width: 32px; height: 32px; border-radius: 8px; }
+  .nav-links a { padding: 4px 3px; font-size: 0.875rem; }
+}
