@@ -1,25 +1,26 @@
 /* Almasu
-   Aluminum plate, blue-grey ink, Yasawi-dome turquoise, saffron for the have/want swap.
+   The team's logo sets the colours: night navy, signal blue, red-orange for the have/want
+   swap, and white. (--tile is the blue, --saffron the red-orange: names kept from the first palette.)
    The perforated plate in the header is the one decorative element; the rest stays plain. */
 
 :root {
   color-scheme: light;
-  --plate: #e9edf0;
-  --plate-hole: #c3ccd3;
-  --bg: #f6f8f9;
+  --plate: #e7ecf6;
+  --plate-hole: #c3cde0;
+  --bg: #f5f7fb;
   --surface: #ffffff;
-  --ink: #16212b;
-  --ink-2: #4a5866;
-  --line: #d5dce1;
-  --tile: #0e6e77;
+  --ink: #0a1633;
+  --ink-2: #4b5876;
+  --line: #d3dbea;
+  --tile: #0062e8;
   --tile-ink: #ffffff;
-  --tile-soft: #ddf0f1;
-  --saffron: #f2b233;
-  --saffron-ink: #16212b;
+  --tile-soft: #e1ecff;
+  --saffron: #ff5a3c;
+  --saffron-ink: #0a1633;
   --free: #2e7a3c;
   --free-soft: #ddefe0;
-  --focus: #0e6e77;
-  --backdrop: rgb(10 16 20 / 0.55);
+  --focus: #0062e8;
+  --backdrop: rgb(2 13 43 / 0.55);
 
   --font-body: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Michroma', 'Exo 2', system-ui, sans-serif;
@@ -45,37 +46,37 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
     color-scheme: dark;
-    --plate: #18232b;
-    --plate-hole: #0b1217;
-    --bg: #0f171d;
-    --surface: #17222a;
-    --ink: #e6ecef;
-    --ink-2: #a3b1bb;
-    --line: #2b3944;
-    --tile: #5cc6ce;
-    --tile-ink: #0b1a1d;
-    --tile-soft: #12363a;
+    --plate: #0b1a3d;
+    --plate-hole: #04102b;
+    --bg: #020d2b;
+    --surface: #0c1938;
+    --ink: #eef2fa;
+    --ink-2: #a6b2cc;
+    --line: #1e2f58;
+    --tile: #4c9dff;
+    --tile-ink: #021033;
+    --tile-soft: #0c2a5c;
     --free: #6cc27a;
     --free-soft: #173022;
-    --focus: #5cc6ce;
+    --focus: #4c9dff;
     --backdrop: rgb(0 0 0 / 0.7);
   }
 }
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --plate: #18232b;
-  --plate-hole: #0b1217;
-  --bg: #0f171d;
-  --surface: #17222a;
-  --ink: #e6ecef;
-  --ink-2: #a3b1bb;
-  --line: #2b3944;
-  --tile: #5cc6ce;
-  --tile-ink: #0b1a1d;
-  --tile-soft: #12363a;
+  --plate: #0b1a3d;
+  --plate-hole: #04102b;
+  --bg: #020d2b;
+  --surface: #0c1938;
+  --ink: #eef2fa;
+  --ink-2: #a6b2cc;
+  --line: #1e2f58;
+  --tile: #4c9dff;
+  --tile-ink: #021033;
+  --tile-soft: #0c2a5c;
   --free: #6cc27a;
   --free-soft: #173022;
-  --focus: #5cc6ce;
+  --focus: #4c9dff;
   --backdrop: rgb(0 0 0 / 0.7);
 }
 
@@ -170,6 +171,9 @@ a:hover { text-decoration-thickness: 2px; }
 }
 
 .wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
   font-family: var(--font-latin);
   font-weight: 400;
   font-size: var(--step-1);
@@ -178,6 +182,13 @@ a:hover { text-decoration-thickness: 2px; }
   color: var(--ink);
   text-decoration: none;
   padding: 6px 0;
+}
+/* The team's logo on its own navy tile, so it reads on the light plate and the dark one. */
+.wordmark-logo {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
 }
 
 .nav-links {
@@ -260,13 +271,13 @@ a:hover { text-decoration-thickness: 2px; }
   padding: 0 12px;
   border: 0;
   border-radius: 999px;
-  background: rgb(15 23 29 / 0.72);
+  background: rgb(2 13 43 / 0.72);
   color: #fff;
   font-size: 0.8125rem;
   font-weight: 600;
   cursor: pointer;
 }
-.intro-btn:hover { background: rgb(15 23 29 / 0.9); }
+.intro-btn:hover { background: rgb(2 13 43 / 0.9); }
 
 /* Narrow screens: a button under the search opens the intro in a dialog. */
 .intro-open {
@@ -663,7 +674,7 @@ select {
   bottom: 8px;
   padding: 2px 8px;
   border-radius: 999px;
-  background: rgb(22 33 43 / 0.72);
+  background: rgb(10 22 51 / 0.72);
   color: #fff;
   font-size: 0.75rem;
 }
