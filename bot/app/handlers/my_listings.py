@@ -48,12 +48,14 @@ async def _send_listing(message: Message, listing_id: int, tg_id: int, lang: str
 # --- close -----------------------------------------------------------------
 
 @router.callback_query(F.data.startswith("close:"))
-async def close_listing(call: CallbackQuery, lang: str) -> None:
+async def close_listing(call: CallbackQuery, bot: Bot, lang: str) -> None:
     listing_id = int(call.data.split(":")[1])
     listing = await db.update_listing(listing_id, call.from_user.id, {"status": "closed"})
     if listing is None:
         await call.answer(t("not_yours", lang), show_alert=True)
         return
+    from app.handlers.community import remove_post
+    await remove_post(bot, listing)
     await call.message.edit_text(t("listing_closed", lang, id=listing_id))
     await call.answer()
 

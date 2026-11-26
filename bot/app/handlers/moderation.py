@@ -204,7 +204,7 @@ async def delete_command(message: Message, command: CommandObject, lang: str) ->
 
 
 @router.callback_query(F.data.startswith("dl:"))
-async def delete_button(call: CallbackQuery, lang: str) -> None:
+async def delete_button(call: CallbackQuery, bot: Bot, lang: str) -> None:
     # Anyone can forge a callback: check it comes from an admin.
     if call.from_user.id not in await db.moderator_ids():
         await call.answer(t("mods_only", lang), show_alert=True)
@@ -228,6 +228,9 @@ async def delete_button(call: CallbackQuery, lang: str) -> None:
         await call.answer()
         return
     removed = await db.delete_listing(listing_id)
+    if removed:
+        from app.handlers.community import remove_post
+        await remove_post(bot, removed)
     await call.message.edit_reply_markup(reply_markup=None)
     key = "del_done" if removed else "del_not_found"
     await call.message.answer(t(key, lang, id=listing_id))

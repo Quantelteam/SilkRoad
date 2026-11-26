@@ -1,12 +1,15 @@
-from aiogram import Router
+from aiogram import F, Router
 
-from app.handlers import common, listing_create, moderation, my_listings, parts_picker, registration
+from app.handlers import common, community, listing_create, moderation, my_listings, parts_picker, registration
 
 
 def build_router() -> Router:
-    """Commands first so they work inside any step, catch-all last."""
-    router = Router()
-    router.include_routers(
+    """Groups get the community router only. In private chats: commands first so
+    they work inside any step, catch-all last."""
+    private = Router()
+    private.message.filter(F.chat.type == "private")
+    private.callback_query.filter(F.message.chat.type == "private")
+    private.include_routers(
         moderation.router,
         registration.router,
         common.commands,
@@ -15,4 +18,6 @@ def build_router() -> Router:
         parts_picker.router,
         common.fallback,
     )
+    router = Router()
+    router.include_routers(community.router, private)
     return router

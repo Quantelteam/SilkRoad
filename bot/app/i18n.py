@@ -481,6 +481,28 @@ _TEXTS: dict[str, dict[str, str]] = {
     "btn_delete_yes": {"en": "🗑 Yes, remove", "ru": "🗑 Да, удалить", "kk": "🗑 Иә, өшіру"},
     "btn_keep": {"en": "Keep it", "ru": "Оставить", "kk": "Қалдыру"},
 
+    # --- community group (posts go out in the group's language, Russian) -------
+    "community_new": {
+        "en": "🆕 New on Almasu", "ru": "🆕 Новое на Almasu", "kk": "🆕 Almasu-да жаңа",
+    },
+    "community_btn_site": {"en": "🌐 Open", "ru": "🌐 Открыть", "kk": "🌐 Ашу"},
+    "community_btn_bot": {"en": "➕ Post yours", "ru": "➕ Разместить своё", "kk": "➕ Өзіңдікін жариялау"},
+    "community_on": {
+        "en": "Done: new Almasu listings will be posted in this topic of {chat}. Send /nothere to stop.",
+        "ru": "Готово: новые объявления Almasu будут появляться в этой теме {chat}. Чтобы остановить, отправьте /nothere.",
+        "kk": "Дайын: Almasu-дың жаңа хабарландырулары {chat} тобының осы тақырыбында шығады. Тоқтату үшін /nothere жіберіңіз.",
+    },
+    "community_off": {
+        "en": "Stopped: Almasu no longer posts here.",
+        "ru": "Остановлено: Almasu больше не публикует сюда.",
+        "kk": "Тоқтатылды: Almasu енді мұнда жарияламайды.",
+    },
+    "community_go_private": {
+        "en": "I work in private messages: {link}",
+        "ru": "Я работаю в личных сообщениях: {link}",
+        "kk": "Мен жеке хабарламада жұмыс істеймін: {link}",
+    },
+
     # --- listing labels and rendering (texts.py) ------------------------------
     "type_trade": {"en": "🔄 Trade", "ru": "🔄 Обмен", "kk": "🔄 Айырбастау"},
     "type_sell": {"en": "💰 For sale", "ru": "💰 Продажа", "kk": "💰 Сату"},

@@ -241,6 +241,11 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
         await notify_new_listing(bot, full, call.from_user)
     except Exception:
         logging.exception("could not tell admins about listing %s", listing["id"])
+    try:  # and the community group's topic, if an admin has chosen one with /here
+        from app.handlers.community import post_listing
+        await post_listing(bot, full, user.get("team"), call.from_user.username)
+    except Exception:
+        logging.exception("could not post listing %s to the community", listing["id"])
 
     shown = format_listing(full, lang)
     await call.message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))

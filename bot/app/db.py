@@ -326,6 +326,33 @@ async def delete_listing(listing_id: int) -> dict | None:
     return await asyncio.to_thread(run)
 
 
+async def get_setting(key: str):
+    def run():
+        res = _client.table("bot_settings").select("value").eq("key", key).limit(1).execute()
+        return res.data[0]["value"] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
+async def set_setting(key: str, value) -> None:
+    now = datetime.now(timezone.utc).isoformat()
+
+    def run():
+        if value is None:
+            _client.table("bot_settings").delete().eq("key", key).execute()
+        else:
+            _client.table("bot_settings").upsert({"key": key, "value": value, "updated_at": now}).execute()
+
+    await asyncio.to_thread(run)
+
+
+async def set_community_post(listing_id: int, post: dict | None) -> None:
+    def run():
+        _client.table("listings").update({"community_post": post}).eq("id", listing_id).execute()
+
+    await asyncio.to_thread(run)
+
+
 # --- photos ----------------------------------------------------------------
 
 async def upload_photo(image: bytes) -> str:
