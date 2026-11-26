@@ -132,3 +132,16 @@ def edit_menu_kb(listing: dict, lang: str) -> InlineKeyboardMarkup:
     rows.append([(t("btn_field_photos", lang), f"ef:photos:{listing_id}")])
     rows.append([(t("btn_back", lang), f"ef:back:{listing_id}")])
     return inline(rows)
+
+
+def delete_listing_kb(listing_id: int, lang: str) -> InlineKeyboardMarkup:
+    return inline([[(t("btn_delete", lang), f"dl:ask:{listing_id}")]])
+
+
+def confirm_delete_kb(listing_id: int, lang: str) -> InlineKeyboardMarkup:
+    return inline([[(t("btn_delete_yes", lang), f"dl:yes:{listing_id}"), (t("btn_keep", lang), "dl:no:0")]])
+
+
+def pick_listing_kb(listing_ids: list[int], lang: str) -> InlineKeyboardMarkup:
+    return inline([[(f"{t('btn_delete', lang)} #{i}", f"dl:ask:{i}") for i in listing_ids[k:k + 2]]
+                   for k in range(0, len(listing_ids), 2)])

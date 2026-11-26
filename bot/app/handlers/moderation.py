@@ -13,7 +13,9 @@ from aiogram.types import CallbackQuery, Message
 
 from app import db
 from app.i18n import DEFAULT_LANG, t
-from app.keyboards import main_menu, moderation_kb, verify_team_kb
+from app.keyboards import (confirm_delete_kb, delete_listing_kb, main_menu, moderation_kb, pick_listing_kb,
+                           verify_team_kb)
+from app.texts import format_listing
 
 router = Router()
 
@@ -160,3 +162,73 @@ async def verify_command(message: Message, command: CommandObject, lang: str) ->
     team = await db.set_team_checked(team["id"], on, message.from_user.id)
     key = "verified_line" if on else "verification_removed"
     await message.answer(t(key, lang, team=team_label(team)))
+
+
+# ---- Removing listings ------------------------------------------------------
+# Admins get every new listing with a Remove button, and /del lists the newest
+# ones (or /del 17 goes straight to #17). Removing asks once more, then deletes
+# the listing and its uploaded photos for good.
+
+async def notify_new_listing(bot: Bot, listing: dict, tg_user) -> None:
+    who = escape(tg_user.full_name or "")
+    if tg_user.username:
+        who += f" @{escape(tg_user.username)}"
+    for moderator_id, lang in await _moderators_with_lang():
+        text = f"{t('new_listing_admin', lang, who=who)}\n\n{format_listing(listing, lang)}"
+        try:
+            await bot.send_message(moderator_id, text, reply_markup=delete_listing_kb(listing["id"], lang))
+        except Exception:
+            logging.warning("could not notify moderator %s about listing %s", moderator_id, listing["id"])
+
+
+@router.message(Command("del"))
+async def delete_command(message: Message, command: CommandObject, lang: str) -> None:
+    if message.from_user.id not in await db.moderator_ids():
+        return  # not an admin: behave like an unknown command
+    arg = (command.args or "").strip().lstrip("#")
+    if arg.isdigit():
+        listing = await db.get_listing(int(arg))
+        if listing is None:
+            await message.answer(t("del_not_found", lang, id=int(arg)))
+            return
+        await message.answer(f"{t('del_confirm', lang)}\n\n{format_listing(listing, lang)}",
+                             reply_markup=confirm_delete_kb(listing["id"], lang))
+        return
+    listings = await db.recent_listings(10)
+    if not listings:
+        await message.answer(t("del_none", lang))
+        return
+    shown = "\n\n".join(format_listing(listing, lang) for listing in listings)
+    await message.answer(f"{t('del_pick', lang)}\n\n{shown}",
+                         reply_markup=pick_listing_kb([listing["id"] for listing in listings], lang))
+
+
+@router.callback_query(F.data.startswith("dl:"))
+async def delete_button(call: CallbackQuery, lang: str) -> None:
+    # Anyone can forge a callback: check it comes from an admin.
+    if call.from_user.id not in await db.moderator_ids():
+        await call.answer(t("mods_only", lang), show_alert=True)
+        return
+    parts = (call.data or "").split(":")
+    if len(parts) != 3 or parts[1] not in ("ask", "yes", "no") or not parts[2].isdigit():
+        await call.answer(t("unknown_action", lang), show_alert=True)
+        return
+    action, listing_id = parts[1], int(parts[2])
+    if action == "no":
+        await call.message.edit_reply_markup(reply_markup=None)
+        await call.answer(t("del_kept", lang))
+        return
+    if action == "ask":
+        listing = await db.get_listing(listing_id)
+        if listing is None:
+            await call.answer(t("del_not_found", lang, id=listing_id), show_alert=True)
+            return
+        await call.message.answer(f"{t('del_confirm', lang)}\n\n{format_listing(listing, lang)}",
+                                  reply_markup=confirm_delete_kb(listing_id, lang))
+        await call.answer()
+        return
+    removed = await db.delete_listing(listing_id)
+    await call.message.edit_reply_markup(reply_markup=None)
+    key = "del_done" if removed else "del_not_found"
+    await call.message.answer(t(key, lang, id=listing_id))
+    await call.answer()

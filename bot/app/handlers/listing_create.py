@@ -235,7 +235,14 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
     })
     await state.clear()
 
-    shown = format_listing({**listing, "have_part": have_part, "want_part": want_part}, lang)
+    full = {**listing, "have_part": have_part, "want_part": want_part}
+    try:  # admins see every new listing, with a button to remove it if it's fake
+        from app.handlers.moderation import notify_new_listing
+        await notify_new_listing(bot, full, call.from_user)
+    except Exception:
+        logging.exception("could not tell admins about listing %s", listing["id"])
+
+    shown = format_listing(full, lang)
     await call.message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))
     kb = website_kb(lang, t("btn_view_on_website", lang), listing["id"])
     if kb:

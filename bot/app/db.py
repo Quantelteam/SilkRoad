@@ -1,6 +1,7 @@
 """Thin async wrapper around Supabase. The bot writes, the website reads."""
 
 import asyncio
+import logging
 import re
 import uuid
 from datetime import datetime, timezone
@@ -290,6 +291,37 @@ async def update_listing(listing_id: int, tg_id: int, fields: dict) -> dict | No
         res = (_client.table("listings").update({**fields, "updated_at": now})
                .eq("id", listing_id).eq("user_tg_id", tg_id).execute())
         return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
+async def recent_listings(limit: int = 10) -> list[dict]:
+    """The newest active listings of every team, for admins."""
+    def run():
+        res = (_client.table("listings").select(_LISTING_SELECT)
+               .eq("status", "active").order("created_at", desc=True).limit(limit).execute())
+        return res.data
+
+    return await asyncio.to_thread(run)
+
+
+async def delete_listing(listing_id: int) -> dict | None:
+    """Admins only: removes a listing for good, with the photos it uploaded.
+    Catalog photos (the makers' own, on other sites) are left alone."""
+    marker = f"/object/public/{PHOTO_BUCKET}/"
+
+    def run():
+        res = _client.table("listings").delete().eq("id", listing_id).execute()
+        if not res.data:
+            return None
+        row = res.data[0]
+        ours = [url.split(marker, 1)[1].split("?", 1)[0] for url in (row.get("photos") or []) if marker in url]
+        if ours:
+            try:
+                _client.storage.from_(PHOTO_BUCKET).remove(ours)
+            except Exception:  # the listing is gone either way; a stray file is harmless
+                logging.warning("could not remove photos of listing %s", listing_id)
+        return row
 
     return await asyncio.to_thread(run)
 

@@ -441,6 +441,46 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Растау алынып тасталды: {team}",
     },
 
+    # --- removing listings (admins) -------------------------------------------
+    "new_listing_admin": {
+        "en": "🆕 New listing from {who}. Remove it if it's fake:",
+        "ru": "🆕 Новое объявление от {who}. Если это фейк, удалите:",
+        "kk": "🆕 {who} жаңа хабарландыру берді. Жалған болса, өшіріңіз:",
+    },
+    "del_pick": {
+        "en": "The newest listings. Tap one to remove it, or send /del and its number, e.g. /del 17.",
+        "ru": "Последние объявления. Нажмите на то, которое нужно удалить, или отправьте /del и номер, например /del 17.",
+        "kk": "Соңғы хабарландырулар. Өшіретінін басыңыз немесе /del және нөмірін жіберіңіз, мысалы /del 17.",
+    },
+    "del_none": {
+        "en": "There are no active listings.",
+        "ru": "Активных объявлений нет.",
+        "kk": "Белсенді хабарландыру жоқ.",
+    },
+    "del_confirm": {
+        "en": "Remove this listing for good? It disappears from the bot and the website.",
+        "ru": "Удалить это объявление навсегда? Оно пропадёт из бота и с сайта.",
+        "kk": "Бұл хабарландыруды біржола өшіру керек пе? Ол боттан да, сайттан да жоғалады.",
+    },
+    "del_done": {
+        "en": "🗑 Listing #{id} removed.",
+        "ru": "🗑 Объявление #{id} удалено.",
+        "kk": "🗑 #{id} хабарландыру өшірілді.",
+    },
+    "del_kept": {
+        "en": "Kept. Nothing was removed.",
+        "ru": "Оставили, ничего не удалено.",
+        "kk": "Қалдырылды, ештеңе өшірілмеді.",
+    },
+    "del_not_found": {
+        "en": "Listing #{id} doesn't exist or was already removed.",
+        "ru": "Объявления #{id} нет или оно уже удалено.",
+        "kk": "#{id} хабарландыру жоқ немесе әлдеқашан өшірілген.",
+    },
+    "btn_delete": {"en": "🗑 Remove", "ru": "🗑 Удалить", "kk": "🗑 Өшіру"},
+    "btn_delete_yes": {"en": "🗑 Yes, remove", "ru": "🗑 Да, удалить", "kk": "🗑 Иә, өшіру"},
+    "btn_keep": {"en": "Keep it", "ru": "Оставить", "kk": "Қалдыру"},
+
     # --- listing labels and rendering (texts.py) ------------------------------
     "type_trade": {"en": "🔄 Trade", "ru": "🔄 Обмен", "kk": "🔄 Айырбастау"},
     "type_sell": {"en": "💰 For sale", "ru": "💰 Продажа", "kk": "💰 Сату"},
