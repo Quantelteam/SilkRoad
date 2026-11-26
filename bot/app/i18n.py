@@ -582,9 +582,9 @@ _TEXTS: dict[str, dict[str, str]] = {
 
     # --- new listing ----------------------------------------------------------
     "register_first": {
-        "en": "Register your team first — send /start.",
-        "ru": "Сначала зарегистрируйте команду — отправьте /start.",
-        "kk": "Алдымен командаңызды тіркеңіз — /start жіберіңіз.",
+        "en": "First send /start: it takes a minute, with or without a team.",
+        "ru": "Сначала отправьте /start: это минута, с командой или без.",
+        "kk": "Алдымен /start жіберіңіз: бір минут, командамен не командасыз.",
     },
     "ask_listing_type": {
         "en": "What kind of listing is this?",
