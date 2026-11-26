@@ -2,6 +2,9 @@ from aiogram.fsm.state import State, StatesGroup
 
 
 class Registration(StatesGroup):
+    kind = State()          # on a team, or on your own
+    solo_program = State()  # on your own: FTC or FLL parts
+    solo_city = State()
     program = State()
     number = State()
     name = State()

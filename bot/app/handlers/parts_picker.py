@@ -35,9 +35,10 @@ def _other(lang: str) -> tuple[str, str]:
 
 
 def _program(user: dict | None) -> str:
-    """FLL teams pick from the LEGO catalog, FTC teams from the FTC one."""
+    """FLL teams (and solo FLL sellers) pick from the LEGO catalog, the rest from the FTC one."""
     team = (user or {}).get("team") or {}
-    return "FLL" if team.get("program") == "FLL" else "FTC"
+    program = team.get("program") or (user or {}).get("program")
+    return "FLL" if program == "FLL" else "FTC"
 
 
 async def ask_part(message: Message, state: FSMContext, prompt: str,

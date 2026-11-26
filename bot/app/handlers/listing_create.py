@@ -220,7 +220,7 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
     have_part = data.get("have_part")
     want_part = data.get("want_part")
     listing = await db.create_listing({
-        "team_id": user["team_id"],
+        "team_id": user.get("team_id"),
         "user_tg_id": call.from_user.id,
         "type": data["type"],
         "have_part_id": have_part["id"] if have_part else None,
@@ -230,7 +230,7 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
         "price_kzt": data.get("price_kzt"),
         "condition": data.get("condition"),
         "note": data.get("note"),
-        "city": user["team"]["city"],
+        "city": (user.get("team") or {}).get("city") or user.get("city"),
         "photos": photo_urls,
     })
     await state.clear()

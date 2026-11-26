@@ -75,6 +75,7 @@ export function budgetLabel(listing) {
 
 /** "FTC 12345 Steppe Gears", the way the bot shows a team; no program for the examples. */
 export function teamLabel(team) {
+  if (team.private) return t('seller.private');
   const number = team.number ? `${team.number} ` : '';
   return `${team.program ? `${team.program} ` : ''}${number}${team.name}`;
 }

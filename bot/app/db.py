@@ -152,6 +152,27 @@ async def save_user(tg_id: int, username: str | None, full_name: str, team_id: i
     return await asyncio.to_thread(run)
 
 
+async def save_solo_user(tg_id: int, username: str | None, full_name: str, program: str, city: str) -> dict:
+    """A seller on their own: no team, so no ✓, but they post right away."""
+    def run():
+        res = (_client.table("users")
+               .upsert({"tg_id": tg_id, "username": username, "full_name": full_name,
+                        "team_id": None, "program": program, "city": city})
+               .execute())
+        return res.data[0]
+
+    return await asyncio.to_thread(run)
+
+
+async def attach_listings_to_team(tg_id: int, team_id: int) -> None:
+    """A solo seller joined a team: their active listings now show the team."""
+    def run():
+        (_client.table("listings").update({"team_id": team_id})
+         .eq("user_tg_id", tg_id).is_("team_id", "null").eq("status", "active").execute())
+
+    await asyncio.to_thread(run)
+
+
 async def leave_team(tg_id: int) -> int:
     """Closes the user's active listings and takes them off their team. Returns how
     many listings were closed. The user row stays, so their history keeps its owner."""

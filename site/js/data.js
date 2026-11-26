@@ -203,7 +203,7 @@ export function normalizeBotRow(row, ctx) {
   const createdAt = cleanDate(row.created_at);
   const teamName = cleanText(row.team_name, 60);
   const city = cleanText(row.city, 40);
-  if (!id || !type || !createdAt || !teamName || !city) return null;
+  if (!id || !type || !createdAt || !city) return null;
 
   const have = type === 'wanted' ? null : botSide(row.have, row.have_brand, row.have_category, ctx.partsByKey);
   let want = botSide(row.want, row.want_brand, row.want_category, ctx.partsByKey);
@@ -235,7 +235,10 @@ export function normalizeBotRow(row, ctx) {
     category,
     notes: cleanText(row.note, 500),
     city,
-    team: { number: teamNumber, name: teamName, program: row.team_program === 'FLL' ? 'FLL' : 'FTC', verified: row.team_verified === true },
+    // A seller on their own has no team (and so no ✓): the page calls them a private seller.
+    team: teamName
+      ? { number: teamNumber, name: teamName, program: row.team_program === 'FLL' ? 'FLL' : 'FTC', verified: row.team_verified === true }
+      : { number: null, name: '', program: null, verified: false, private: true },
     username: safeUsername(row.username),
     photos: /** @type {string[]} */ (photos),
     createdAt,

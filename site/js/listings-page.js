@@ -296,7 +296,8 @@ function contact(listing) {
   }
   // The button names the team; the link still opens the poster's own Telegram chat.
   return h('a', { class: 'contact', href, target: '_blank', rel: 'noopener noreferrer', title: `Telegram: @${listing.username}` },
-    svg(UI_ICONS.telegram, { size: 18 }), t('contact.message', { team: listing.team.name }));
+    svg(UI_ICONS.telegram, { size: 18 }),
+    listing.team.private ? t('contact.messageSeller') : t('contact.message', { team: listing.team.name }));
 }
 
 /**
@@ -367,7 +368,7 @@ function openDetail(id, { fromUrl = false } = {}) {
       terms(listing),
       listing.notes ? h('p', { class: 'detail-notes' }, listing.notes) : null,
       h('dl', { class: 'facts' },
-        fact(t('detail.team'), teamNode(listing.team, teamLabel(listing.team))),
+        fact(t(listing.team.private ? 'detail.seller' : 'detail.team'), teamNode(listing.team, teamLabel(listing.team))),
         fact(t('detail.city'), listing.city),
         listing.condition ? fact(t('detail.condition'), CONDITION_LABELS[listing.condition]) : null,
         part?.sku ? fact(t('detail.partNumber'), part.sku) : null,

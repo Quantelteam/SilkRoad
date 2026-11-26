@@ -26,10 +26,11 @@ class UserMiddleware(BaseMiddleware):
             if user and user.get("username") != tg_user.username:
                 await db.update_username(tg_user.id, tg_user.username)
                 user["username"] = tg_user.username
-            # A user with no team (for example a moderator who isn't on any team)
-            # counts as not registered: the flows below all need a team.
+            # A user with neither a team nor a city of their own (for example a
+            # moderator who isn't on any team) counts as not registered. Solo
+            # sellers have no team but a city, and post like anyone else.
             # Moderation checks the role in the database, so it still works.
-            if user and not user.get("team"):
+            if user and not user.get("team") and not user.get("city"):
                 user = None
             # The language lives in user_prefs, not in FSM data: state.clear()
             # runs all the time and would wipe it.

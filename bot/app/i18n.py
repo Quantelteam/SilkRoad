@@ -165,9 +165,9 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Енді не істейміз?",
     },
     "send_start": {
-        "en": "Send /start to register your team.",
-        "ru": "Отправьте /start, чтобы зарегистрировать команду.",
-        "kk": "Командаңызды тіркеу үшін /start жіберіңіз.",
+        "en": "Send /start to begin.",
+        "ru": "Отправьте /start, чтобы начать.",
+        "kk": "Бастау үшін /start жіберіңіз.",
     },
     "use_menu": {
         "en": "Use the menu below or /help.",
@@ -192,17 +192,17 @@ _TEXTS: dict[str, dict[str, str]] = {
               "Buy. Sell. Exchange.\n\n"
               "Post parts you have or need. Listings show up on the website{site}, "
               "where other teams can find them and write to you in Telegram.\n\n"
-              "First, register your team.",
+              "Are you posting for a team or on your own?",
         "ru": "<b>Almasu</b>\n"
               "Buy. Sell. Exchange.\n\n"
               "Размещайте детали, которые у вас есть или которые нужны. Объявления появляются "
               "на сайте{site}, где их находят другие команды и пишут вам в Telegram.\n\n"
-              "Для начала зарегистрируйте команду.",
+              "Вы размещаете от команды или сами по себе?",
         "kk": "<b>Almasu</b>\n"
               "Buy. Sell. Exchange.\n\n"
               "Өзіңізде бар немесе өзіңізге керек бөлшектерді жариялаңыз. Хабарландырулар "
               "сайтта{site} шығады, басқа командалар оларды сол жерден тауып, сізге Telegram-да жазады.\n\n"
-              "Алдымен командаңызды тіркеңіз.",
+              "Командаңыздың атынан жариялайсыз ба, әлде өзіңіз бе?",
     },
     "already_registered": {
         "en": "You are registered with {team}.",
@@ -247,11 +247,11 @@ _TEXTS: dict[str, dict[str, str]] = {
     },
     "not_on_ustem": {
         "en": "{team} isn't on the USTEM Connect team list ({url}). "
-              "Check the number there. If it's right, send your team name and a moderator will add the team.",
+              "Check the number there. If it's right, send your team name: you can post right away, and an admin adds the ✓ after checking.",
         "ru": "{team} нет в списке команд USTEM Connect ({url}). "
-              "Проверьте номер там. Если он верный, отправьте название команды, и модератор добавит её.",
+              "Проверьте номер там. Если он верный, отправьте название команды: объявления можно размещать сразу, а ✓ поставит админ после проверки.",
         "kk": "{team} USTEM Connect командалар тізімінде жоқ ({url}). "
-              "Нөмірді сол жерден тексеріңіз. Нөмір дұрыс болса, команда атауын жіберіңіз, модератор команданы қосады.",
+              "Нөмірді сол жерден тексеріңіз. Нөмір дұрыс болса, команда атауын жіберіңіз: хабарландыруды бірден беруге болады, ал ✓ белгісін админ тексергеннен кейін қояды.",
     },
     "btn_join_yes": {
         "en": "Yes, that's my team",
@@ -439,6 +439,39 @@ _TEXTS: dict[str, dict[str, str]] = {
         "en": "Verification removed: {team}",
         "ru": "Подтверждение снято: {team}",
         "kk": "Растау алынып тасталды: {team}",
+    },
+
+    # --- posting on your own, or for a team -----------------------------------
+    "btn_kind_team": {"en": "👥 For a team", "ru": "👥 От команды", "kk": "👥 Команда атынан"},
+    "btn_kind_solo": {"en": "🙋 On my own", "ru": "🙋 Сам по себе", "kk": "🙋 Өзім"},
+    "solo_program": {
+        "en": "Which parts do you deal in?",
+        "ru": "Какие детали у вас?",
+        "kk": "Сізде қандай бөлшектер?",
+    },
+    "solo_registered": {
+        "en": "Done, you can post now. Listings show you as a private seller.\n\n"
+              "On a team? Tap 👥 My team to add it: an admin checks it and the team gets the ✓.",
+        "ru": "Готово, можно размещать. В объявлениях вы будете как частный продавец.\n\n"
+              "Если вы в команде, нажмите 👥 Моя команда и укажите её: админ проверит, и у команды появится ✓.",
+        "kk": "Дайын, жариялай беріңіз. Хабарландыруларда сіз жеке сатушы ретінде көрінесіз.\n\n"
+              "Командада болсаңыз, 👥 Менің командам батырмасын басып, оны көрсетіңіз: админ тексереді, командаға ✓ қойылады.",
+    },
+    "already_solo": {
+        "en": "You post as a private seller · {city}.",
+        "ru": "Вы размещаете как частный продавец · {city}.",
+        "kk": "Сіз жеке сатушы ретінде жариялайсыз · {city}.",
+    },
+    "solo_info": {
+        "en": "You post as a private seller · {city}.\n\nOn a team? Add it: an admin checks it and your listings get the team's ✓.",
+        "ru": "Вы размещаете как частный продавец · {city}.\n\nЕсли вы в команде, укажите её: админ проверит, и ваши объявления получат ✓ команды.",
+        "kk": "Сіз жеке сатушы ретінде жариялайсыз · {city}.\n\nКомандада болсаңыз, оны көрсетіңіз: админ тексереді, хабарландыруларыңызға команданың ✓ белгісі қойылады.",
+    },
+    "btn_add_team": {"en": "👥 Add my team", "ru": "👥 Указать команду", "kk": "👥 Команданы көрсету"},
+    "team_added": {
+        "en": "Done: {team} is added and you can post now. The ✓ appears once an admin checks the team.",
+        "ru": "Готово: команда {team} добавлена, можно размещать. ✓ появится, когда админ проверит команду.",
+        "kk": "Дайын: {team} командасы қосылды, жариялай беріңіз. Админ тексергенде ✓ пайда болады.",
     },
 
     # --- removing listings (admins) -------------------------------------------
@@ -829,9 +862,9 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Сіз {team} командасында қаласыз.",
     },
     "switch_done": {
-        "en": "You left {team}. Now pick your new team.",
-        "ru": "Вы вышли из {team}. Теперь выберите новую команду.",
-        "kk": "Сіз {team} командасынан шықтыңыз. Енді жаңа команданы таңдаңыз.",
+        "en": "You left {team}. How will you post now?",
+        "ru": "Вы вышли из {team}. Как теперь будете размещать?",
+        "kk": "Сіз {team} командасынан шықтыңыз. Енді қалай жариялайсыз?",
     },
 }
 

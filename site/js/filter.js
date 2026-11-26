@@ -157,7 +157,7 @@ export function teamKey(listing) {
 export function filterOptions(listings) {
   const cities = [...new Set(listings.map((l) => l.city))].sort((a, b) => a.localeCompare(b));
   const teams = new Map();
-  for (const l of listings) teams.set(teamKey(l), l.team);
+  for (const l of listings) if (!l.team.private) teams.set(teamKey(l), l.team);
   const teamList = [...teams.entries()]
     .map(([key, team]) => ({ key, label: team.number ? `${team.number} ${team.name}` : team.name, number: team.number ?? Infinity }))
     .sort((a, b) => a.number - b.number || a.label.localeCompare(b.label));

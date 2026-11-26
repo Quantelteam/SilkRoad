@@ -145,3 +145,12 @@ def confirm_delete_kb(listing_id: int, lang: str) -> InlineKeyboardMarkup:
 def pick_listing_kb(listing_ids: list[int], lang: str) -> InlineKeyboardMarkup:
     return inline([[(f"{t('btn_delete', lang)} #{i}", f"dl:ask:{i}") for i in listing_ids[k:k + 2]]
                    for k in range(0, len(listing_ids), 2)])
+
+
+def kind_kb(lang: str) -> InlineKeyboardMarkup:
+    """On a team (it can get the ✓) or on your own (posts right away)."""
+    return inline([[(t("btn_kind_team", lang), "reg:team")], [(t("btn_kind_solo", lang), "reg:solo")]])
+
+
+def solo_team_kb(lang: str) -> InlineKeyboardMarkup:
+    return inline([[(t("btn_add_team", lang), "team:add")]])

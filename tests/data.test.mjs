@@ -168,3 +168,16 @@ test('catalog loader skips malformed parts', () => {
   assert.equal(c.parts.length, 1);
   assert.equal(c.parts[0].category, 'other');
 });
+
+test('normalizeBotRow keeps a solo seller listing, with no team and no check', () => {
+  const row = {
+    id: 31, type: 'sell', status: 'active', created_at: '2026-11-26T10:00:00Z', city: 'Almaty',
+    have: 'Core Hex Motor', price_kzt: 15000, photos: [], username: 'solo_seller',
+    team_id: null, team_name: null, team_number: null, team_program: null, team_verified: false,
+  };
+  const listing = normalizeBotRow(row, {});
+  assert.ok(listing, 'a listing without a team is kept');
+  assert.equal(listing.team.private, true);
+  assert.equal(listing.team.verified, false);
+  assert.equal(listing.username, 'solo_seller');
+});
