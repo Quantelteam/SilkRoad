@@ -8,7 +8,7 @@ website lists them and deals happen in Telegram private messages.
 This repository contains the **bot** (the only way to post a listing), the
 **database schema**, and the **website** in `site/` that reads from it.
 
-- Website: https://almasu.vercel.app
+- Website: https://almasu.app
 - Bot: [@almasu_ex_bot](https://t.me/almasu_ex_bot)
 - Stack: Python + aiogram 3, Supabase (PostgreSQL + file storage)
 - Code: https://github.com/noko31909-crypto/ALMASU (moved from Quantelteam/SilkRoad)
