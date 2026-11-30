@@ -59,7 +59,10 @@ async def _setup(host: str, check_only: bool, avatar: bool = False) -> dict:
         info = await bot.get_webhook_info()
         me = await bot.get_me()
         out = {"bot": me.username, "name": me.first_name, "webhook": info.url, "pending": info.pending_update_count,
-               "last_error": info.last_error_message}
+               "last_error": info.last_error_message,
+               # BotFather settings that decide whether the bot works in groups
+               "can_join_groups": me.can_join_groups,
+               "reads_all_group_messages": me.can_read_all_group_messages}
         if avatar:
             out["avatar"] = await _set_avatar()
         return out
