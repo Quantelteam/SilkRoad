@@ -831,6 +831,42 @@ _TEXTS: dict[str, dict[str, str]] = {
         "ru": "Ваша команда или смена команды",
         "kk": "Командаңыз немесе басқа командаға ауысу",
     },
+    # --- /forget: delete everything about me ------------------------------------
+    "cmd_forget": {
+        "en": "Delete my data",
+        "ru": "Удалить мои данные",
+        "kk": "Деректерімді жою",
+    },
+    "forget_confirm": {
+        "en": "🗑 This deletes everything Almasu keeps about you: your profile, all your listings with their photos (also from the website and the community chat), and your language choice.\n\nYour team stays: it belongs to the whole team. This cannot be undone.",
+        "ru": "🗑 Будет удалено всё, что Almasu хранит о вас: профиль, все ваши объявления с фото (и с сайта, и из общего чата) и выбранный язык.\n\nКоманда останется: она принадлежит всей команде. Отменить это нельзя.",
+        "kk": "🗑 Almasu сіз туралы сақтайтынның бәрі жойылады: профиль, барлық хабарландыруларыңыз фотоларымен (сайттан да, ортақ чаттан да) және таңдаған тіліңіз.\n\nКоманда қалады: ол бүкіл командаға тиесілі. Мұны қайтару мүмкін емес.",
+    },
+    "btn_forget_yes": {
+        "en": "🗑 Delete everything",
+        "ru": "🗑 Удалить всё",
+        "kk": "🗑 Бәрін жою",
+    },
+    "btn_forget_no": {
+        "en": "Keep my data",
+        "ru": "Оставить",
+        "kk": "Қалдыру",
+    },
+    "forget_done": {
+        "en": "✅ Done: your profile and {count} listing(s) are deleted. To use Almasu again, send /start.",
+        "ru": "✅ Готово: профиль и объявления ({count}) удалены. Чтобы снова пользоваться Almasu, отправьте /start.",
+        "kk": "✅ Дайын: профиль және хабарландырулар ({count}) жойылды. Almasu-ды қайта қолдану үшін /start жіберіңіз.",
+    },
+    "forget_kept": {
+        "en": "Nothing was deleted.",
+        "ru": "Ничего не удалено.",
+        "kk": "Ештеңе жойылған жоқ.",
+    },
+    "forget_moderator": {
+        "en": "You are an Almasu moderator. Ask another moderator to take your role first, then delete your data.",
+        "ru": "Вы модератор Almasu. Сначала попросите другого модератора снять с вас роль, потом удалите данные.",
+        "kk": "Сіз Almasu модераторысыз. Алдымен басқа модератордан рөлді алып тастауды сұраңыз, содан кейін деректерді жойыңыз.",
+    },
     "team_info": {
         "en": "Your team: <b>{team}</b> · {city}\n\nIn the wrong team, or moved to another? Switch below.",
         "ru": "Ваша команда: <b>{team}</b> · {city}\n\nОшиблись командой или перешли в другую? Смените ниже.",

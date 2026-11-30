@@ -347,6 +347,28 @@ async def delete_listing(listing_id: int) -> dict | None:
     return await asyncio.to_thread(run)
 
 
+async def user_listing_rows(tg_id: int) -> list[dict]:
+    """Every listing of a user, active or closed, with its community post."""
+    def run():
+        res = (_client.table("listings").select("id, community_post")
+               .eq("user_tg_id", tg_id).execute())
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
+async def forget_user(tg_id: int) -> None:
+    """/forget: removes what is left about a user once their listings are deleted:
+    the profile, the language choice and any team request. Teams stay: they
+    belong to the team, not to one member."""
+    def run():
+        _client.table("team_requests").delete().eq("tg_id", tg_id).execute()
+        _client.table("users").delete().eq("tg_id", tg_id).execute()
+        _client.table("user_prefs").delete().eq("tg_id", tg_id).execute()
+
+    await asyncio.to_thread(run)
+
+
 async def get_setting(key: str):
     def run():
         res = _client.table("bot_settings").select("value").eq("key", key).limit(1).execute()

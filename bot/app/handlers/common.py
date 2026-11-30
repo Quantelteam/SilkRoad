@@ -1,7 +1,10 @@
-from aiogram import F, Router
+from aiogram import Bot, F, Router
 from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
-from aiogram.types import CallbackQuery, Message
+from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
+
+from app import db
+from app.handlers.community import remove_post
 
 from app.config import settings
 from app.i18n import LANG_PICKER_TEXT, t
@@ -51,6 +54,39 @@ async def cancel_callback(call: CallbackQuery, state: FSMContext, lang: str) -> 
     await state.clear()
     await call.message.edit_text(t("cancelled", lang))
     await call.message.answer(t("what_next", lang), reply_markup=main_menu(lang))
+    await call.answer()
+
+
+@commands.message(Command("forget"))
+async def forget_command(message: Message, state: FSMContext, lang: str) -> None:
+    await state.clear()
+    kb = InlineKeyboardMarkup(inline_keyboard=[[
+        InlineKeyboardButton(text=t("btn_forget_yes", lang), callback_data="fg:yes"),
+        InlineKeyboardButton(text=t("btn_forget_no", lang), callback_data="fg:no"),
+    ]])
+    await message.answer(t("forget_confirm", lang), reply_markup=kb)
+
+
+@commands.callback_query(F.data.in_({"fg:yes", "fg:no"}))
+async def forget_decision(call: CallbackQuery, bot: Bot, state: FSMContext, lang: str) -> None:
+    if call.data == "fg:no":
+        await call.message.edit_text(t("forget_kept", lang))
+        await call.answer()
+        return
+    tg_id = call.from_user.id
+    me = await db.get_user(tg_id)
+    if me and me.get("role") == "admin":
+        await call.message.edit_text(t("forget_moderator", lang))
+        await call.answer()
+        return
+    # Listings first (they point at the user): the chat post, then the row and its photos.
+    rows = await db.user_listing_rows(tg_id)
+    for row in rows:
+        await remove_post(bot, row)
+        await db.delete_listing(row["id"])
+    await db.forget_user(tg_id)
+    await state.clear()
+    await call.message.edit_text(t("forget_done", lang, count=len(rows)))
     await call.answer()
 
 

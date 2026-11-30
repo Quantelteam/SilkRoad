@@ -27,6 +27,7 @@ def commands(lang: str = "en") -> list[BotCommand]:
         BotCommand(command="team", description=t("cmd_team", lang)),
         BotCommand(command="lang", description=t("cmd_lang", lang)),
         BotCommand(command="cancel", description=t("cmd_cancel", lang)),
+        BotCommand(command="forget", description=t("cmd_forget", lang)),
     ]
     if settings.site_url:
         items.append(BotCommand(command="site", description=t("cmd_site", lang)))
