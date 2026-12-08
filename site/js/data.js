@@ -326,3 +326,37 @@ export async function loadListings(catalog, config) {
  *   photos: string[], catalogImage?: string | null, createdAt: string
  * }} Listing
  */
+
+// ---- STEMShop stock ---------------------------------------------------------
+
+/** Part numbers compared loosely: "REV-41-1300" and "rev411300" are the same part. */
+export function skuKey(sku) {
+  return String(sku ?? '').toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * STEMShop's free stock as a Map of skuKey → quantity. A partner bonus: when it can't
+ * be loaded the map is empty and the pages simply show no stock line.
+ */
+export async function loadShopStock(cfg) {
+  if (!cfg?.shopStockUrl) return new Map();
+  try {
+    const res = await fetch(cfg.shopStockUrl);
+    if (!res.ok) throw new Error(`Shop stock: HTTP ${res.status}`);
+    const data = await res.json();
+    const stock = new Map();
+    for (const item of Array.isArray(data?.items) ? data.items : []) {
+      const key = skuKey(item?.sku);
+      if (key && Number.isInteger(item?.qty) && item.qty > 0 && item.qty < 100000) stock.set(key, item.qty);
+    }
+    return stock;
+  } catch (err) {
+    console.warn(err);
+    return new Map();
+  }
+}
+
+/** The shop's search page for a part number. */
+export function shopUrl(sku, cfg) {
+  return `${cfg.shopSearchUrl}${encodeURIComponent(sku)}`;
+}

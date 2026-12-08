@@ -1476,3 +1476,14 @@ a.band-link:hover { text-decoration: underline; }
 .privacy-section + .privacy-section { margin-top: 28px; }
 .privacy-section h2 { font-size: 1.25rem; margin: 0 0 10px; }
 .privacy-section ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; line-height: 1.55; }
+
+/* STEMShop stock under a catalog row's listing count */
+.part-avail { justify-self: end; display: grid; justify-items: end; gap: 2px; }
+.part-shop { font-size: var(--step--1); font-weight: 600; color: var(--free); white-space: nowrap; }
+.part-shop::after { content: " →"; }
+@media (min-width: 720px) {
+  .part-row { grid-template-columns: 56px minmax(0, 1fr) 11rem 13rem; }
+}
+@media (max-width: 719px) {
+  .part-shop { white-space: normal; text-align: end; }
+}

@@ -9,4 +9,8 @@ export const config = {
   supabaseUrl: 'https://oikyjgdaogqojhcjkrrd.supabase.co',
   supabaseAnonKey: 'sb_publishable_vYAIQYtIKObcfOQsIV4ahg_Gb0wa9fa', // publishable key: read-only by RLS, safe to ship
   botUsername: 'almasu_ex_bot', // Telegram bot that teams post through, without the @
+  // STEMShop partnership: free stock by part number (the bot's api/stock reads their CRM)
+  // and where "buy new" links go, with the part number appended.
+  shopStockUrl: 'https://silkroad-bot.vercel.app/api/stock',
+  shopSearchUrl: 'https://www.stemshop.kz/search?q=',
 };

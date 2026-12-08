@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings, LISTING_TYPES, CONDITIONS, telegramLink } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, LISTING_TYPES, CONDITIONS, telegramLink } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, teamNode, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -19,6 +19,8 @@ let catalog;
 /** @type {import('./data.js').Listing[]} */
 let listings = [];
 let demo = false;
+/** STEMShop free stock by part number, filled in when it arrives. */
+let shopStock = new Map();
 let state = stateFromParams(new URLSearchParams(location.search));
 const textIndex = new Map();
 
@@ -29,6 +31,7 @@ renderBotCta();
 init();
 
 async function init() {
+  loadShopStock(config).then((stock) => { shopStock = stock; });
   try {
     catalog = await loadCatalog();
     ({ listings, demo } = await loadListings(catalog, config));
@@ -372,6 +375,10 @@ function openDetail(id, { fromUrl = false } = {}) {
         fact(t('detail.city'), listing.city),
         listing.condition ? fact(t('detail.condition'), CONDITION_LABELS[listing.condition]) : null,
         part?.sku ? fact(t('detail.partNumber'), part.sku) : null,
+        part?.sku && shopStock.get(skuKey(part.sku))
+          ? fact(t('shop.fact'), h('a', { href: shopUrl(part.sku, config), target: '_blank', rel: 'noopener' },
+            t('shop.inStockShort', { n: shopStock.get(skuKey(part.sku)) })))
+          : null,
         fact(t('detail.posted'), formatAge(listing.createdAt))),
       photoCredit(listing, part),
       h('div', { class: 'detail-actions' },

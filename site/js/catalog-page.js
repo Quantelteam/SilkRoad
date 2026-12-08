@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -23,6 +23,8 @@ async function init() {
     showError('catalog-error', t('error.catalog'));
     return;
   }
+  const stockLoad = loadShopStock(config);
+  let stock = new Map();
   const counts = await loadListingCounts(catalog);
   const rows = searchableRows(catalog);
   const params = new URLSearchParams(location.search);
@@ -40,7 +42,7 @@ async function init() {
     for (const btn of document.querySelectorAll('.program-btn')) {
       btn.setAttribute('aria-pressed', String(/** @type {HTMLElement} */ (btn).dataset.program === program));
     }
-    renderCatalog({ rows: shownRows, brands, categories: catalog.categories, counts, query: input.value });
+    renderCatalog({ rows: shownRows, brands, categories: catalog.categories, counts, stock, query: input.value });
   };
   const syncUrl = () => {
     const q = input.value.trim();
@@ -68,6 +70,8 @@ async function init() {
     $('catalog').focus();
   });
   render();
+  // STEMShop stock arrives on its own; the catalog doesn't wait for it.
+  stockLoad.then((loaded) => { if (loaded.size) { stock = loaded; render(); } });
 }
 
 /** Listing counts per part. A bonus: the catalog still works if listings fail to load. */
@@ -94,17 +98,17 @@ function searchableRows(catalog) {
   }));
 }
 
-function renderCatalog({ rows, brands, categories, counts, query }) {
+function renderCatalog({ rows, brands, categories, counts, stock, query }) {
   const tokens = fold(query.trim()).split(/\s+/).filter(Boolean);
   const shown = rows.filter((r) => tokens.every((t) => r.text.includes(t))).map((r) => r.part);
   $('catalog-count').textContent = shown.length === rows.length
     ? t('catalog.total', { parts: t('count.parts', { n: rows.length }), brands: t('count.brands', { n: brands.length }) })
     : t('catalog.someOf', { shown: shown.length, n: rows.length });
-  $('brands').replaceChildren(...brands.map((b) => brandSection(b, shown, categories, counts)).filter(Boolean));
+  $('brands').replaceChildren(...brands.map((b) => brandSection(b, shown, categories, counts, stock)).filter(Boolean));
   $('catalog-empty').hidden = shown.length > 0;
 }
 
-function brandSection(brand, parts, categories, counts) {
+function brandSection(brand, parts, categories, counts, stock) {
   const brandParts = parts.filter((p) => p.brand === brand);
   if (!brandParts.length) return null;
   const groups = categories
@@ -117,12 +121,12 @@ function brandSection(brand, parts, categories, counts) {
     groups.map(({ category, parts: groupParts }) =>
       h('div', { class: 'cat-group' },
         h('h3', null, svg(iconForCategory(category.id), { size: 22 }), categoryLabel(category)),
-        h('ul', { class: 'part-rows' }, groupParts.map((p) => partRow(p, counts.get(p.id) ?? 0))),
+        h('ul', { class: 'part-rows' }, groupParts.map((p) => partRow(p, counts.get(p.id) ?? 0, p.sku ? stock.get(skuKey(p.sku)) ?? 0 : 0))),
       )),
   );
 }
 
-function partRow(part, count) {
+function partRow(part, count, inShop) {
   const glyph = () => h('span', { class: 'part-thumb is-glyph' }, svg(iconForCategory(part.category), { size: 24 }));
   // The part name sits right next to the thumbnail, so the image itself is decorative (alt="").
   const thumb = part.image
@@ -133,9 +137,15 @@ function partRow(part, count) {
     h('span', { class: 'part-name' },
       part.url ? h('a', { href: part.url, target: '_blank', rel: 'noopener noreferrer', title: t('catalog.productPage') }, part.name) : part.name),
     h('span', { class: 'part-sku' }, part.sku ?? ''),
-    count
-      ? h('a', { class: 'part-count', href: `listings.html?part=${encodeURIComponent(part.id)}` }, t('count.listings', { n: count }))
-      : h('span', { class: 'part-count is-zero' }, t('catalog.noListings')),
+    h('span', { class: 'part-avail' },
+      count
+        ? h('a', { class: 'part-count', href: `listings.html?part=${encodeURIComponent(part.id)}` }, t('count.listings', { n: count }))
+        : h('span', { class: 'part-count is-zero' }, t('catalog.noListings')),
+      // New from the partner shop: the way out when no team has the part.
+      inShop
+        ? h('a', { class: 'part-shop', href: shopUrl(part.sku, config), target: '_blank', rel: 'noopener', title: t('shop.title') },
+          t('shop.inStock', { n: inShop }))
+        : null),
   );
 }
 
