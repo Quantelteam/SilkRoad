@@ -59,6 +59,9 @@ create table if not exists listings (
 create index if not exists listings_active_idx on listings (status, created_at desc);
 create index if not exists listings_user_idx on listings (user_tg_id, status);
 
+-- The view below reads the ✓ column, which is added further down for older databases.
+alter table teams add column if not exists checked_at timestamptz;
+
 -- Flat read model for the website.
 create or replace view listings_public as
 select l.id,
