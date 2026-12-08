@@ -3,7 +3,7 @@ from aiogram.types import (InlineKeyboardButton, InlineKeyboardMarkup,
 
 from urllib.parse import urlencode
 
-from app.config import settings
+from app.config import ALERTS_ENABLED, settings
 from app.i18n import LANG_NAMES, LANGS, all_translations, t
 from app.texts import CONDITIONS, LISTING_TYPES, condition_label, type_label
 
@@ -19,8 +19,9 @@ ALERTS = all_translations("btn_alerts")
 
 def main_menu(lang: str) -> ReplyKeyboardMarkup:
     rows = [[KeyboardButton(text=t("btn_new_listing", lang))],
-            [KeyboardButton(text=t("btn_my_listings", lang)), KeyboardButton(text=t("btn_team", lang))],
-            [KeyboardButton(text=t("btn_alerts", lang))]]
+            [KeyboardButton(text=t("btn_my_listings", lang)), KeyboardButton(text=t("btn_team", lang))]]
+    if ALERTS_ENABLED:
+        rows.append([KeyboardButton(text=t("btn_alerts", lang))])
     last = [KeyboardButton(text=t("btn_language", lang))]
     if settings.site_url:
         last.insert(0, KeyboardButton(text=t("btn_website", lang)))

@@ -1,5 +1,7 @@
 from aiogram import F, Router
 
+from app.config import ALERTS_ENABLED
+
 from app.handlers import (alerts, common, community, deals, listing_create, moderation, my_listings, parts_picker,
                           registration)
 
@@ -13,7 +15,7 @@ def build_router() -> Router:
     private.include_routers(
         moderation.router,
         deals.router,
-        alerts.router,
+        *([alerts.router] if ALERTS_ENABLED else []),
         registration.router,
         common.commands,
         listing_create.router,

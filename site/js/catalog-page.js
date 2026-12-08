@@ -152,7 +152,7 @@ function partRow(part, count, inShop) {
 
 /** "Tell me when it shows up": opens the bot, which sets a part alert. */
 function notifyLink(part) {
-  const href = part.sku ? botStartLink(config.botUsername, `p${part.sku}`) : null;
+  const href = config.alertsEnabled && part.sku ? botStartLink(config.botUsername, `p${part.sku}`) : null;
   return href
     ? h('a', { class: 'part-notify', href, target: '_blank', rel: 'noopener', title: t('catalog.notifyTitle') }, t('catalog.notify'))
     : null;

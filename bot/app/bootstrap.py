@@ -10,7 +10,7 @@ from aiogram.enums import ParseMode
 from aiogram.fsm.storage.base import BaseStorage
 from aiogram.types import BotCommand, ErrorEvent
 
-from app.config import settings
+from app.config import ALERTS_ENABLED, settings
 from app.handlers import build_router
 from app.i18n import description, normalize_lang, short_description, t
 from app.middleware import UserMiddleware
@@ -25,11 +25,12 @@ def commands(lang: str = "en") -> list[BotCommand]:
         BotCommand(command="start", description=t("cmd_start", lang)),
         BotCommand(command="help", description=t("cmd_help", lang)),
         BotCommand(command="team", description=t("cmd_team", lang)),
-        BotCommand(command="alerts", description=t("cmd_alerts", lang)),
         BotCommand(command="lang", description=t("cmd_lang", lang)),
         BotCommand(command="cancel", description=t("cmd_cancel", lang)),
         BotCommand(command="forget", description=t("cmd_forget", lang)),
     ]
+    if ALERTS_ENABLED:
+        items.insert(3, BotCommand(command="alerts", description=t("cmd_alerts", lang)))
     if settings.site_url:
         items.append(BotCommand(command="site", description=t("cmd_site", lang)))
     return items
