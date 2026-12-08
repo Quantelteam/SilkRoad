@@ -1491,3 +1491,9 @@ a.band-link:hover { text-decoration: underline; }
 /* STEMShop line on a listing card */
 .card-shop { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--step--1); font-weight: 600; color: var(--free); }
 .card-shop::after { content: " →"; white-space: pre; }
+
+/* Partner logo in the footer */
+.partner { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin: 4px 0 8px; color: var(--ink-2); text-decoration: none; }
+.partner img { height: 40px; width: auto; display: block; }
+.partner-label { font-size: var(--step--1); }
+.partner:hover .partner-label { color: var(--ink); }
