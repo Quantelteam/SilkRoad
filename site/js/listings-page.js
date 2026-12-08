@@ -31,7 +31,10 @@ renderBotCta();
 init();
 
 async function init() {
-  loadShopStock(config).then((stock) => { shopStock = stock; });
+  loadShopStock(config).then((stock) => {
+    shopStock = stock;
+    if (stock.size && catalog) render(); // cards gain their STEMShop line
+  });
   try {
     catalog = await loadCatalog();
     ({ listings, demo } = await loadListings(catalog, config));
@@ -323,6 +326,15 @@ function priceLine(listing) {
   }
 }
 
+/** "New at STEMShop: N in stock" when the partner shop has this part new, else nothing. */
+function shopLine(listing) {
+  const part = mainPart(listing);
+  const qty = part?.sku ? shopStock.get(skuKey(part.sku)) : 0;
+  if (!qty) return null;
+  return h('a', { class: 'card-shop', href: shopUrl(part.sku, config), target: '_blank', rel: 'noopener', title: t('shop.title') },
+    t('shop.inStock', { n: qty }));
+}
+
 /** A classifieds-style card: photo on top, title, bold price, condition, place and time. */
 function card(listing) {
   const isWanted = listing.type === 'wanted';
@@ -337,6 +349,7 @@ function card(listing) {
       h('p', { class: 'card-meta' },
         h('span', null, `${listing.city} · ${formatAge(listing.createdAt)}`),
         h('span', { class: 'team' }, teamNode(listing.team, teamLabel(listing.team)))),
+      shopLine(listing),
     ),
     h('div', { class: 'card-foot' }, contact(listing)),
   );

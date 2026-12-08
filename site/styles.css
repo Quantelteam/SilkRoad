@@ -1487,3 +1487,7 @@ a.band-link:hover { text-decoration: underline; }
 @media (max-width: 719px) {
   .part-shop { white-space: normal; text-align: end; }
 }
+
+/* STEMShop line on a listing card */
+.card-shop { display: inline-flex; align-items: center; min-height: 32px; font-size: var(--step--1); font-weight: 600; color: var(--free); }
+.card-shop::after { content: " →"; white-space: pre; }
