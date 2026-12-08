@@ -7,6 +7,7 @@ import { h, byId as $, drawIconPlaceholders, imageOrFallback, svg, teamNode } fr
 import { iconForCategory, UI_ICONS } from './icons.js';
 import { TYPE_LABELS, formatAge, haveLabel, wantLabel, budgetLabel, teamLabel, partLabel } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
+import { initLandingMotion } from './motion.js';
 
 // ?lang= is for this page (i18n.js has already saved it); anything else goes to listings.
 const query = new URLSearchParams(location.search);
@@ -24,6 +25,7 @@ applyStatic();
 bindLangSwitch();
 drawIconPlaceholders(UI_ICONS);
 botLinks();
+initLandingMotion();
 start();
 
 async function start() {
