@@ -54,5 +54,5 @@ settings = Settings(
 PHOTO_BUCKET = "listings"
 
 # Part alerts need the tables from supabase/alerts_reviews.sql. Turn on once it is applied.
-ALERTS_ENABLED = False
+ALERTS_ENABLED = True
 MAX_PHOTOS = 3

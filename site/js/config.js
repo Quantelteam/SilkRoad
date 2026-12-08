@@ -14,5 +14,5 @@ export const config = {
   shopStockUrl: 'https://silkroad-bot.vercel.app/api/stock',
   shopSearchUrl: 'https://www.stemshop.kz/search?q=',
   // Catalog "notify me" links open the bot's part alerts; on once supabase/alerts_reviews.sql is applied.
-  alertsEnabled: false,
+  alertsEnabled: true,
 };
