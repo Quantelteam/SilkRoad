@@ -21,13 +21,19 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&family=Oswald:wght@500;600&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/landing-page.js"></script>
   <script type="module" src="js/intro.js"></script>
 </head>
 <body class="landing" data-page="landing">
   <a class="skip-link" href="#main" data-i18n="skip.content">Skip to content</a>
+
+  <div class="announce" role="note">
+    <span class="announce-tag" data-i18n="announce.tag">New</span>
+    <span data-i18n="announce.text">Almasu and STEMShop are now partners: the catalog shows how many of each part the shop has in stock.</span>
+    <a href="catalog.html" data-i18n="announce.link">See the catalog →</a>
+  </div>
 
   <header class="plate landing-plate">
     <div class="plate-inner">
@@ -70,8 +76,8 @@
         <figure class="intro" id="intro" hidden>
           <video class="intro-video" id="intro-video" poster="assets/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Almasu intro video" data-i18n-aria-label="intro.label"></video>
           <div class="intro-controls">
-            <button type="button" class="intro-btn" id="intro-toggle" aria-pressed="false" data-i18n="intro.pause">Pause</button>
-            <button type="button" class="intro-btn" id="intro-sound" aria-pressed="false" data-i18n="intro.soundOn">Sound on</button>
+            <button type="button" class="intro-btn" id="intro-toggle" aria-pressed="false" aria-label="Pause"></button>
+            <button type="button" class="intro-btn" id="intro-sound" aria-pressed="false" aria-label="Sound on"></button>
           </div>
         </figure>
       </div>
@@ -168,7 +174,7 @@
     </div>
     <div class="title-block" aria-hidden="true">
       <span><b>PROJECT</b>ALMASU · almasu.app</span>
-      <span><b>SHEET</b>01 / HOME</span>
+      <span><b>SHELF</b>01 / HOME</span>
       <span><b>BY</b>QUATTUOR #24881</span>
       <span><b>PARTNER</b>STEMSHOP</span>
       <span><b>REV</b>2026-12</span>

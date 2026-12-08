@@ -40,11 +40,35 @@ function playIfAllowed(visible) {
   else video.pause();
 }
 
+// Small round icon buttons; the words stay in aria-label and the tooltip.
+const ICONS = {
+  pause: 'M7 5h3v14H7zM14 5h3v14h-3z',
+  play: 'M8 5v14l11-7z',
+  muted: 'M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.4-1.4L15.2 10.6 12.5 7.9l-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z',
+  sound: 'M4 9v6h4l5 4V5L8 9H4zm11.5 3A4.5 4.5 0 0 0 13 8v8a4.5 4.5 0 0 0 2.5-4zM13 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z',
+};
+
+function setIcon(button, icon, label) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svgEl = document.createElementNS(ns, 'svg');
+  svgEl.setAttribute('viewBox', '0 0 24 24');
+  svgEl.setAttribute('width', '18');
+  svgEl.setAttribute('height', '18');
+  svgEl.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', ICONS[icon]);
+  path.setAttribute('fill', 'currentColor');
+  svgEl.append(path);
+  button.replaceChildren(svgEl);
+  button.setAttribute('aria-label', label);
+  button.title = label;
+}
+
 function sync() {
   const playing = !video.paused;
-  toggle.textContent = playing ? t('intro.pause') : t('intro.play');
+  setIcon(toggle, playing ? 'pause' : 'play', playing ? t('intro.pause') : t('intro.play'));
   toggle.setAttribute('aria-pressed', String(!playing));
-  sound.textContent = video.muted ? t('intro.soundOn') : t('intro.soundOff');
+  setIcon(sound, video.muted ? 'muted' : 'sound', video.muted ? t('intro.soundOn') : t('intro.soundOff'));
   sound.setAttribute('aria-pressed', String(!video.muted));
 }
 
