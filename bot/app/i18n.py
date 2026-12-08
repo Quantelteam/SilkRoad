@@ -838,9 +838,9 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Деректерімді жою",
     },
     "forget_confirm": {
-        "en": "🗑 This deletes everything Almasu keeps about you: your profile, all your listings with their photos (also from the website and the community chat), and your language choice.\n\nYour team stays: it belongs to the whole team. This cannot be undone.",
-        "ru": "🗑 Будет удалено всё, что Almasu хранит о вас: профиль, все ваши объявления с фото (и с сайта, и из общего чата) и выбранный язык.\n\nКоманда останется: она принадлежит всей команде. Отменить это нельзя.",
-        "kk": "🗑 Almasu сіз туралы сақтайтынның бәрі жойылады: профиль, барлық хабарландыруларыңыз фотоларымен (сайттан да, ортақ чаттан да) және таңдаған тіліңіз.\n\nКоманда қалады: ол бүкіл командаға тиесілі. Мұны қайтару мүмкін емес.",
+        "en": "🗑 This deletes everything Almasu keeps about you: your profile, all your listings with their photos (also from the website and the community chat), part alerts, reviews, and your language choice.\n\nYour team stays: it belongs to the whole team. This cannot be undone.",
+        "ru": "🗑 Будет удалено всё, что Almasu хранит о вас: профиль, все ваши объявления с фото (и с сайта, и из общего чата), уведомления о деталях, отзывы и выбранный язык.\n\nКоманда останется: она принадлежит всей команде. Отменить это нельзя.",
+        "kk": "🗑 Almasu сіз туралы сақтайтынның бәрі жойылады: профиль, барлық хабарландыруларыңыз фотоларымен (сайттан да, ортақ чаттан да), бөлшек хабарламалары, пікірлер және таңдаған тіліңіз.\n\nКоманда қалады: ол бүкіл командаға тиесілі. Мұны қайтару мүмкін емес.",
     },
     "btn_forget_yes": {
         "en": "🗑 Delete everything",
@@ -901,6 +901,120 @@ _TEXTS: dict[str, dict[str, str]] = {
         "en": "You left {team}. How will you post now?",
         "ru": "Вы вышли из {team}. Как теперь будете размещать?",
         "kk": "Сіз {team} командасынан шықтыңыз. Енді қалай жариялайсыз?",
+    },
+
+    # --- part alerts ------------------------------------------------------------
+    "btn_alerts": {"en": "🔔 Alerts", "ru": "🔔 Уведомления", "kk": "🔔 Хабарламалар"},
+    "cmd_alerts": {
+        "en": "Tell me when a part shows up",
+        "ru": "Сообщить, когда появится деталь",
+        "kk": "Бөлшек шыққанда хабарлау",
+    },
+    "alerts_list": {
+        "en": "🔔 I will message you when someone puts up:",
+        "ru": "🔔 Напишу вам, когда кто-то выставит:",
+        "kk": "🔔 Біреу мына бөлшекті шығарғанда жазамын:",
+    },
+    "alerts_empty": {
+        "en": "🔔 No alerts yet. Add a part, and I will message you as soon as a team puts it up.",
+        "ru": "🔔 Уведомлений пока нет. Добавьте деталь, и я напишу, как только какая-то команда её выставит.",
+        "kk": "🔔 Әзірге хабарлама жоқ. Бөлшекті қосыңыз, қандай да бір команда оны шығарған бойда жазамын.",
+    },
+    "btn_alert_add": {"en": "➕ Add a part", "ru": "➕ Добавить деталь", "kk": "➕ Бөлшек қосу"},
+    "alert_ask": {
+        "en": "Which part are you waiting for?",
+        "ru": "Какую деталь вы ждёте?",
+        "kk": "Қай бөлшекті күтесіз?",
+    },
+    "alert_added": {
+        "en": "🔔 Done: I will message you when someone puts up {part}.",
+        "ru": "🔔 Готово: напишу, когда кто-то выставит {part}.",
+        "kk": "🔔 Дайын: біреу {part} шығарғанда жазамын.",
+    },
+    "alert_exists": {
+        "en": "🔔 You already wait for {part}.",
+        "ru": "🔔 Вы уже ждёте {part}.",
+        "kk": "🔔 Сіз {part} бөлшегін күтіп отырсыз.",
+    },
+    "alerts_full": {
+        "en": "You have {max} alerts, the limit. Remove one first.",
+        "ru": "У вас уже {max} уведомлений, это предел. Сначала удалите одно.",
+        "kk": "Сізде {max} хабарлама бар, бұл шек. Алдымен біреуін өшіріңіз.",
+    },
+    "alert_deleted": {"en": "Removed", "ru": "Удалено", "kk": "Өшірілді"},
+    "alert_hit": {
+        "en": "🔔 The part you were waiting for is up:",
+        "ru": "🔔 Появилась деталь, которую вы ждали:",
+        "kk": "🔔 Сіз күткен бөлшек шықты:",
+    },
+
+    # --- contacts and reviews ---------------------------------------------------
+    "btn_contact_seller": {"en": "✉️ Message the seller", "ru": "✉️ Написать продавцу", "kk": "✉️ Сатушыға жазу"},
+    "btn_write_seller": {"en": "✉️ Message @{username}", "ru": "✉️ Написать @{username}", "kk": "✉️ @{username} жазу"},
+    "lst_rating": {"en": "Reviews: {value}", "ru": "Отзывы: {value}", "kk": "Пікірлер: {value}"},
+    "deal_listing_gone": {
+        "en": "This listing is closed: the part is gone or the seller took it down.",
+        "ru": "Это объявление закрыто: деталь ушла или продавец его снял.",
+        "kk": "Бұл хабарландыру жабық: бөлшек кетті немесе сатушы оны алып тастады.",
+    },
+    "deal_no_username": {
+        "en": "The seller has no Telegram @username right now, so I can't connect you.",
+        "ru": "У продавца сейчас нет @username в Telegram, поэтому связать вас не получится.",
+        "kk": "Сатушының қазір Telegram-да @username жоқ, сондықтан байланыстыра алмаймын.",
+    },
+    "deal_contact_hint": {
+        "en": "Write to the seller in Telegram. After the deal I will ask you how it went: your 👍 or 👎 helps other teams.",
+        "ru": "Напишите продавцу в Telegram. После сделки я спрошу, как всё прошло: ваш 👍 или 👎 поможет другим командам.",
+        "kk": "Сатушыға Telegram-да жазыңыз. Мәміледен кейін қалай өткенін сұраймын: сіздің 👍 не 👎 басқа командаларға көмектеседі.",
+    },
+    "deal_who": {
+        "en": "Who got the part? These people asked me for your contact. I will ask the one you pick to rate the deal.",
+        "ru": "Кому ушла деталь? Эти люди брали у меня ваш контакт. Того, кого выберете, я попрошу оценить сделку.",
+        "kk": "Бөлшек кімге кетті? Бұл адамдар менен байланысыңызды алды. Таңдағаныңыздан мәмілені бағалауды сұраймын.",
+    },
+    "btn_deal_none": {"en": "None of them", "ru": "Никому из них", "kk": "Ешқайсысына"},
+    "deal_none": {"en": "Got it.", "ru": "Понятно.", "kk": "Түсінікті."},
+    "deal_asked": {
+        "en": "Asked {buyer} to rate the deal.",
+        "ru": "Попросил {buyer} оценить сделку.",
+        "kk": "{buyer} мәмілені бағалауын сұрадым.",
+    },
+    "deal_buyer_unreachable": {
+        "en": "I can't reach {buyer}: the bot is stopped in that chat.",
+        "ru": "Не могу написать {buyer}: в этом чате бот остановлен.",
+        "kk": "{buyer} жаза алмаймын: ол ботты тоқтатқан.",
+    },
+    "deal_already_asked": {
+        "en": "This buyer was already asked.",
+        "ru": "Этого покупателя уже спросили.",
+        "kk": "Бұл сатып алушыдан сұралған.",
+    },
+    "deal_rate": {
+        "en": "{seller} says #{id} ({part}) went to you. How was the deal?",
+        "ru": "По словам {seller}, #{id} ({part}) ушла вам. Как прошла сделка?",
+        "kk": "{seller} #{id} ({part}) сізге кеткенін белгіледі. Мәміле қалай өтті?",
+    },
+    "btn_vote_up": {"en": "👍 All good", "ru": "👍 Всё хорошо", "kk": "👍 Бәрі жақсы"},
+    "btn_vote_down": {"en": "👎 Something went wrong", "ru": "👎 Были проблемы", "kk": "👎 Мәселе болды"},
+    "deal_thanks": {
+        "en": "Thanks, saved. Other teams will see it next to the seller.",
+        "ru": "Спасибо, сохранил. Другие команды увидят это рядом с продавцом.",
+        "kk": "Рақмет, сақтадым. Басқа командалар мұны сатушының жанынан көреді.",
+    },
+    "deal_already_voted": {
+        "en": "This deal is already rated.",
+        "ru": "Эта сделка уже оценена.",
+        "kk": "Бұл мәміле бағаланған.",
+    },
+    "deal_voted_up": {
+        "en": "👍 The buyer of #{id} rated the deal: all good.",
+        "ru": "👍 Покупатель по #{id} оценил сделку: всё хорошо.",
+        "kk": "👍 #{id} сатып алушысы мәмілені бағалады: бәрі жақсы.",
+    },
+    "deal_voted_down": {
+        "en": "👎 The buyer of #{id} rated the deal: something went wrong.",
+        "ru": "👎 Покупатель по #{id} оценил сделку: были проблемы.",
+        "kk": "👎 #{id} сатып алушысы мәмілені бағалады: мәселе болды.",
     },
 }
 

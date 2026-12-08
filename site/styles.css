@@ -1719,3 +1719,9 @@ main { counter-reset: view; }
   border-radius: 50% !important; background: rgb(15 47 92 / 0.75); color: #fff;
 }
 .intro-btn:hover { background: rgb(15 47 92 / 0.92); }
+
+/* Part alerts and seller reviews */
+.part-notify { font-size: var(--step--1); color: var(--tile); white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.part-notify:hover { color: var(--ink); }
+@media (max-width: 640px) { .part-notify { white-space: normal; text-align: end; } }
+.rating { white-space: nowrap; font-variant-numeric: tabular-nums; }

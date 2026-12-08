@@ -246,6 +246,11 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
         await post_listing(bot, full, user.get("team"), call.from_user.username)
     except Exception:
         logging.exception("could not post listing %s to the community", listing["id"])
+    try:  # and everyone who asked to be told when this part shows up
+        from app.handlers.alerts import notify_alerts
+        await notify_alerts(bot, full, call.from_user.id)
+    except Exception:
+        logging.exception("could not send alerts for listing %s", listing["id"])
 
     shown = format_listing(full, lang)
     await call.message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))

@@ -263,6 +263,14 @@ async def parts_in_category(category: str, program: str = "FTC", limit: int = 60
     return await asyncio.to_thread(run)
 
 
+async def find_part_by_sku(sku: str) -> dict | None:
+    def run():
+        res = _client.table("parts").select("*").eq("sku", sku).order("id").limit(1).execute()
+        return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
 async def get_part(part_id: int) -> dict | None:
     def run():
         res = _client.table("parts").select("*").eq("id", part_id).limit(1).execute()
@@ -359,10 +367,14 @@ async def user_listing_rows(tg_id: int) -> list[dict]:
 
 async def forget_user(tg_id: int) -> None:
     """/forget: removes what is left about a user once their listings are deleted:
-    the profile, the language choice and any team request. Teams stay: they
+    the profile, the language choice, any team request, part alerts, contacts
+    asked for and reviews given or received. Teams stay: they
     belong to the team, not to one member."""
     def run():
         _client.table("team_requests").delete().eq("tg_id", tg_id).execute()
+        _client.table("part_alerts").delete().eq("tg_id", tg_id).execute()
+        _client.table("listing_contacts").delete().eq("buyer_tg_id", tg_id).execute()
+        _client.table("reviews").delete().or_(f"seller_tg_id.eq.{tg_id},buyer_tg_id.eq.{tg_id}").execute()
         _client.table("users").delete().eq("tg_id", tg_id).execute()
         _client.table("user_prefs").delete().eq("tg_id", tg_id).execute()
 
@@ -394,6 +406,133 @@ async def set_community_post(listing_id: int, post: dict | None) -> None:
         _client.table("listings").update({"community_post": post}).eq("id", listing_id).execute()
 
     await asyncio.to_thread(run)
+
+
+# --- part alerts (supabase/alerts_reviews.sql) ------------------------------
+
+MAX_ALERTS = 20
+
+
+def _duplicate(exc: Exception) -> bool:
+    return "duplicate key" in str(exc) or "23505" in str(exc)
+
+
+async def user_alerts(tg_id: int) -> list[dict]:
+    def run():
+        res = (_client.table("part_alerts").select("id, query, part:parts(*)")
+               .eq("tg_id", tg_id).order("created_at").execute())
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
+async def add_alert(tg_id: int, part_id: int | None = None, query: str | None = None) -> dict | None:
+    """None if the user already waits for this part."""
+    def run():
+        try:
+            res = _client.table("part_alerts").insert(
+                {"tg_id": tg_id, "part_id": part_id, "query": query}).execute()
+        except Exception as exc:
+            if _duplicate(exc):
+                return None
+            raise
+        return res.data[0]
+
+    return await asyncio.to_thread(run)
+
+
+async def delete_alert(alert_id: int, tg_id: int) -> bool:
+    def run():
+        res = _client.table("part_alerts").delete().eq("id", alert_id).eq("tg_id", tg_id).execute()
+        return bool(res.data)
+
+    return await asyncio.to_thread(run)
+
+
+def _words(text: str) -> list[str]:
+    return re.findall(r"\w+", text.lower())
+
+
+async def alert_recipients(part_id: int | None, label: str) -> set[int]:
+    """Who waits for a part that was just put up: alerts on that catalog part,
+    open "wanted" listings for it, and word alerts whose every word is in its name."""
+    haystack = " ".join(_words(label))
+
+    def run():
+        ids: set[int] = set()
+        if part_id is not None:
+            res = _client.table("part_alerts").select("tg_id").eq("part_id", part_id).execute()
+            ids |= {row["tg_id"] for row in res.data}
+            res = (_client.table("listings").select("user_tg_id").eq("type", "wanted")
+                   .eq("status", "active").eq("want_part_id", part_id).execute())
+            ids |= {row["user_tg_id"] for row in res.data}
+        res = (_client.table("part_alerts").select("tg_id, query")
+               .not_.is_("query", "null").limit(5000).execute())
+        for row in res.data:
+            words = _words(row["query"])
+            if words and all(w in haystack for w in words):
+                ids.add(row["tg_id"])
+        return ids
+
+    return await asyncio.to_thread(run)
+
+
+# --- contacts and reviews (supabase/alerts_reviews.sql) --------------------
+
+async def add_contact(listing_id: int, buyer_tg_id: int, buyer_name: str) -> None:
+    def run():
+        (_client.table("listing_contacts")
+         .upsert({"listing_id": listing_id, "buyer_tg_id": buyer_tg_id, "buyer_name": buyer_name},
+                 on_conflict="listing_id,buyer_tg_id", ignore_duplicates=True)
+         .execute())
+
+    await asyncio.to_thread(run)
+
+
+async def listing_contacts(listing_id: int) -> list[dict]:
+    def run():
+        res = (_client.table("listing_contacts").select("buyer_tg_id, buyer_name")
+               .eq("listing_id", listing_id).order("created_at").execute())
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
+async def create_review(listing_id: int, seller_tg_id: int, buyer_tg_id: int) -> dict | None:
+    """Opens a review the buyer can vote on. None if this buyer was already asked."""
+    def run():
+        try:
+            res = _client.table("reviews").insert({"listing_id": listing_id, "seller_tg_id": seller_tg_id,
+                                                   "buyer_tg_id": buyer_tg_id}).execute()
+        except Exception as exc:
+            if _duplicate(exc):
+                return None
+            raise
+        return res.data[0]
+
+    return await asyncio.to_thread(run)
+
+
+async def cast_vote(review_id: int, buyer_tg_id: int, vote: int) -> dict | None:
+    """Only the asked buyer, only once: the update matches while the vote is empty."""
+    now = datetime.now(timezone.utc).isoformat()
+
+    def run():
+        res = (_client.table("reviews").update({"vote": vote, "voted_at": now})
+               .eq("id", review_id).eq("buyer_tg_id", buyer_tg_id).is_("vote", "null").execute())
+        return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
+async def seller_rating(tg_id: int) -> tuple[int, int]:
+    def run():
+        res = (_client.table("reviews").select("vote").eq("seller_tg_id", tg_id)
+               .not_.is_("vote", "null").execute())
+        votes = [row["vote"] for row in res.data]
+        return votes.count(1), votes.count(-1)
+
+    return await asyncio.to_thread(run)
 
 
 # --- photos ----------------------------------------------------------------

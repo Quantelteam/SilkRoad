@@ -18,7 +18,7 @@ from app import db
 from app.filters import PLAIN_TEXT
 from app.i18n import category_name, t
 from app.keyboards import inline
-from app.states import EditListing, NewListing
+from app.states import Alerts, EditListing, NewListing
 from app.texts import part_label
 
 router = Router()
@@ -26,7 +26,7 @@ router = Router()
 Resolver = Callable[[Message, FSMContext, dict | None, str | None, str], Awaitable[None]]
 RESOLVERS: dict[str, Resolver] = {}
 
-PICK_STATES = StateFilter(NewListing.part, EditListing.part)
+PICK_STATES = StateFilter(NewListing.part, EditListing.part, Alerts.part)
 MAX_FREE_TEXT = 80
 
 

@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, botStartLink } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -141,12 +141,21 @@ function partRow(part, count, inShop) {
       count
         ? h('a', { class: 'part-count', href: `listings.html?part=${encodeURIComponent(part.id)}` }, t('count.listings', { n: count }))
         : h('span', { class: 'part-count is-zero' }, t('catalog.noListings')),
+      count ? null : notifyLink(part),
       // New from the partner shop: the way out when no team has the part.
       inShop
         ? h('a', { class: 'part-shop', href: shopUrl(part.sku, config), target: '_blank', rel: 'noopener', title: t('shop.title') },
           t('shop.inStock', { n: inShop }))
         : null),
   );
+}
+
+/** "Tell me when it shows up": opens the bot, which sets a part alert. */
+function notifyLink(part) {
+  const href = part.sku ? botStartLink(config.botUsername, `p${part.sku}`) : null;
+  return href
+    ? h('a', { class: 'part-notify', href, target: '_blank', rel: 'noopener', title: t('catalog.notifyTitle') }, t('catalog.notify'))
+    : null;
 }
 
 /** "REV Robotics" → "rev-robotics", for in-page brand anchors. */

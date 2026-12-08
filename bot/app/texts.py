@@ -33,7 +33,28 @@ def _side(part: dict | None, text: str | None) -> str | None:
     return text
 
 
-def format_listing(listing: dict, lang: str, team: dict | None = None, username: str | None = None) -> str:
+def listing_title(listing: dict) -> str:
+    """The part a listing is about: what is sought for "wanted", else what is offered."""
+    if listing["type"] == "wanted":
+        return _side(listing.get("want_part"), listing.get("want_text")) or "-"
+    return _side(listing.get("have_part"), listing.get("have_text")) or "-"
+
+
+def part_words(part: dict | None, text: str | None) -> str:
+    """Everything a word alert can match: brand, name and SKU, or the typed name."""
+    if part:
+        return " ".join(filter(None, (part.get("brand"), part.get("name"), part.get("sku"))))
+    return text or ""
+
+
+def rating_label(up: int, down: int) -> str | None:
+    if not up and not down:
+        return None
+    return f"👍 {up} · 👎 {down}"
+
+
+def format_listing(listing: dict, lang: str, team: dict | None = None, username: str | None = None,
+                   rating: tuple[int, int] | None = None) -> str:
     kind = listing["type"]
     header = f"<b>{type_label(kind, lang)}</b>"
     if listing.get("id"):
@@ -65,6 +86,8 @@ def format_listing(listing: dict, lang: str, team: dict | None = None, username:
         lines.append(t("lst_city", lang, value=escape(listing['city'])))
     if username:
         lines.append(t("lst_contact", lang, value=username))
+    if rating and rating_label(*rating):
+        lines.append(t("lst_rating", lang, value=rating_label(*rating)))
 
     photos = listing.get("photos") or []
     if photos:

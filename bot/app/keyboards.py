@@ -14,11 +14,13 @@ MY_LISTINGS = all_translations("btn_my_listings")
 WEBSITE = all_translations("btn_website")
 LANGUAGE = all_translations("btn_language")
 TEAM = all_translations("btn_team")
+ALERTS = all_translations("btn_alerts")
 
 
 def main_menu(lang: str) -> ReplyKeyboardMarkup:
     rows = [[KeyboardButton(text=t("btn_new_listing", lang))],
-            [KeyboardButton(text=t("btn_my_listings", lang)), KeyboardButton(text=t("btn_team", lang))]]
+            [KeyboardButton(text=t("btn_my_listings", lang)), KeyboardButton(text=t("btn_team", lang))],
+            [KeyboardButton(text=t("btn_alerts", lang))]]
     last = [KeyboardButton(text=t("btn_language", lang))]
     if settings.site_url:
         last.insert(0, KeyboardButton(text=t("btn_website", lang)))
@@ -28,6 +30,11 @@ def main_menu(lang: str) -> ReplyKeyboardMarkup:
 
 def language_kb() -> InlineKeyboardMarkup:
     return inline([[(LANG_NAMES[code], f"lang:{code}")] for code in LANGS])
+
+
+def contact_link(bot_username: str, listing_id: int) -> str:
+    """Contact goes through the bot, so it knows whom to ask for a review later."""
+    return f"https://t.me/{bot_username}?start=c{listing_id}"
 
 
 def site_link(listing_id: int | None = None) -> str | None:

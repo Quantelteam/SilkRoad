@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, LISTING_TYPES, CONDITIONS, telegramLink } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, LISTING_TYPES, CONDITIONS, telegramLink, botStartLink } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, teamNode, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -296,12 +296,12 @@ function terms(listing) {
 }
 
 function contact(listing) {
-  const href = demo ? null : telegramLink(listing.username);
+  // Through the bot: it hands over the seller's Telegram and, after the deal, asks the buyer for a 👍 or 👎.
+  const href = demo || !telegramLink(listing.username) ? null : botStartLink(config.botUsername, `c${listing.id}`) ?? telegramLink(listing.username);
   if (!href) {
     return h('span', { class: 'contact is-disabled' }, demo ? t('contact.example') : t('contact.noUsername'));
   }
-  // The button names the team; the link still opens the poster's own Telegram chat.
-  return h('a', { class: 'contact', href, target: '_blank', rel: 'noopener noreferrer', title: `Telegram: @${listing.username}` },
+  return h('a', { class: 'contact', href, target: '_blank', rel: 'noopener noreferrer', title: t('contact.viaBot', { username: listing.username }) },
     svg(UI_ICONS.telegram, { size: 18 }),
     listing.team.private ? t('contact.messageSeller') : t('contact.message', { team: listing.team.name }));
 }
@@ -326,6 +326,13 @@ function priceLine(listing) {
   }
 }
 
+/** "👍 5 · 👎 1" from buyers' reviews of the seller, or nothing before the first one. */
+function ratingNode(listing) {
+  const { up = 0, down = 0 } = listing.rating ?? {};
+  if (!up && !down) return null;
+  return h('span', { class: 'rating', title: t('rating.title') }, ` 👍 ${up} · 👎 ${down}`);
+}
+
 /** "New at STEMShop: N in stock" when the partner shop has this part new, else nothing. */
 function shopLine(listing) {
   const part = mainPart(listing);
@@ -348,7 +355,7 @@ function card(listing) {
       listing.condition ? h('span', { class: 'card-cond' }, CONDITION_LABELS[listing.condition]) : null,
       h('p', { class: 'card-meta' },
         h('span', null, `${listing.city} · ${formatAge(listing.createdAt)}`),
-        h('span', { class: 'team' }, teamNode(listing.team, teamLabel(listing.team)))),
+        h('span', { class: 'team' }, teamNode(listing.team, teamLabel(listing.team)), ratingNode(listing))),
       shopLine(listing),
     ),
     h('div', { class: 'card-foot' }, contact(listing)),
@@ -384,7 +391,7 @@ function openDetail(id, { fromUrl = false } = {}) {
       terms(listing),
       listing.notes ? h('p', { class: 'detail-notes' }, listing.notes) : null,
       h('dl', { class: 'facts' },
-        fact(t(listing.team.private ? 'detail.seller' : 'detail.team'), teamNode(listing.team, teamLabel(listing.team))),
+        fact(t(listing.team.private ? 'detail.seller' : 'detail.team'), [teamNode(listing.team, teamLabel(listing.team)), ratingNode(listing)]),
         fact(t('detail.city'), listing.city),
         listing.condition ? fact(t('detail.condition'), CONDITION_LABELS[listing.condition]) : null,
         part?.sku ? fact(t('detail.partNumber'), part.sku) : null,

@@ -25,6 +25,7 @@ def commands(lang: str = "en") -> list[BotCommand]:
         BotCommand(command="start", description=t("cmd_start", lang)),
         BotCommand(command="help", description=t("cmd_help", lang)),
         BotCommand(command="team", description=t("cmd_team", lang)),
+        BotCommand(command="alerts", description=t("cmd_alerts", lang)),
         BotCommand(command="lang", description=t("cmd_lang", lang)),
         BotCommand(command="cancel", description=t("cmd_cancel", lang)),
         BotCommand(command="forget", description=t("cmd_forget", lang)),

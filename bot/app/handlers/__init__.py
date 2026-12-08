@@ -1,6 +1,7 @@
 from aiogram import F, Router
 
-from app.handlers import common, community, listing_create, moderation, my_listings, parts_picker, registration
+from app.handlers import (alerts, common, community, deals, listing_create, moderation, my_listings, parts_picker,
+                          registration)
 
 
 def build_router() -> Router:
@@ -11,6 +12,8 @@ def build_router() -> Router:
     private.callback_query.filter(F.message.chat.type == "private")
     private.include_routers(
         moderation.router,
+        deals.router,
+        alerts.router,
         registration.router,
         common.commands,
         listing_create.router,

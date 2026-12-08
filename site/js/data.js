@@ -66,6 +66,12 @@ export function safeHttpsUrl(value) {
   }
 }
 
+/** A link that opens the bot with /start <payload>: "c12" (contact for listing 12), "p5203-2402-0001" (alert for a part number). */
+export function botStartLink(botUsername, payload) {
+  const base = telegramLink(botUsername);
+  return base && /^(c\d{1,12}|p[A-Za-z0-9_-]{1,60})$/.test(String(payload)) ? `${base}?start=${payload}` : null;
+}
+
 /** Contact link for a validated username, or null. */
 export function telegramLink(username) {
   const name = safeUsername(username);
@@ -196,6 +202,10 @@ function botSide(name, brand, category, partsByKey) {
  * @param {{ supabaseUrl?: string, partsByKey?: Map<string, Part> }} ctx
  * @returns {Listing | null}
  */
+function cleanCount(value) {
+  return Number.isInteger(value) && value > 0 ? value : 0;
+}
+
 export function normalizeBotRow(row, ctx) {
   if (!row || typeof row !== 'object' || row.status !== 'active') return null;
   const id = typeof row.id === 'number' || typeof row.id === 'string' ? String(row.id) : null;
@@ -240,6 +250,7 @@ export function normalizeBotRow(row, ctx) {
       ? { number: teamNumber, name: teamName, program: row.team_program === 'FLL' ? 'FLL' : 'FTC', verified: row.team_verified === true }
       : { number: null, name: '', program: null, verified: false, private: true },
     username: safeUsername(row.username),
+    rating: { up: cleanCount(row.seller_up), down: cleanCount(row.seller_down) },
     photos: /** @type {string[]} */ (photos),
     createdAt,
   };

@@ -29,3 +29,7 @@ class EditListing(StatesGroup):
     condition = State()
     note = State()
     photos = State()
+
+
+class Alerts(StatesGroup):
+    part = State()      # part picker

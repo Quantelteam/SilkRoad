@@ -16,7 +16,7 @@ from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from app import db
 from app.i18n import t
-from app.keyboards import site_link
+from app.keyboards import contact_link, site_link
 from app.texts import format_listing
 
 router = Router()
@@ -30,12 +30,12 @@ def _bot_link(username: str) -> str:
 
 
 def _post_kb(listing_id: int, bot_username: str, lang: str) -> InlineKeyboardMarkup:
-    row = []
+    row = [InlineKeyboardButton(text=t("btn_contact_seller", lang), url=contact_link(bot_username, listing_id))]
     url = site_link(listing_id)
     if url:
         row.append(InlineKeyboardButton(text=t("community_btn_site", lang), url=url))
-    row.append(InlineKeyboardButton(text=t("community_btn_bot", lang), url=_bot_link(bot_username) + "?start=new"))
-    return InlineKeyboardMarkup(inline_keyboard=[row])
+    second = [InlineKeyboardButton(text=t("community_btn_bot", lang), url=_bot_link(bot_username) + "?start=new")]
+    return InlineKeyboardMarkup(inline_keyboard=[row, second])
 
 
 async def post_listing(bot: Bot, listing: dict, team: dict | None, username: str | None) -> None:
@@ -45,7 +45,11 @@ async def post_listing(bot: Bot, listing: dict, team: dict | None, username: str
         return
     lang = target.get("lang", "ru")
     me = await bot.get_me()
-    text = f"{t('community_new', lang)}\n\n{format_listing(listing, lang, team=team, username=username)}"
+    try:
+        rating = await db.seller_rating(listing["user_tg_id"])
+    except Exception:  # alerts_reviews.sql not applied yet
+        rating = None
+    text = f"{t('community_new', lang)}\n\n{format_listing(listing, lang, team=team, username=username, rating=rating)}"
     kb = _post_kb(listing["id"], me.username, lang)
     photos = listing.get("photos") or []
     common = {"chat_id": target["chat_id"], "message_thread_id": target.get("thread_id"), "reply_markup": kb}

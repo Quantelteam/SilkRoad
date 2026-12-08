@@ -58,6 +58,8 @@ async def close_listing(call: CallbackQuery, bot: Bot, lang: str) -> None:
     await remove_post(bot, listing)
     await call.message.edit_text(t("listing_closed", lang, id=listing_id))
     await call.answer()
+    from app.handlers.deals import ask_who_bought
+    await ask_who_bought(call.message, listing, call.from_user.id, lang)
 
 
 # --- edit ------------------------------------------------------------------
