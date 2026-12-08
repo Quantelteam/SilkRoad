@@ -1702,15 +1702,6 @@ main { counter-reset: view; }
 .motion .steps li { transition: opacity .4s; }
 .motion .steps li:not(.lit) { opacity: .5; }
 
-/* Partnership bar above every page */
-.announce {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;
-  padding: 8px var(--gutter); background: var(--ink); color: var(--bg);
-  font-size: var(--step--1); text-align: center;
-}
-.announce-tag { border: 1px solid currentColor; padding: 1px 8px; font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
-.announce a { color: inherit; font-weight: 600; }
-
 /* The intro is the 16:9 manifesto now: a framed view beside the hero text. */
 .intro { width: 100%; aspect-ratio: 16 / 9; margin: 8px 0 40px; }
 @media (min-width: 1040px) {
