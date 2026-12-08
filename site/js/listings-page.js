@@ -426,7 +426,7 @@ function photoCredit(listing, part) {
   const source = photoSource(part);
   return h('p', { class: 'photo-credit' },
     t('photo.creditBefore'),
-    part.url ? h('a', { href: part.url, target: '_blank', rel: 'noopener noreferrer' }, source) : source, t('photo.creditAfter'));
+    source, t('photo.creditAfter'));
 }
 
 function fact(label, value) {

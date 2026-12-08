@@ -135,7 +135,7 @@ function partRow(part, count, inShop) {
   return h('li', { class: 'part-row' },
     thumb,
     h('span', { class: 'part-name' },
-      part.url ? h('a', { href: part.url, target: '_blank', rel: 'noopener noreferrer', title: t('catalog.productPage') }, part.name) : part.name),
+      part.name),
     h('span', { class: 'part-sku' }, part.sku ?? ''),
     h('span', { class: 'part-avail' },
       count
