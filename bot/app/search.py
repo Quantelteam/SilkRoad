@@ -43,8 +43,8 @@ SYNONYMS = {
     "набор": ("kit", "set"),
 }
 
-_stock: tuple[float, dict[str, int]] = (0.0, {})
-_parts: tuple[float, list[dict]] = (0.0, [])
+_stock: tuple[float, dict[str, int]] | None = None
+_parts: tuple[float, list[dict]] | None = None
 
 
 def _norm(text: str) -> str:
@@ -96,20 +96,20 @@ def _fetch_stock() -> dict[str, int]:
 
 async def shop_stock() -> dict[str, int]:
     global _stock
-    if time.monotonic() - _stock[0] < STOCK_TTL:
+    if _stock and time.monotonic() - _stock[0] < STOCK_TTL:
         return _stock[1]
     try:
         stock = await asyncio.to_thread(_fetch_stock)
     except Exception:
         logging.warning("STEMShop stock unavailable for search")
-        return _stock[1]
+        return _stock[1] if _stock else {}
     _stock = (time.monotonic(), stock)
     return stock
 
 
 async def _catalog() -> list[dict]:
     global _parts
-    if time.monotonic() - _parts[0] < 3600 and _parts[1]:
+    if _parts and time.monotonic() - _parts[0] < 3600:
         return _parts[1]
     parts = await db.all_parts()
     _parts = (time.monotonic(), parts)
