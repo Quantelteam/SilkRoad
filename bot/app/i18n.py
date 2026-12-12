@@ -112,6 +112,7 @@ _TEXTS: dict[str, dict[str, str]] = {
         "en": "<b>Almasu</b>\n\n"
               "➕ New listing — post a part you have, need, sell or give away.\n"
               "📋 My listings — edit or close your listings.\n"
+              "🔎 Looking for a part? Just write its name, like “motor 312”, and I will find listings.\n"
               "{site_line}"
               "\nDeals happen in Telegram: teams see your @username on the website and write to you.\n"
               "/lang — change the language.\n"
@@ -120,6 +121,7 @@ _TEXTS: dict[str, dict[str, str]] = {
               "➕ Новое объявление — разместите деталь, которая у вас есть, нужна, продаётся или "
               "отдаётся даром.\n"
               "📋 Мои объявления — изменить или закрыть ваши объявления.\n"
+              "🔎 Ищете деталь? Просто напишите её название, например «мотор 312», и я найду объявления.\n"
               "{site_line}"
               "\nСделки проходят в Telegram: команды видят ваш @username на сайте и пишут вам.\n"
               "/lang — сменить язык.\n"
@@ -128,6 +130,7 @@ _TEXTS: dict[str, dict[str, str]] = {
               "➕ Жаңа хабарландыру — өзіңізде бар, керек, сатылатын немесе тегін берілетін "
               "бөлшекті жариялаңыз.\n"
               "📋 Менің хабарландыруларым — хабарландыруларыңызды өзгерту немесе жабу.\n"
+              "🔎 Бөлшек іздейсіз бе? Атауын жазыңыз, мысалы «motor 312», хабарландыруларды табамын.\n"
               "{site_line}"
               "\nКелісім Telegram-да жасалады: командалар сайттан сіздің @username атыңызды көріп, "
               "сізге жазады.\n"
@@ -1015,6 +1018,31 @@ _TEXTS: dict[str, dict[str, str]] = {
         "en": "👎 The buyer of #{id} rated the deal: something went wrong.",
         "ru": "👎 Покупатель по #{id} оценил сделку: были проблемы.",
         "kk": "👎 #{id} сатып алушысы мәмілені бағалады: мәселе болды.",
+    },
+
+    # --- search -----------------------------------------------------------------
+    "cmd_find": {"en": "Find a part", "ru": "Найти деталь", "kk": "Бөлшек табу"},
+    "find_usage": {
+        "en": "Write what you are looking for, for example: /find motor 312",
+        "ru": "Напишите, что ищете, например: /find мотор 312",
+        "kk": "Не іздейтініңізді жазыңыз, мысалы: /find мотор 312",
+    },
+    "find_results": {
+        "en": "🔎 Found for “{query}”:",
+        "ru": "🔎 Нашёл по запросу «{query}»:",
+        "kk": "🔎 «{query}» бойынша таптым:",
+    },
+    "find_none": {
+        "en": "🔎 Nobody has put up “{query}” yet.",
+        "ru": "🔎 «{query}» пока никто не выставил.",
+        "kk": "🔎 «{query}» әзірге ешкім шығармады.",
+    },
+    "find_shop": {"en": "🛒 New at STEMShop:", "ru": "🛒 Новые в STEMShop:", "kk": "🛒 STEMShop-та жаңа:"},
+    "find_qty": {"en": "{n} in stock", "ru": "{n} шт.", "kk": "{n} дана"},
+    "btn_find_alert": {
+        "en": "🔔 Tell me when it shows up",
+        "ru": "🔔 Сообщить, когда появится",
+        "kk": "🔔 Шыққанда хабарлау",
     },
 }
 

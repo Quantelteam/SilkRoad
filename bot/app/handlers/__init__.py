@@ -2,8 +2,8 @@ from aiogram import F, Router
 
 from app.config import ALERTS_ENABLED
 
-from app.handlers import (alerts, common, community, deals, listing_create, moderation, my_listings, parts_picker,
-                          registration)
+from app.handlers import (alerts, common, community, deals, finder, listing_create, moderation, my_listings,
+                          parts_picker, registration)
 
 
 def build_router() -> Router:
@@ -21,6 +21,7 @@ def build_router() -> Router:
         listing_create.router,
         my_listings.router,
         parts_picker.router,
+        finder.router,
         common.fallback,
     )
     router = Router()

@@ -324,6 +324,25 @@ async def update_listing(listing_id: int, tg_id: int, fields: dict) -> dict | No
     return await asyncio.to_thread(run)
 
 
+async def active_offers(limit: int = 1000) -> list[dict]:
+    """Every active listing that offers a part (sell, trade, give), newest first, with its seller."""
+    def run():
+        res = (_client.table("listings").select(_LISTING_SELECT + ", seller:users(username, team:teams(*))")
+               .eq("status", "active").neq("type", "wanted")
+               .order("created_at", desc=True).limit(limit).execute())
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
+async def all_parts() -> list[dict]:
+    def run():
+        res = _client.table("parts").select("id, name, brand, sku, category, program").execute()
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
 async def recent_listings(limit: int = 10) -> list[dict]:
     """The newest active listings of every team, for admins."""
     def run():

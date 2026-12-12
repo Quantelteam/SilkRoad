@@ -91,7 +91,12 @@ async def forget_decision(call: CallbackQuery, bot: Bot, state: FSMContext, lang
 
 
 @fallback.message()
-async def unknown_message(message: Message, user: dict | None, lang: str) -> None:
+async def unknown_message(message: Message, bot: Bot, state: FSMContext, user: dict | None, lang: str) -> None:
+    text = message.text or ""
+    if text and not text.startswith("/") and await state.get_state() is None:
+        from app.handlers.finder import answer
+        await answer(message, bot, text, lang, quiet=False, state=state)
+        return
     if not user:
         await message.answer(t("send_start", lang))
         return

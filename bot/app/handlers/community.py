@@ -1,17 +1,18 @@
 """Almasu in a community group with topics (FIRST Central Asia Community).
 
-In a group the bot only posts: every new listing goes into one topic, with
-buttons to the listing on the website and to the bot. Closing or removing a
-listing deletes its post. An admin picks the topic by sending /here in it,
-and /nothere stops the posts. Everything else in a group is ignored, apart
-from a one-line pointer to the private chat when someone calls the bot.
+Every new listing goes into one topic, with buttons to message the seller and
+to the website. Closing or removing a listing deletes its post. An admin picks
+the topic by sending /here in it, and /nothere stops the posts. Members can ask
+for a part (/find, a mention, or "ищу ..."), and the bot answers with matching
+listings (see handlers/finder.py). Other messages are ignored and not stored.
 """
 
 import logging
+import re
 from html import escape
 
 from aiogram import Bot, F, Router
-from aiogram.filters import Command
+from aiogram.filters import Command, CommandObject
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from app import db
@@ -87,6 +88,26 @@ async def set_topic(message: Message, lang: str) -> None:
     await db.set_setting(SETTING, {"chat_id": message.chat.id, "thread_id": thread, "lang": "ru",
                                    "title": message.chat.title})
     await message.reply(t("community_on", lang, chat=escape(message.chat.title or "")))
+
+
+@router.message(Command("find"))
+async def find_in_group(message: Message, command: CommandObject, bot: Bot, lang: str) -> None:
+    from app.handlers.finder import answer
+    await answer(message, bot, command.args or "", lang, quiet=False)
+
+
+@router.message(F.text, ~F.text.startswith("/"))
+async def requests_in_group(message: Message, bot: Bot, lang: str) -> None:
+    """A message that mentions the bot, or reads like "ищу ...": answer if something matches."""
+    from app.handlers.finder import answer, is_request
+    me = await bot.me()
+    mention = f"@{me.username}".lower()
+    text = message.text
+    if mention in text.lower():
+        query = re.sub(re.escape(mention), " ", text, flags=re.IGNORECASE)
+        await answer(message, bot, query, lang, quiet=False)
+    elif is_request(text):
+        await answer(message, bot, text, lang, quiet=True)
 
 
 @router.message(F.text.startswith("/"))
