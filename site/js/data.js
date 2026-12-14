@@ -204,6 +204,31 @@ function botSide(name, brand, category, partsByKey) {
  * @param {{ supabaseUrl?: string, partsByKey?: Map<string, Part> }} ctx
  * @returns {Listing | null}
  */
+const CONTACT_RE = {
+  line: /^[A-Za-z0-9._-]{2,40}$/,
+  instagram: /^[A-Za-z0-9._]{1,30}$/,
+  telegram: /^[A-Za-z][A-Za-z0-9_]{4,31}$/,
+  phone: /^\+?[0-9][0-9 -]{6,18}$/,
+};
+export const CONTACT_KINDS = Object.keys(CONTACT_RE);
+
+/** A website seller's contact, if it has the shape the API allows; else null. */
+export function cleanContact(kind, value, name) {
+  if (typeof kind !== 'string' || !(kind in CONTACT_RE) || typeof value !== 'string' || !CONTACT_RE[kind].test(value)) return null;
+  return { kind, value, name: cleanText(name, 60) ?? '' };
+}
+
+/** Where a contact opens: LINE, Instagram, Telegram, or the phone app. */
+export function contactUrl({ kind, value }) {
+  switch (kind) {
+    case 'line': return `https://line.me/ti/p/~${encodeURIComponent(value)}`;
+    case 'instagram': return `https://instagram.com/${encodeURIComponent(value)}`;
+    case 'telegram': return `https://t.me/${encodeURIComponent(value)}`;
+    case 'phone': return `tel:${value.replace(/[^+0-9]/g, '')}`;
+    default: return null;
+  }
+}
+
 function cleanCount(value) {
   return Number.isInteger(value) && value > 0 ? value : 0;
 }
@@ -252,6 +277,8 @@ export function normalizeBotRow(row, ctx) {
       ? { number: teamNumber, name: teamName, program: row.team_program === 'FLL' ? 'FLL' : 'FTC', verified: row.team_verified === true }
       : { number: null, name: '', program: null, verified: false, private: true },
     username: safeUsername(row.username),
+    // Posted on the website: the seller's own contact instead of a Telegram account.
+    webContact: cleanContact(row.contact_kind, row.contact, row.seller_name),
     rating: { up: cleanCount(row.seller_up), down: cleanCount(row.seller_down) },
     photos: /** @type {string[]} */ (photos),
     createdAt,

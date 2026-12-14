@@ -50,10 +50,12 @@ async def post_listing(bot: Bot, listing: dict, team: dict | None, username: str
         return
     lang = target.get("lang", "ru")
     me = await bot.get_me()
-    try:
-        rating = await db.seller_rating(listing["user_tg_id"])
-    except Exception:  # alerts_reviews.sql not applied yet
-        rating = None
+    rating = None
+    if listing.get("user_tg_id"):  # website sellers have no reviews yet
+        try:
+            rating = await db.seller_rating(listing["user_tg_id"])
+        except Exception:  # alerts_reviews.sql not applied yet
+            rating = None
     text = f"{t('community_new', lang)}\n\n{format_listing(listing, lang, team=team, username=username, rating=rating)}"
     kb = _post_kb(listing["id"], me.username, lang)
     photos = listing.get("photos") or []

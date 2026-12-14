@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, LISTING_TYPES, CONDITIONS, telegramLink, botStartLink } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, LISTING_TYPES, CONDITIONS, telegramLink, botStartLink, contactUrl } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, teamNode, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -298,6 +298,11 @@ function terms(listing) {
 }
 
 function contact(listing) {
+  if (listing.webContact) {
+    const c = listing.webContact;
+    return h('a', { class: 'contact', href: contactUrl(c), target: '_blank', rel: 'noopener noreferrer' },
+      t('contact.web', { kind: t(`contactKind.${c.kind}`), value: c.value }));
+  }
   // Through the bot: it hands over the seller's Telegram and, after the deal, asks the buyer for a 👍 or 👎.
   const href = demo || !telegramLink(listing.username) ? null : botStartLink(config.botUsername, `c${listing.id}`) ?? telegramLink(listing.username);
   if (!href) {

@@ -15,4 +15,6 @@ export const config = {
   shopSearchUrl: 'https://www.stemshop.kz/search?q=',
   // Catalog "notify me" links open the bot's part alerts; on once supabase/alerts_reviews.sql is applied.
   alertsEnabled: true,
+  // Posting from the website (sell.html): the bot's api/web checks the Google sign-in and writes the listing.
+  webApiUrl: 'https://silkroad-bot.vercel.app/api/web',
 };

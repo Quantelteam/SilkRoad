@@ -1055,6 +1055,17 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "🔔 Шыққанда хабарлау",
     },
 
+    # --- listings posted on the website ------------------------------------------
+    "deal_web_contact": {
+        "en": "Posted on the website by {name}. Contact: {kind} {value}",
+        "ru": "Размещено на сайте, продавец: {name}. Контакт: {kind} {value}",
+        "kk": "Сайтта жарияланған, сатушы: {name}. Байланыс: {kind} {value}",
+    },
+    "contact_line": {"en": "LINE", "ru": "LINE", "kk": "LINE"},
+    "contact_instagram": {"en": "Instagram", "ru": "Instagram", "kk": "Instagram"},
+    "contact_telegram": {"en": "Telegram", "ru": "Telegram", "kk": "Telegram"},
+    "contact_phone": {"en": "Phone", "ru": "Телефон", "kk": "Телефон"},
+
     # --- listing from one message ----------------------------------------------
     "quick_check": {
         "en": "📝 Here is your listing. Is it right?",

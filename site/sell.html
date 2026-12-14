@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co https://cdn11.bigcommerce.com https://andymark.com https://www.pitsco.com https://limelightvision.io https://resource.logitech.com https://resource.logitechg.com https://gmedia.playstation.com https://assets.education.lego.com; connect-src 'self' https://*.supabase.co https://silkroad-bot.vercel.app https://va.vercel-scripts.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <title>Post a listing, Almasu</title>
+  <meta name="description" content="Sign in with Google and post a spare robot part on Almasu: sell it, trade it, give it away or ask for one.">
+  <meta name="theme-color" content="#E7ECF6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#020D2B" media="(prefers-color-scheme: dark)">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <meta name="apple-mobile-web-app-title" content="Almasu">
+  <script src="js/analytics.js"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/sell-page.js"></script>
+</head>
+<body data-page="sell">
+  <a class="skip-link" href="#sell" data-i18n="skip.content">Skip to content</a>
+
+  <header class="plate plate-short">
+    <div class="plate-inner">
+      <nav class="topbar" aria-label="Main" data-i18n-aria-label="nav.main">
+        <a class="wordmark" href="./"><img class="wordmark-logo" src="assets/logo-mark.png" alt="" width="36" height="36">ALMASU</a>
+        <ul class="nav-links">
+          <li><a href="listings.html" data-i18n="nav.listings">Listings</a></li>
+          <li><a href="catalog.html" data-i18n="nav.catalog">Parts catalog</a></li>
+          <li><a href="./#how" data-i18n="nav.how">How it works</a></li>
+          <li><a class="nav-post" href="sell.html" aria-current="page" data-i18n="nav.post">Post a listing</a></li>
+        </ul>
+        <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.group">
+          <button type="button" class="lang-btn" data-lang="kk" lang="kk" title="Қазақша" aria-pressed="false">KZ</button>
+          <button type="button" class="lang-btn" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
+        </div>
+      </nav>
+      <div class="hero">
+        <h1 data-i18n="sell.title">Post a listing</h1>
+        <p class="hero-sub" data-i18n="sell.sub">Sign in with Google, add how buyers reach you, then post. The listing shows on the site right away.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="sell" id="sell" tabindex="-1">
+    <p class="sell-status" id="sell-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+
+    <section class="sell-card" id="signin" hidden aria-labelledby="signin-title">
+      <h2 id="signin-title" data-i18n="sell.signinTitle">Sign in</h2>
+      <p class="sell-text" data-i18n="sell.signinText">Google only tells us which listings are yours.</p>
+      <button type="button" class="sell-btn sell-google" id="google">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span data-i18n="sell.google">Continue with Google</span>
+      </button>
+    </section>
+
+    <div class="sell-account" id="account" hidden>
+      <span id="account-email"></span>
+      <button type="button" class="sell-link" id="signout" data-i18n="sell.signOut">Sign out</button>
+    </div>
+
+    <section class="sell-card" id="profile" hidden aria-labelledby="profile-title">
+      <div class="sell-card-head">
+        <h2 id="profile-title" data-i18n="sell.profileTitle">Your contact</h2>
+        <button type="button" class="sell-link" id="profile-edit" hidden data-i18n="sell.editProfile">Edit</button>
+      </div>
+      <p class="sell-summary" id="profile-summary" hidden></p>
+      <form class="sell-form" id="profile-form" novalidate>
+        <p class="sell-text" data-i18n="sell.profileText">Buyers message you here.</p>
+        <div class="sell-field">
+          <label for="pf-name" data-i18n="sell.name">Name or team</label>
+          <input id="pf-name" name="name" required minlength="2" maxlength="60" autocomplete="name">
+        </div>
+        <div class="sell-row">
+          <div class="sell-field">
+            <label for="pf-kind" data-i18n="sell.contactKind">Contact by</label>
+            <select id="pf-kind" name="contact_kind">
+              <option value="line" data-i18n="contactKind.line">LINE</option>
+              <option value="instagram" data-i18n="contactKind.instagram">Instagram</option>
+              <option value="telegram" data-i18n="contactKind.telegram">Telegram</option>
+              <option value="phone" data-i18n="contactKind.phone">Phone</option>
+            </select>
+          </div>
+          <div class="sell-field">
+            <label for="pf-contact" data-i18n="sell.contact">Username or number</label>
+            <input id="pf-contact" name="contact" required maxlength="40" autocomplete="off" autocapitalize="off" spellcheck="false">
+          </div>
+        </div>
+        <div class="sell-row sell-row-3">
+          <div class="sell-field">
+            <label for="pf-program" data-i18n="sell.program">Program</label>
+            <select id="pf-program" name="program"><option value="FTC">FTC</option><option value="FLL">FLL</option></select>
+          </div>
+          <div class="sell-field">
+            <label for="pf-country" data-i18n="sell.country">Country</label>
+            <select id="pf-country" name="country">
+              <option value="KZ" data-i18n="country.KZ">Kazakhstan</option>
+              <option value="TH" data-i18n="country.TH">Thailand</option>
+            </select>
+          </div>
+          <div class="sell-field">
+            <label for="pf-city" data-i18n="sell.city">City</label>
+            <input id="pf-city" name="city" required minlength="2" maxlength="40" autocomplete="address-level2">
+          </div>
+        </div>
+        <p class="sell-error" role="alert" hidden></p>
+        <button type="submit" class="sell-btn" data-i18n="sell.saveProfile">Save</button>
+      </form>
+    </section>
+
+    <section class="sell-card" id="new" hidden aria-labelledby="new-title">
+      <h2 id="new-title" data-i18n="sell.newTitle">New listing</h2>
+      <form class="sell-form" id="listing-form" novalidate>
+        <fieldset class="sell-types">
+          <legend data-i18n="sell.type">What do you want to do?</legend>
+          <label><input type="radio" name="type" value="sell" checked><span data-i18n="sell.type.sell">Sell</span></label>
+          <label><input type="radio" name="type" value="trade"><span data-i18n="sell.type.trade">Trade</span></label>
+          <label><input type="radio" name="type" value="wanted"><span data-i18n="sell.type.wanted">Looking for</span></label>
+          <label><input type="radio" name="type" value="give"><span data-i18n="sell.type.give">Give away</span></label>
+        </fieldset>
+        <div class="sell-field">
+          <label for="lf-part" id="lf-part-label" data-i18n="sell.part">Part</label>
+          <input id="lf-part" name="part" list="parts-list" required maxlength="200" autocomplete="off" aria-describedby="lf-part-hint">
+          <p class="sell-hint" id="lf-part-hint" data-i18n="sell.partHint">Type a name or part number and pick it from the catalog.</p>
+        </div>
+        <div class="sell-field" data-for="trade" hidden>
+          <label for="lf-want" data-i18n="sell.wantPart">What you want in return (optional)</label>
+          <input id="lf-want" name="want" list="parts-list" maxlength="200" autocomplete="off">
+        </div>
+        <div class="sell-row">
+          <div class="sell-field" data-for="sell">
+            <label for="lf-price" id="lf-price-label">Price</label>
+            <input id="lf-price" name="price" inputmode="numeric" pattern="[0-9 ]*" maxlength="11" autocomplete="off">
+          </div>
+          <div class="sell-field" data-for="sell trade give">
+            <label for="lf-cond" data-i18n="sell.condition">Condition</label>
+            <select id="lf-cond" name="condition">
+              <option value="">—</option>
+              <option value="new" data-i18n="sell.cond.new">New</option>
+              <option value="used" data-i18n="sell.cond.used">Used</option>
+              <option value="broken" data-i18n="sell.cond.broken">For parts</option>
+            </select>
+          </div>
+        </div>
+        <div class="sell-field">
+          <label for="lf-note" data-i18n="sell.note">Note (optional)</label>
+          <textarea id="lf-note" name="note" rows="3" maxlength="300"></textarea>
+        </div>
+        <div class="sell-field" data-for="sell trade give">
+          <label for="lf-photos" data-i18n="sell.photos">Photos (up to 3)</label>
+          <input id="lf-photos" type="file" accept="image/*" multiple aria-describedby="lf-photos-hint">
+          <p class="sell-hint" id="lf-photos-hint" data-i18n="sell.photosHint">Without photos, a catalog part gets the maker’s picture.</p>
+          <ul class="sell-photos" id="lf-previews"></ul>
+        </div>
+        <p class="sell-error" role="alert" hidden></p>
+        <button type="submit" class="sell-btn" data-i18n="sell.publish">Publish</button>
+      </form>
+      <datalist id="parts-list"></datalist>
+    </section>
+
+    <section class="sell-card" id="mine" hidden aria-labelledby="mine-title">
+      <h2 id="mine-title" data-i18n="sell.mineTitle">Your listings</h2>
+      <p class="sell-text" id="mine-empty" data-i18n="sell.mineEmpty">No active listings yet.</p>
+      <ul class="sell-mine" id="mine-list"></ul>
+    </section>
+
+    <p class="sell-danger" id="danger" hidden>
+      <button type="button" class="sell-link sell-link-danger" id="delete-account" data-i18n="sell.deleteAccount">Delete account and listings</button>
+    </p>
+  </main>
+
+  <footer class="footer">
+    <a class="partner" href="https://www.stemshop.kz" target="_blank" rel="noopener">
+      <span class="partner-label" data-i18n="footer.partner">Official partner</span>
+      <img src="assets/stemshop-logo.png" alt="STEMShop" width="90" height="40" loading="lazy">
+    </a>
+    <p><span data-i18n="footer.community1">A community project by FTC teams in Kazakhstan. Not affiliated with</span> <i>FIRST</i>®<span data-i18n="footer.community2">, LEGO®, goBILDA, REV Robotics or Studica.</span></p>
+    <div class="quattuor">
+      <div class="quattuor-inner">
+        <span class="quattuor-mark"><img src="assets/quattuor.svg" alt="" width="30" height="37"></span>
+        <p class="footer-credit" data-i18n="footer.credit">by FTC team Quattuor #24881</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

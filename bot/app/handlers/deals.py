@@ -19,6 +19,7 @@ from app import db
 from app.i18n import t
 from app.keyboards import inline, site_link
 from app.texts import format_listing, listing_title
+from app.webseller import contact_url
 
 router = Router()
 
@@ -36,6 +37,9 @@ async def contact_seller(message: Message, command: CommandObject, state: FSMCon
     listing = await db.get_listing(listing_id)
     if listing is None or listing.get("status") != "active":
         await message.answer(t("deal_listing_gone", lang))
+        return
+    if listing.get("web_seller"):
+        await _web_contact(message, listing, lang)
         return
     seller = await db.get_user(listing["user_tg_id"])
     username = (seller or {}).get("username")
@@ -58,6 +62,26 @@ async def contact_seller(message: Message, command: CommandObject, state: FSMCon
         rows.append([InlineKeyboardButton(text=t("btn_on_website", lang), url=url)])
     await message.answer(f"{text}\n\n{t('deal_contact_hint', lang)}",
                          reply_markup=InlineKeyboardMarkup(inline_keyboard=rows))
+
+
+async def _web_contact(message: Message, listing: dict, lang: str) -> None:
+    """A listing posted on the website: its seller left a contact instead of a Telegram account."""
+    seller = await db.get_web_seller(listing["web_seller"])
+    if not seller:
+        await message.answer(t("deal_listing_gone", lang))
+        return
+    kind, value = seller["contact_kind"], seller["contact"]
+    line = t("deal_web_contact", lang, name=escape(seller["name"]), kind=t(f"contact_{kind}", lang),
+             value=escape(value))
+    rows = []
+    url = contact_url(kind, value)
+    if url:
+        rows.append([InlineKeyboardButton(text=f"{t(f'contact_{kind}', lang)}: {value}", url=url)])
+    site = site_link(listing["id"])
+    if site:
+        rows.append([InlineKeyboardButton(text=t("btn_on_website", lang), url=site)])
+    await message.answer(f"{format_listing(listing, lang)}\n\n{line}",
+                         reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None)
 
 
 async def ask_who_bought(message: Message, listing: dict, seller_id: int, lang: str) -> None:

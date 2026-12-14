@@ -583,3 +583,79 @@ async def upload_photo(image: bytes) -> str:
         return storage.get_public_url(path)
 
     return await asyncio.to_thread(run)
+
+
+# --- website sellers (supabase/web_sellers.sql) -----------------------------
+
+async def get_web_seller(auth_id: str) -> dict | None:
+    def run():
+        res = _client.table("web_sellers").select("*").eq("auth_id", auth_id).limit(1).execute()
+        return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
+async def save_web_seller(row: dict) -> dict:
+    row = {**row, "updated_at": datetime.now(timezone.utc).isoformat()}
+
+    def run():
+        return _client.table("web_sellers").upsert(row).execute().data[0]
+
+    return await asyncio.to_thread(run)
+
+
+async def web_listings(auth_id: str) -> list[dict]:
+    def run():
+        res = (_client.table("listings").select(_LISTING_SELECT)
+               .eq("web_seller", auth_id).eq("status", "active")
+               .order("created_at", desc=True).execute())
+        return res.data or []
+
+    return await asyncio.to_thread(run)
+
+
+async def web_listing_counts(auth_id: str, since: str) -> tuple[int, int]:
+    """(active listings, listings created since `since`) of one website seller."""
+    def run():
+        active = (_client.table("listings").select("id", count="exact")
+                  .eq("web_seller", auth_id).eq("status", "active").execute())
+        recent = (_client.table("listings").select("id", count="exact")
+                  .eq("web_seller", auth_id).gte("created_at", since).execute())
+        return active.count or 0, recent.count or 0
+
+    return await asyncio.to_thread(run)
+
+
+async def close_web_listing(listing_id: int, auth_id: str) -> dict | None:
+    def run():
+        res = (_client.table("listings")
+               .update({"status": "closed", "updated_at": datetime.now(timezone.utc).isoformat()})
+               .eq("id", listing_id).eq("web_seller", auth_id).eq("status", "active").execute())
+        return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
+
+
+async def web_listing_ids(auth_id: str) -> list[int]:
+    def run():
+        res = _client.table("listings").select("id").eq("web_seller", auth_id).execute()
+        return [row["id"] for row in res.data or []]
+
+    return await asyncio.to_thread(run)
+
+
+async def delete_web_seller(auth_id: str) -> None:
+    def run():
+        _client.table("web_sellers").delete().eq("auth_id", auth_id).execute()
+
+    await asyncio.to_thread(run)
+
+
+async def find_part_by_name(name: str, brand: str | None) -> dict | None:
+    def run():
+        query = _client.table("parts").select("*").eq("name", name)
+        query = query.eq("brand", brand) if brand else query.is_("brand", "null")
+        res = query.order("id").limit(1).execute()
+        return res.data[0] if res.data else None
+
+    return await asyncio.to_thread(run)
