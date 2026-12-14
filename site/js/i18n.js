@@ -59,6 +59,7 @@ export const DICT = {
     'country.pick': 'Where are you?',
     'country.pickSub': 'Almasu shows listings from one country. You can switch any time.',
     'country.switch': 'Change country',
+    'country.close': 'Close',
 
     // Thailand: the texts that name the country (key@TH wins over key there)
     'meta.landing.description@TH': 'Almasu is where FTC and FLL teams in Thailand buy, sell and exchange spare robot parts: goBILDA, REV, Axon and more. Post through the Telegram bot, find parts here, agree in a private chat.',
@@ -326,6 +327,7 @@ export const DICT = {
     'country.pick': 'Где вы находитесь?',
     'country.pickSub': 'Almasu показывает объявления одной страны. Сменить можно в любой момент.',
     'country.switch': 'Сменить страну',
+    'country.close': 'Закрыть',
     'meta.privacy.title': 'Конфиденциальность, Almasu',
     'meta.privacy.description': 'Что Almasu хранит о командах и продавцах, кто это видит и как это удалить.',
     'footer.privacy': 'Конфиденциальность',
@@ -577,6 +579,7 @@ export const DICT = {
     'country.pick': 'Қай елдесіз?',
     'country.pickSub': 'Almasu бір елдің хабарландыруларын көрсетеді. Кез келген уақытта ауыстыруға болады.',
     'country.switch': 'Елді ауыстыру',
+    'country.close': 'Жабу',
     'meta.privacy.title': 'Құпиялылық, Almasu',
     'meta.privacy.description': 'Almasu командалар мен сатушылар туралы не сақтайды, оны кім көреді және оны қалай жоюға болады.',
     'footer.privacy': 'Құпиялылық',
