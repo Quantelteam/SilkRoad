@@ -4,6 +4,7 @@ from aiogram import BaseMiddleware
 from aiogram.types import TelegramObject, Update
 
 from app import db
+from app.country import LANG as COUNTRY_LANG, user_country
 from app.i18n import DEFAULT_LANG, detect_lang
 
 
@@ -35,7 +36,8 @@ class UserMiddleware(BaseMiddleware):
             # The language lives in user_prefs, not in FSM data: state.clear()
             # runs all the time and would wipe it.
             saved = await db.get_lang(tg_user.id)
-            lang = saved or detect_lang(tg_user.language_code)
+            # Thai teams get English until they pick a language themselves.
+            lang = saved or COUNTRY_LANG.get(user_country(user)) or detect_lang(tg_user.language_code)
         chat = data.get("event_chat")
         if chat is not None and chat.type in ("group", "supergroup"):
             lang = DEFAULT_LANG  # one language for everyone in a group chat

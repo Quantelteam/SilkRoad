@@ -2,6 +2,7 @@
 
 from html import escape
 
+from app.country import CURRENCY, DEFAULT, listing_country
 from app.i18n import t
 
 LISTING_TYPES = ("trade", "sell", "wanted", "give")
@@ -21,10 +22,10 @@ def part_label(part: dict) -> str:
     return f"{brand} {part['name']}" if brand else part["name"]
 
 
-def price_label(price: int | None, lang: str) -> str:
+def price_label(price: int | None, lang: str, country: str = DEFAULT) -> str:
     if price is None:
         return t("price_negotiable", lang)
-    return f"{price:,}".replace(",", " ") + " ₸"
+    return f"{price:,}".replace(",", " ") + " " + CURRENCY.get(country, CURRENCY[DEFAULT])
 
 
 def _side(part: dict | None, text: str | None) -> str | None:
@@ -69,7 +70,7 @@ def format_listing(listing: dict, lang: str, team: dict | None = None, username:
     else:
         lines.append(t("lst_have", lang, value=escape(have or '-')))
         if kind == "sell":
-            lines.append(t("lst_price", lang, value=price_label(listing.get('price_kzt'), lang)))
+            lines.append(t("lst_price", lang, value=price_label(listing.get('price_kzt'), lang, listing_country(listing))))
         elif kind == "trade":
             lines.append(t("lst_want", lang, value=escape(want or t("lst_any_offer", lang))))
 

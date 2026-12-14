@@ -137,14 +137,16 @@ async def _catalog() -> list[dict]:
     return parts
 
 
-async def find(text: str) -> tuple[list[tuple[str, ...]], list[dict], list[tuple[dict, int]]]:
-    """(the words searched, matching active offers, matching catalog parts STEMShop has)."""
+async def find(text: str, country: str = "KZ") -> tuple[list[tuple[str, ...]], list[dict], list[tuple[dict, int]]]:
+    """(the words searched, matching active offers in the country, matching parts STEMShop has).
+    STEMShop sells in Kazakhstan only."""
     groups = query_groups(text)
     if not groups:
         return groups, [], []
     listings = [l for l in await db.active_offers()
-                if _matches(groups, _part_haystack(l.get("have_part"), l.get("have_text")))]
-    stock = await shop_stock()
+                if (l.get("country") or "KZ") == country
+                and _matches(groups, _part_haystack(l.get("have_part"), l.get("have_text")))]
+    stock = await shop_stock() if country == "KZ" else {}
     shop = []
     if stock:
         for part in await _catalog():

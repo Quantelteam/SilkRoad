@@ -2,6 +2,8 @@
 // Every row from the database is treated as untrusted: it is checked against the
 // expected shape here, and anything that fails is dropped, never rendered.
 
+import { country, hasShop } from './country.js';
+
 export const LISTING_TYPES = ['trade', 'sell', 'wanted', 'giveaway'];
 export const CONDITIONS = ['new', 'like_new', 'used', 'for_parts'];
 
@@ -304,13 +306,16 @@ export async function loadListings(catalog, config) {
   const live = Boolean(config.supabaseUrl && config.supabaseAnonKey);
   let rows;
   if (live) {
-    const url = new URL('/rest/v1/listings_public', config.supabaseUrl);
-    url.search = new URLSearchParams({ select: '*', status: 'eq.active', order: 'created_at.desc', limit: String(MAX_LISTINGS) }).toString();
-    const res = await fetch(url, {
-      headers: { apikey: config.supabaseAnonKey, Authorization: `Bearer ${config.supabaseAnonKey}` },
-    });
-    if (!res.ok) throw new Error(`Listings: HTTP ${res.status}`);
-    rows = await res.json();
+    const get = (filter) => {
+      const url = new URL('/rest/v1/listings_public', config.supabaseUrl);
+      url.search = new URLSearchParams({ select: '*', status: 'eq.active', order: 'created_at.desc', limit: String(MAX_LISTINGS), ...filter }).toString();
+      return fetch(url, { headers: { apikey: config.supabaseAnonKey, Authorization: `Bearer ${config.supabaseAnonKey}` } });
+    };
+    let res = await get({ country: `eq.${country}` });
+    // Before supabase/countries.sql the view has no country column: every listing is Kazakh.
+    if (res.status === 400) res = country === 'KZ' ? await get({}) : null;
+    if (res && !res.ok) throw new Error(`Listings: HTTP ${res.status}`);
+    rows = res ? await res.json() : [];
   } else {
     const res = await fetch('data/demo-listings.json');
     if (!res.ok) throw new Error(`Example listings: HTTP ${res.status}`);
@@ -350,7 +355,7 @@ export function skuKey(sku) {
  * be loaded the map is empty and the pages simply show no stock line.
  */
 export async function loadShopStock(cfg) {
-  if (!cfg?.shopStockUrl) return new Map();
+  if (!cfg?.shopStockUrl || !hasShop) return new Map();
   try {
     const res = await fetch(cfg.shopStockUrl);
     if (!res.ok) throw new Error(`Shop stock: HTTP ${res.status}`);

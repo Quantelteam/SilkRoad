@@ -22,13 +22,21 @@ test('outside a browser the language is English', () => {
 });
 
 test('every language has the same keys, and plural entries stay plural', () => {
-  const en = Object.keys(DICT.en).sort();
+  // "key@TH" texts are per country, in the languages that country offers (English for now).
+  const shared = (code) => Object.keys(DICT[code]).filter((k) => !k.includes('@')).sort();
+  const en = shared('en');
   for (const code of LANGS) {
-    assert.deepEqual(Object.keys(DICT[code]).sort(), en, `${code} keys differ from en`);
+    assert.deepEqual(shared(code), en, `${code} keys differ from en`);
     for (const key of en) {
       assert.equal(typeof DICT[code][key], typeof DICT.en[key], `${code} ${key}`);
       if (typeof DICT[code][key] === 'object') assert.ok(DICT[code][key].other, `${code} ${key} needs an "other" form`);
     }
+  }
+});
+
+test('every country text overrides a shared one', () => {
+  for (const key of Object.keys(DICT.en).filter((k) => k.includes('@'))) {
+    assert.ok(key.split('@')[0] in DICT.en, `${key} has no base text`);
   }
 });
 

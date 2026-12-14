@@ -4,6 +4,7 @@ from aiogram import Bot, F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message
 
+from app.country import DEFAULT, user_country
 from app import db
 from app.config import MAX_PHOTOS
 from app.filters import PLAIN_TEXT
@@ -32,9 +33,9 @@ async def new_listing(message: Message, state: FSMContext, user: dict | None, la
 
 
 @router.callback_query(NewListing.type, F.data.startswith("type:"))
-async def pick_type(call: CallbackQuery, state: FSMContext, lang: str) -> None:
+async def pick_type(call: CallbackQuery, state: FSMContext, user: dict | None, lang: str) -> None:
     kind = call.data.split(":")[1]
-    await state.update_data(type=kind)
+    await state.update_data(type=kind, country=user_country(user))
     await call.message.edit_reply_markup(reply_markup=None)
     await call.answer()
     prompt = t("ask_part_wanted" if kind == "wanted" else "ask_part_have", lang)
@@ -178,6 +179,7 @@ async def skip_note(call: CallbackQuery, state: FSMContext, lang: str) -> None:
 
 def _preview(data: dict) -> dict:
     return {
+        "country": data.get("country"),
         "type": data["type"],
         "have_part": data.get("have_part"),
         "have_text": data.get("have_text"),
@@ -205,7 +207,10 @@ async def create_and_announce(bot: Bot, user: dict, tg_user, data: dict, photo_u
         photo_urls = [data["default_photo"]]
     have_part = data.get("have_part")
     want_part = data.get("want_part")
+    country = user_country(user)
+    extra = {"country": country} if country != DEFAULT else {}  # KZ is the column default
     listing = await db.create_listing({
+        **extra,
         "team_id": user.get("team_id"),
         "user_tg_id": tg_user.id,
         "type": data["type"],
@@ -219,7 +224,7 @@ async def create_and_announce(bot: Bot, user: dict, tg_user, data: dict, photo_u
         "city": (user.get("team") or {}).get("city") or user.get("city"),
         "photos": photo_urls,
     })
-    full = {**listing, "have_part": have_part, "want_part": want_part}
+    full = {"country": country, **listing, "have_part": have_part, "want_part": want_part}
     try:  # admins see every new listing, with a button to remove it if it's fake
         from app.handlers.moderation import notify_new_listing
         await notify_new_listing(bot, full, tg_user)

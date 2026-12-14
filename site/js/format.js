@@ -1,6 +1,7 @@
 // Display text for listings. The wording itself lives in i18n.js; part names, brands
 // and team names are shown as the teams and makers wrote them.
 import { lang, t, translate } from './i18n.js';
+import { currency } from './country.js';
 import { LISTING_TYPES, CONDITIONS } from './data.js';
 
 export const TYPE_LABELS = Object.fromEntries(LISTING_TYPES.map((k) => [k, t(`type.${k}`)]));
@@ -8,9 +9,9 @@ export const CONDITION_LABELS = Object.fromEntries(CONDITIONS.map((k) => [k, t(`
 
 const priceFormat = new Intl.NumberFormat('ru-RU', { maximumFractionDigits: 0 });
 
-/** 15000 → "15 000 ₸" */
+/** 15000 → "15 000 ₸", or "฿" on the Thai site: a price is in its country's currency. */
 export function formatPrice(kzt) {
-  return `${priceFormat.format(kzt)} ₸`;
+  return `${priceFormat.format(kzt)} ${currency}`;
 }
 
 const DAY = 86_400_000;

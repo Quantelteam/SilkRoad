@@ -17,6 +17,7 @@ from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMar
 
 from app import db, search
 from app.config import ALERTS_ENABLED
+from app.country import DEFAULT, listing_country, user_country
 from app.i18n import t
 from app.keyboards import contact_link
 from app.texts import listing_title, part_label, price_label, type_label
@@ -37,7 +38,7 @@ def is_request(text: str) -> bool:
 
 def _line(listing: dict, lang: str) -> str:
     kind = listing["type"]
-    what = price_label(listing.get("price_kzt"), lang) if kind == "sell" else type_label(kind, lang)
+    what = price_label(listing.get("price_kzt"), lang, listing_country(listing)) if kind == "sell" else type_label(kind, lang)
     seller = listing.get("seller") or {}
     team = seller.get("team")
     where = listing.get("city") or (team or {}).get("city") or ""
@@ -47,10 +48,10 @@ def _line(listing: dict, lang: str) -> str:
 
 
 async def answer(message: Message, bot: Bot, text: str, lang: str, *, quiet: bool,
-                 state: FSMContext | None = None) -> bool:
-    """Searches and replies. With quiet=True nothing is sent when nothing is found."""
+                 state: FSMContext | None = None, country: str = DEFAULT) -> bool:
+    """Searches one country's listings and replies. With quiet=True nothing is sent when nothing is found."""
     query = (text or "").strip()[:MAX_QUERY]
-    groups, listings, shop = await search.find(query)
+    groups, listings, shop = await search.find(query, country)
     if not groups:
         if not quiet:
             await message.reply(t("find_usage", lang))
@@ -82,9 +83,10 @@ async def answer(message: Message, bot: Bot, text: str, lang: str, *, quiet: boo
 
 
 @router.message(Command("find"))
-async def find_command(message: Message, command: CommandObject, bot: Bot, state: FSMContext, lang: str) -> None:
+async def find_command(message: Message, command: CommandObject, bot: Bot, state: FSMContext,
+                       user: dict | None, lang: str) -> None:
     await state.clear()
-    await answer(message, bot, command.args or "", lang, quiet=False, state=state)
+    await answer(message, bot, command.args or "", lang, quiet=False, state=state, country=user_country(user))
 
 
 @router.callback_query(F.data == "fd:alert")

@@ -152,13 +152,31 @@ async def save_user(tg_id: int, username: str | None, full_name: str, team_id: i
     return await asyncio.to_thread(run)
 
 
-async def save_solo_user(tg_id: int, username: str | None, full_name: str, program: str, city: str) -> dict:
-    """A seller on their own: no team, so no ✓, but they post right away."""
+async def user_countries(tg_ids: list[int]) -> dict[int, str]:
+    """Each user's country: their team's, or their own as a solo seller. Users the
+    bot doesn't know are left out."""
+    if not tg_ids:
+        return {}
+
     def run():
-        res = (_client.table("users")
-               .upsert({"tg_id": tg_id, "username": username, "full_name": full_name,
-                        "team_id": None, "program": program, "city": city})
-               .execute())
+        res = (_client.table("users").select("*, team:teams(*)")
+               .in_("tg_id", tg_ids).execute())
+        return res.data or []
+
+    from app.country import user_country
+    return {row["tg_id"]: user_country(row) for row in await asyncio.to_thread(run)}
+
+
+async def save_solo_user(tg_id: int, username: str | None, full_name: str, program: str, city: str,
+                         country: str = "KZ") -> dict:
+    """A seller on their own: no team, so no ✓, but they post right away."""
+    row = {"tg_id": tg_id, "username": username, "full_name": full_name,
+           "team_id": None, "program": program, "city": city}
+    if country != "KZ":  # Kazakhstan is the default (and works before supabase/countries.sql)
+        row["country"] = country
+
+    def run():
+        res = _client.table("users").upsert(row).execute()
         return res.data[0]
 
     return await asyncio.to_thread(run)

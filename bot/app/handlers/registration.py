@@ -5,11 +5,12 @@ from aiogram.filters import Command, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, Message, User
 
+from app.country import CURRENCY, DEFAULT, LANG
 from app import db
 from app.config import settings
 from app.filters import PLAIN_TEXT
 from app.i18n import LANG_NAMES, LANG_PICKER_TEXT, LANGS, t
-from app.keyboards import (TEAM, join_team_kb, kind_kb, language_kb, main_menu, program_kb, solo_team_kb,
+from app.keyboards import (TEAM, inline, join_team_kb, kind_kb, language_kb, main_menu, program_kb, solo_team_kb,
                            switch_confirm_kb, team_kb)
 from app.handlers.moderation import USTEM_TEAMS, notify_new_member, team_label
 from app.states import Registration
@@ -75,8 +76,18 @@ async def pick_kind(call: CallbackQuery, state: FSMContext, lang: str) -> None:
 @router.callback_query(Registration.solo_program, F.data.startswith("program:"))
 async def pick_solo_program(call: CallbackQuery, state: FSMContext, lang: str) -> None:
     await state.update_data(program=call.data.split(":")[1])
+    await state.set_state(Registration.solo_country)
+    await call.message.edit_text(t("solo_country", lang), reply_markup=inline(
+        [[(t(f"btn_country_{code}", lang), f"country:{code}") for code in CURRENCY]]))
+    await call.answer()
+
+
+@router.callback_query(Registration.solo_country, F.data.startswith("country:"))
+async def pick_solo_country(call: CallbackQuery, state: FSMContext, lang: str) -> None:
+    code = call.data.split(":")[1]
+    await state.update_data(country=code if code in CURRENCY else DEFAULT)
     await state.set_state(Registration.solo_city)
-    await call.message.edit_text(t("ask_city", lang))
+    await call.message.edit_text(t("ask_city", LANG.get(code, lang)))
     await call.answer()
 
 
@@ -89,7 +100,7 @@ async def set_solo_city(message: Message, state: FSMContext, lang: str) -> None:
     data = await state.get_data()
     await state.clear()
     await db.save_solo_user(message.from_user.id, message.from_user.username, message.from_user.full_name,
-                            data.get("program", "FTC"), city)
+                            data.get("program", "FTC"), city, data.get("country", DEFAULT))
     await message.answer(t("solo_registered", lang), reply_markup=main_menu(lang))
 
 

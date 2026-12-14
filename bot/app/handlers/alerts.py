@@ -14,6 +14,7 @@ from aiogram.filters import Command, CommandObject, CommandStart
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from app.country import DEFAULT, listing_country
 from app import db
 from app.handlers.parts_picker import RESOLVERS, ask_part
 from app.i18n import t
@@ -121,6 +122,11 @@ async def notify_alerts(bot: Bot, listing: dict, seller_tg_id: int) -> None:
         logging.exception("alert lookup failed for listing %s", listing.get("id"))
         return
     ids.discard(seller_tg_id)
+    try:  # a part in Thailand is no news for a team in Kazakhstan
+        countries = await db.user_countries(list(ids))
+        ids = {i for i in ids if countries.get(i, DEFAULT) == listing_country(listing)}
+    except Exception:
+        logging.exception("country lookup failed for listing %s", listing.get("id"))
     if not ids:
         return
     me = await bot.get_me()

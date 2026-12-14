@@ -13,6 +13,7 @@ from aiogram import Bot, F, Router
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from app.country import user_country
 from app import db, quick, search
 from app.handlers.listing_create import _preview, create_and_announce, send_published, upload_photos
 from app.handlers.parts_picker import _program
@@ -85,6 +86,7 @@ async def offer(message: Message, bot: Bot, state: FSMContext, user: dict | None
     typed = _drop(parsed["have"], raw_price)[:quick.MAX_TEXT]
     draft = {
         "src": message.message_id,
+        "country": user_country(user),
         "chat": message.chat.id,
         "type": parsed["type"],
         "have_part": have_part,

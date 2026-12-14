@@ -290,7 +290,7 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Команда атауы 2–60 таңбадан тұруы керек.",
     },
     "ask_city": {
-        "en": "Send your city, for example Almaty.",
+        "en": "Send your city, for example Almaty or Bangkok.",
         "ru": "Отправьте ваш город, например Алматы.",
         "kk": "Қалаңызды жіберіңіз, мысалы Алматы.",
     },
@@ -450,6 +450,13 @@ _TEXTS: dict[str, dict[str, str]] = {
     # --- posting on your own, or for a team -----------------------------------
     "btn_kind_team": {"en": "👥 For a team", "ru": "👥 От команды", "kk": "👥 Команда атынан"},
     "btn_kind_solo": {"en": "🙋 On my own", "ru": "🙋 Сам по себе", "kk": "🙋 Өзім"},
+    "solo_country": {
+        "en": "Which country are you in?",
+        "ru": "В какой вы стране?",
+        "kk": "Қай елдесіз?",
+    },
+    "btn_country_KZ": {"en": "🇰🇿 Kazakhstan", "ru": "🇰🇿 Казахстан", "kk": "🇰🇿 Қазақстан"},
+    "btn_country_TH": {"en": "🇹🇭 Thailand", "ru": "🇹🇭 Таиланд", "kk": "🇹🇭 Тайланд"},
     "solo_program": {
         "en": "Which parts do you deal in?",
         "ru": "Какие детали у вас?",
@@ -613,9 +620,9 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Орнына не алғыңыз келеді?",
     },
     "ask_price": {
-        "en": "Price in tenge (digits only), or tap Negotiable.",
-        "ru": "Цена в тенге (только цифры) или нажмите «Договорная».",
-        "kk": "Бағасын теңгемен жазыңыз (тек цифрлар) немесе «Келісім бойынша» батырмасын басыңыз.",
+        "en": "Price in your currency (digits only), or tap Negotiable.",
+        "ru": "Цена в местной валюте (только цифры) или нажмите «Договорная».",
+        "kk": "Бағасын жергілікті валютамен жазыңыз (тек цифрлар) немесе «Келісім бойынша» батырмасын басыңыз.",
     },
     "ask_condition": {
         "en": "What condition is the part in?",
@@ -731,9 +738,9 @@ _TEXTS: dict[str, dict[str, str]] = {
         "kk": "Сізде қай бөлшек бар?",
     },
     "edit_price": {
-        "en": "New price in tenge, or tap Negotiable.",
-        "ru": "Новая цена в тенге или нажмите «Договорная».",
-        "kk": "Жаңа бағаны теңгемен жазыңыз немесе «Келісім бойынша» батырмасын басыңыз.",
+        "en": "New price in your currency, or tap Negotiable.",
+        "ru": "Новая цена в местной валюте или нажмите «Договорная».",
+        "kk": "Жаңа бағаны жергілікті валютамен жазыңыз немесе «Келісім бойынша» батырмасын басыңыз.",
     },
     "edit_condition": {
         "en": "New condition:",
@@ -1133,8 +1140,11 @@ def normalize_lang(lang: str | None) -> str:
 
 def detect_lang(language_code: str | None) -> str:
     """Telegram's language_code (e.g. 'ru', 'kk', 'en-US') to one of ours:
-    kk → kk, anything else → ru. English only when the user picks it."""
+    kk → kk, th → en (Thai teams, until there is a Thai translation), anything
+    else → ru. Otherwise English only when the user picks it."""
     base = (language_code or "").strip().lower().replace("_", "-").split("-")[0]
+    if base == "th":
+        return "en"
     return base if base in ("kk", "ru") else DEFAULT_LANG
 
 

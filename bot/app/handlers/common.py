@@ -3,6 +3,7 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.types import CallbackQuery, InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from app.country import user_country
 from app import db
 from app.handlers.community import remove_post
 
@@ -99,7 +100,7 @@ async def unknown_message(message: Message, bot: Bot, state: FSMContext, user: d
             return
     if text and not text.startswith("/") and await state.get_state() is None:
         from app.handlers.finder import answer
-        await answer(message, bot, text, lang, quiet=False, state=state)
+        await answer(message, bot, text, lang, quiet=False, state=state, country=user_country(user))
         return
     if not user:
         await message.answer(t("send_start", lang))

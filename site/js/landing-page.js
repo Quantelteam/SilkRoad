@@ -7,6 +7,7 @@ import { h, byId as $, drawIconPlaceholders, imageOrFallback, svg, teamNode } fr
 import { iconForCategory, UI_ICONS } from './icons.js';
 import { TYPE_LABELS, formatAge, haveLabel, wantLabel, budgetLabel, teamLabel, partLabel } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
+import { mountCountry } from './country-ui.js';
 import { initLandingMotion } from './motion.js';
 
 // ?lang= is for this page (i18n.js has already saved it); anything else goes to listings.
@@ -23,6 +24,7 @@ const TEASER_IDS = [
 
 applyStatic();
 bindLangSwitch();
+mountCountry();
 drawIconPlaceholders(UI_ICONS);
 botLinks();
 initLandingMotion();

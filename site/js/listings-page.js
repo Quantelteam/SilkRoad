@@ -13,6 +13,7 @@ import {
   categoryLabel, brandLabel,
 } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
+import { mountCountry } from './country-ui.js';
 
 /** @type {import('./data.js').Catalog} */
 let catalog;
@@ -26,6 +27,7 @@ const textIndex = new Map();
 
 applyStatic();
 bindLangSwitch();
+mountCountry();
 drawIconPlaceholders(UI_ICONS);
 renderBotCta();
 init();

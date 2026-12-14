@@ -6,6 +6,8 @@
 // The language is picked once per page load: ?lang=, then the saved choice, then the
 // browser's languages, else English. Switching saves the choice and reloads.
 
+import { COUNTRIES, country } from './country.js';
+
 export const LANGS = /** @type {const} */ (['kk', 'ru', 'en']);
 const STORAGE_KEY = 'almasu-lang';
 
@@ -50,6 +52,23 @@ export const DICT = {
     'footer.community1': 'A community project by FTC teams in Kazakhstan. Not affiliated with',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics or Studica.',
     'footer.credit': 'by FTC team Quattuor #24881',
+
+    // Country
+    'country.KZ': 'Kazakhstan',
+    'country.TH': 'Thailand',
+    'country.pick': 'Where are you?',
+    'country.pickSub': 'Almasu shows listings from one country. You can switch any time.',
+    'country.switch': 'Change country',
+
+    // Thailand: the texts that name the country (key@TH wins over key there)
+    'meta.landing.description@TH': 'Almasu is where FTC and FLL teams in Thailand buy, sell and exchange spare robot parts: goBILDA, REV, Axon and more. Post through the Telegram bot, find parts here, agree in a private chat.',
+    'meta.listings.description@TH': 'Find spare robot parts from FTC and FLL teams across Thailand: goBILDA, REV, Axon and more. Message the team on Telegram to trade, buy or pick up for free.',
+    'meta.og.description@TH': 'Spare FTC parts from teams across Thailand. Search by part, city or team, then message the team on Telegram.',
+    'footer.community1@TH': 'A community project by FTC teams Quattuor (Kazakhstan), Minerva and Gamma (Thailand). Not affiliated with',
+    'bot.missing@TH': 'The posting bot isn’t public yet. Ask team Minerva or Gamma for the link.',
+    'landing.eyebrow@TH': 'FTC · FLL · Thailand',
+    'landing.sub@TH': 'Spare robot parts between FTC and FLL teams across Thailand. Find the part here, then settle it with the team in a Telegram chat.',
+    'listings.title@TH': 'Spare robot parts from FTC and FLL teams across Thailand',
     'meta.privacy.title': 'Privacy, Almasu',
     'meta.privacy.description': 'What Almasu keeps about teams and sellers, who sees it, and how to delete it.',
     'footer.privacy': 'Privacy',
@@ -300,6 +319,13 @@ export const DICT = {
     'footer.community1': 'Некоммерческий проект FTC-команд Казахстана. Не связан с',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics и Studica.',
     'footer.credit': 'Сделано FTC-командой Quattuor #24881',
+
+    // Country
+    'country.KZ': 'Казахстан',
+    'country.TH': 'Таиланд',
+    'country.pick': 'Где вы находитесь?',
+    'country.pickSub': 'Almasu показывает объявления одной страны. Сменить можно в любой момент.',
+    'country.switch': 'Сменить страну',
     'meta.privacy.title': 'Конфиденциальность, Almasu',
     'meta.privacy.description': 'Что Almasu хранит о командах и продавцах, кто это видит и как это удалить.',
     'footer.privacy': 'Конфиденциальность',
@@ -544,6 +570,13 @@ export const DICT = {
     'footer.community1': 'Қазақстандағы FTC командаларының коммерциялық емес жобасы.',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics және Studica компанияларына қатысы жоқ.',
     'footer.credit': 'Жасаған: FTC Quattuor #24881 командасы',
+
+    // Country
+    'country.KZ': 'Қазақстан',
+    'country.TH': 'Тайланд',
+    'country.pick': 'Қай елдесіз?',
+    'country.pickSub': 'Almasu бір елдің хабарландыруларын көрсетеді. Кез келген уақытта ауыстыруға болады.',
+    'country.switch': 'Елді ауыстыру',
     'meta.privacy.title': 'Құпиялылық, Almasu',
     'meta.privacy.description': 'Almasu командалар мен сатушылар туралы не сақтайды, оны кім көреді және оны қалай жоюға болады.',
     'footer.privacy': 'Құпиялылық',
@@ -811,7 +844,9 @@ function detect() {
   const fromParam = normalize(param);
   // A ?lang= link also sets the saved choice, so the next page keeps the language.
   if (fromParam) store(fromParam);
-  return resolveLang({ param, stored: readStored(), languages: navigator.languages ?? [navigator.language] });
+  const code = resolveLang({ param, stored: readStored(), languages: navigator.languages ?? [navigator.language] });
+  // A country offers only some languages (Thailand: English for now).
+  return COUNTRIES[country].langs.includes(code) ? code : 'en';
 }
 
 /** The language of this page load. */
@@ -840,7 +875,9 @@ export function plural(n, forms) {
  * @param {string} code @param {string} key @param {Record<string, string|number>} [vars]
  */
 export function translate(code, key, vars = {}) {
-  let entry = DICT[code]?.[key] ?? DICT.en[key];
+  // A country can word a text its own way: "key@TH" wins over "key" there.
+  const local = `${key}@${country}`;
+  let entry = DICT[code]?.[local] ?? DICT[code]?.[key] ?? DICT.en[local] ?? DICT.en[key];
   if (entry === undefined) return key;
   if (typeof entry === 'object') {
     // Without a count (static HTML before numbers load), use the "many" form.
@@ -887,10 +924,13 @@ export function applyStatic(root = document) {
   }
 }
 
-/** Wires the KZ / RU / EN buttons in the top bar. */
+/** Wires the KZ / RU / EN buttons in the top bar, showing the country's languages only. */
 export function bindLangSwitch(root = document) {
+  const langs = COUNTRIES[country].langs;
+  for (const group of root.querySelectorAll('.lang-switch')) /** @type {HTMLElement} */ (group).hidden = langs.length < 2;
   for (const btn of root.querySelectorAll('.lang-btn')) {
     const code = /** @type {HTMLElement} */ (btn).dataset.lang;
+    /** @type {HTMLElement} */ (btn).hidden = !langs.includes(code);
     btn.setAttribute('aria-pressed', String(code === lang));
     btn.addEventListener('click', () => { if (code !== lang) setLang(code); });
   }

@@ -18,6 +18,7 @@ from aiogram.filters import Command, CommandObject
 from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
+from app.country import DEFAULT, listing_country
 from app import db
 from app.i18n import t
 from app.keyboards import contact_link, site_link
@@ -45,7 +46,7 @@ def _post_kb(listing_id: int, bot_username: str, lang: str) -> InlineKeyboardMar
 async def post_listing(bot: Bot, listing: dict, team: dict | None, username: str | None) -> None:
     """Posts a new listing into the community topic, if one is set."""
     target = await db.get_setting(SETTING)
-    if not target:
+    if not target or listing_country(listing) != target.get("country", DEFAULT):
         return
     lang = target.get("lang", "ru")
     me = await bot.get_me()

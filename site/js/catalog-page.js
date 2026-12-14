@@ -7,9 +7,11 @@ import { iconForCategory, UI_ICONS } from './icons.js';
 import { fold, listingCountsByPart, CATEGORY_KEYWORDS } from './filter.js';
 import { categoryLabel, brandLabel } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
+import { mountCountry } from './country-ui.js';
 
 applyStatic();
 bindLangSwitch();
+mountCountry();
 drawIconPlaceholders(UI_ICONS);
 init();
 
