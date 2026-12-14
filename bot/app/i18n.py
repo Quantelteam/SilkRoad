@@ -113,6 +113,7 @@ _TEXTS: dict[str, dict[str, str]] = {
               "➕ New listing — post a part you have, need, sell or give away.\n"
               "📋 My listings — edit or close your listings.\n"
               "🔎 Looking for a part? Just write its name, like “motor 312”, and I will find listings.\n"
+              "📝 Selling? Write “sell goBILDA 312 motor for 15000” and I will make the listing.\n"
               "{site_line}"
               "\nDeals happen in Telegram: teams see your @username on the website and write to you.\n"
               "/lang — change the language.\n"
@@ -122,6 +123,7 @@ _TEXTS: dict[str, dict[str, str]] = {
               "отдаётся даром.\n"
               "📋 Мои объявления — изменить или закрыть ваши объявления.\n"
               "🔎 Ищете деталь? Просто напишите её название, например «мотор 312», и я найду объявления.\n"
+              "📝 Продаёте? Напишите «продаю мотор goBILDA 312 за 15000», и я соберу объявление.\n"
               "{site_line}"
               "\nСделки проходят в Telegram: команды видят ваш @username на сайте и пишут вам.\n"
               "/lang — сменить язык.\n"
@@ -131,6 +133,7 @@ _TEXTS: dict[str, dict[str, str]] = {
               "бөлшекті жариялаңыз.\n"
               "📋 Менің хабарландыруларым — хабарландыруларыңызды өзгерту немесе жабу.\n"
               "🔎 Бөлшек іздейсіз бе? Атауын жазыңыз, мысалы «motor 312», хабарландыруларды табамын.\n"
+              "📝 Сатасыз ба? «goBILDA 312 мотор сатамын 15000» деп жазыңыз, хабарландыруды өзім жасаймын.\n"
               "{site_line}"
               "\nКелісім Telegram-да жасалады: командалар сайттан сіздің @username атыңызды көріп, "
               "сізге жазады.\n"
@@ -1043,6 +1046,55 @@ _TEXTS: dict[str, dict[str, str]] = {
         "en": "🔔 Tell me when it shows up",
         "ru": "🔔 Сообщить, когда появится",
         "kk": "🔔 Шыққанда хабарлау",
+    },
+
+    # --- listing from one message ----------------------------------------------
+    "quick_check": {
+        "en": "📝 Here is your listing. Is it right?",
+        "ru": "📝 Вот ваше объявление. Всё верно?",
+        "kk": "📝 Міне, хабарландыруыңыз. Бәрі дұрыс па?",
+    },
+    "quick_hint": {
+        "en": "If something is off, send the message again with the fix.",
+        "ru": "Если что-то не так, отправьте сообщение заново с исправлением.",
+        "kk": "Бірдеңе дұрыс болмаса, хабарламаны түзетіп қайта жіберіңіз.",
+    },
+    "quick_hint_group": {
+        "en": "Only the author can publish. After that the bot's card replaces your message.",
+        "ru": "Опубликовать может только автор. После этого ваше сообщение заменит карточка бота.",
+        "kk": "Тек автор жариялай алады. Содан кейін хабарламаңыздың орнына боттың карточкасы шығады.",
+    },
+    "btn_quick_other_part": {"en": "🔁 Different part", "ru": "🔁 Другая деталь", "kk": "🔁 Басқа бөлшек"},
+    "btn_quick_as_typed": {
+        "en": "📝 As I wrote it: {words}",
+        "ru": "📝 Как написал: {words}",
+        "kk": "📝 Жазғанымдай: {words}",
+    },
+    "quick_need_part": {
+        "en": "Which part? For example: sell goBILDA 312 motor for 15000",
+        "ru": "Какая деталь? Например: продаю мотор goBILDA 312 за 15000",
+        "kk": "Қай бөлшек? Мысалы: сатамын goBILDA 312 мотор 15000",
+    },
+    "quick_register": {
+        "en": "To post here through the bot, open it once and register: it takes a minute.",
+        "ru": "Чтобы выкладывать здесь через бота, откройте его и зарегистрируйтесь: это минута.",
+        "kk": "Мұнда бот арқылы жариялау үшін оны ашып, тіркеліңіз: бір минут.",
+    },
+    "btn_quick_register": {"en": "🤖 Open the bot", "ru": "🤖 Открыть бота", "kk": "🤖 Ботты ашу"},
+    "quick_not_yours": {
+        "en": "Only the author can press this, and only on their latest listing.",
+        "ru": "Это может нажать только автор и только на последнем своём объявлении.",
+        "kk": "Мұны тек автор және тек соңғы хабарландыруында баса алады.",
+    },
+    "quick_published": {
+        "en": "✅ Listing #{id} is published.",
+        "ru": "✅ Объявление #{id} опубликовано.",
+        "kk": "✅ #{id} хабарландыру жарияланды.",
+    },
+    "quick_published_dm": {
+        "en": "✅ Listing #{id} is published in the community. Close it in “My listings” when it is sold.",
+        "ru": "✅ Объявление #{id} опубликовано в сообществе. Когда продадите, закройте его в «Мои объявления».",
+        "kk": "✅ #{id} хабарландыру қауымдастықта жарияланды. Сатылған соң оны «Менің хабарландыруларым» бөлімінде жабыңыз.",
     },
 }
 

@@ -199,29 +199,15 @@ async def _show_preview(message: Message, state: FSMContext, lang: str) -> None:
     )
 
 
-@router.callback_query(NewListing.confirm, F.data == "publish")
-async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, lang: str) -> None:
-    await call.message.edit_reply_markup(reply_markup=None)
-    await call.answer()
-
-    data = await state.get_data()
-    photo_urls = []
-    photo_ids = data.get("photo_ids", [])
-    if photo_ids:
-        await call.message.answer(t("uploading_photos", lang))
-        try:
-            photo_urls = await upload_telegram_photos(bot, photo_ids)
-        except Exception:
-            logging.exception("photo upload failed")
-            await call.message.answer(t("photos_failed_publish", lang))
+async def create_and_announce(bot: Bot, user: dict, tg_user, data: dict, photo_urls: list[str]) -> dict:
+    """Saves the listing and tells the admins, the community topic and alert subscribers."""
     if not photo_urls and data.get("default_photo"):
         photo_urls = [data["default_photo"]]
-
     have_part = data.get("have_part")
     want_part = data.get("want_part")
     listing = await db.create_listing({
         "team_id": user.get("team_id"),
-        "user_tg_id": call.from_user.id,
+        "user_tg_id": tg_user.id,
         "type": data["type"],
         "have_part_id": have_part["id"] if have_part else None,
         "have_text": data.get("have_text"),
@@ -233,27 +219,52 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
         "city": (user.get("team") or {}).get("city") or user.get("city"),
         "photos": photo_urls,
     })
-    await state.clear()
-
     full = {**listing, "have_part": have_part, "want_part": want_part}
     try:  # admins see every new listing, with a button to remove it if it's fake
         from app.handlers.moderation import notify_new_listing
-        await notify_new_listing(bot, full, call.from_user)
+        await notify_new_listing(bot, full, tg_user)
     except Exception:
         logging.exception("could not tell admins about listing %s", listing["id"])
     try:  # and the community group's topic, if an admin has chosen one with /here
         from app.handlers.community import post_listing
-        await post_listing(bot, full, user.get("team"), call.from_user.username)
+        await post_listing(bot, full, user.get("team"), tg_user.username)
     except Exception:
         logging.exception("could not post listing %s to the community", listing["id"])
     try:  # and everyone who asked to be told when this part shows up
         from app.handlers.alerts import notify_alerts
-        await notify_alerts(bot, full, call.from_user.id)
+        await notify_alerts(bot, full, tg_user.id)
     except Exception:
         logging.exception("could not send alerts for listing %s", listing["id"])
+    return full
 
+
+async def upload_photos(bot: Bot, message: Message, photo_ids: list[str], lang: str) -> list[str]:
+    if not photo_ids:
+        return []
+    await message.answer(t("uploading_photos", lang))
+    try:
+        return await upload_telegram_photos(bot, photo_ids)
+    except Exception:
+        logging.exception("photo upload failed")
+        await message.answer(t("photos_failed_publish", lang))
+        return []
+
+
+@router.callback_query(NewListing.confirm, F.data == "publish")
+async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, lang: str) -> None:
+    await call.message.edit_reply_markup(reply_markup=None)
+    await call.answer()
+
+    data = await state.get_data()
+    photo_urls = await upload_photos(bot, call.message, data.get("photo_ids", []), lang)
+    full = await create_and_announce(bot, user, call.from_user, data, photo_urls)
+    await state.clear()
+    await send_published(call.message, full, lang)
+
+
+async def send_published(message: Message, full: dict, lang: str) -> None:
     shown = format_listing(full, lang)
-    await call.message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))
-    kb = website_kb(lang, t("btn_view_on_website", lang), listing["id"])
+    await message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))
+    kb = website_kb(lang, t("btn_view_on_website", lang), full["id"])
     if kb:
-        await call.message.answer(t("live_on_website", lang), reply_markup=kb)
+        await message.answer(t("live_on_website", lang), reply_markup=kb)

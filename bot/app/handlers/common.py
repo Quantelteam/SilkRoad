@@ -93,6 +93,10 @@ async def forget_decision(call: CallbackQuery, bot: Bot, state: FSMContext, lang
 @fallback.message()
 async def unknown_message(message: Message, bot: Bot, state: FSMContext, user: dict | None, lang: str) -> None:
     text = message.text or ""
+    if (text or message.caption) and not text.startswith("/") and await state.get_state() is None:
+        from app.handlers.quick import offer
+        if await offer(message, bot, state, user, lang):
+            return
     if text and not text.startswith("/") and await state.get_state() is None:
         from app.handlers.finder import answer
         await answer(message, bot, text, lang, quiet=False, state=state)

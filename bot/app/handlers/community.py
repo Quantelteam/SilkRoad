@@ -4,7 +4,9 @@ Every new listing goes into one topic, with buttons to message the seller and
 to the website. Closing or removing a listing deletes its post. An admin picks
 the topic by sending /here in it, and /nothere stops the posts. Members can ask
 for a part (/find, a mention, or "ищу ..."), and the bot answers with matching
-listings (see handlers/finder.py). Other messages are ignored and not stored.
+listings (see handlers/finder.py). "Продаю ..." gets a listing preview with a
+Publish button for its author (handlers/quick.py). Other messages are ignored
+and not stored.
 """
 
 import logging
@@ -13,6 +15,7 @@ from html import escape
 
 from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandObject
+from aiogram.fsm.context import FSMContext
 from aiogram.types import InlineKeyboardButton, InlineKeyboardMarkup, Message
 
 from app import db
@@ -96,10 +99,21 @@ async def find_in_group(message: Message, command: CommandObject, bot: Bot, lang
     await answer(message, bot, command.args or "", lang, quiet=False)
 
 
+@router.message(F.photo, F.caption)
+async def offer_with_photo(message: Message, bot: Bot, state: FSMContext, user: dict | None, lang: str) -> None:
+    """"Продаю ..." under a photo: a listing preview (handlers/quick.py)."""
+    from app.handlers.quick import offer
+    await offer(message, bot, state, user, lang)
+
+
 @router.message(F.text, ~F.text.startswith("/"))
-async def requests_in_group(message: Message, bot: Bot, lang: str) -> None:
-    """A message that mentions the bot, or reads like "ищу ...": answer if something matches."""
+async def requests_in_group(message: Message, bot: Bot, state: FSMContext, user: dict | None, lang: str) -> None:
+    """"Продаю ...": a listing preview. A message that mentions the bot, or reads
+    like "ищу ...": answer if something matches."""
     from app.handlers.finder import answer, is_request
+    from app.handlers.quick import offer
+    if await offer(message, bot, state, user, lang):
+        return
     me = await bot.me()
     mention = f"@{me.username}".lower()
     text = message.text
