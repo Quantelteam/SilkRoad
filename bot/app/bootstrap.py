@@ -16,8 +16,8 @@ from app.i18n import description, normalize_lang, short_description, t
 from app.middleware import UserMiddleware
 
 # Telegram shows the command menu and the bot profile in the user's app
-# language: English is the default (no language_code), plus Russian and Kazakh.
-PROFILE_LANGS: tuple[tuple[str, str | None], ...] = (("en", None), ("ru", "ru"), ("kk", "kk"))
+# language: Russian is the default (no language_code), plus English and Kazakh.
+PROFILE_LANGS: tuple[tuple[str, str | None], ...] = (("ru", None), ("en", "en"), ("kk", "kk"))
 
 
 def commands(lang: str = "en") -> list[BotCommand]:

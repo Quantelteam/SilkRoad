@@ -36,6 +36,9 @@ class UserMiddleware(BaseMiddleware):
             # runs all the time and would wipe it.
             saved = await db.get_lang(tg_user.id)
             lang = saved or detect_lang(tg_user.language_code)
+        chat = data.get("event_chat")
+        if chat is not None and chat.type in ("group", "supergroup"):
+            lang = DEFAULT_LANG  # one language for everyone in a group chat
         data["user"] = user
         data["lang"] = lang
         data["lang_saved"] = saved is not None

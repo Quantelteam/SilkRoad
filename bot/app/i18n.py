@@ -14,7 +14,7 @@ tests/test_i18n.py imports it on its own.
 """
 
 LANGS = ("kk", "ru", "en")
-DEFAULT_LANG = "en"
+DEFAULT_LANG = "ru"
 
 LANG_NAMES = {"kk": "🇰🇿 Қазақша", "ru": "🇷🇺 Русский", "en": "🇬🇧 English"}
 
@@ -1081,7 +1081,7 @@ def normalize_lang(lang: str | None) -> str:
 
 def detect_lang(language_code: str | None) -> str:
     """Telegram's language_code (e.g. 'ru', 'kk', 'en-US') to one of ours:
-    kk → kk, ru → ru, anything else → en."""
+    kk → kk, anything else → ru. English only when the user picks it."""
     base = (language_code or "").strip().lower().replace("_", "-").split("-")[0]
     return base if base in ("kk", "ru") else DEFAULT_LANG
 

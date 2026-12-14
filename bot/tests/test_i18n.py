@@ -73,19 +73,19 @@ class FunctionsTest(unittest.TestCase):
     def test_detect_lang(self):
         self.assertEqual(detect_lang("kk"), "kk")
         self.assertEqual(detect_lang("ru"), "ru")
-        self.assertEqual(detect_lang("en"), "en")
+        self.assertEqual(detect_lang("en"), "ru")
         self.assertEqual(detect_lang("ru-RU"), "ru")
         self.assertEqual(detect_lang("KK"), "kk")
-        self.assertEqual(detect_lang("uk"), "en")
-        self.assertEqual(detect_lang("de"), "en")
-        self.assertEqual(detect_lang(""), "en")
-        self.assertEqual(detect_lang(None), "en")
+        self.assertEqual(detect_lang("uk"), "ru")
+        self.assertEqual(detect_lang("de"), "ru")
+        self.assertEqual(detect_lang(""), "ru")
+        self.assertEqual(detect_lang(None), "ru")
 
     def test_t_formats_and_falls_back(self):
         self.assertEqual(t("photo_added", "en", count=1, max=3), "Photo 1/3 added.")
         self.assertEqual(t("cancelled", "ru"), "Отменено.")
-        self.assertEqual(t("cancelled", "xx"), "Cancelled.")  # unknown language: English
-        self.assertEqual(t("cancelled", None), "Cancelled.")
+        self.assertEqual(t("cancelled", "xx"), "Отменено.")  # unknown language: Russian
+        self.assertEqual(t("cancelled", None), "Отменено.")
         with self.assertRaises(KeyError):
             t("no_such_key", "en")
 
