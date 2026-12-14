@@ -11,12 +11,14 @@ import logging
 import re
 import time
 import urllib.request
+from concurrent.futures import Future, ThreadPoolExecutor
 
 from app import db
 
 STOCK_URL = "https://silkroad-bot.vercel.app/api/stock"
 STOCK_TTL = 600
 STOCK_WAIT = 1.5
+STOCK_FETCH_TIMEOUT = 25
 MAX_LISTINGS = 5
 MAX_SHOP = 3
 
@@ -45,6 +47,8 @@ SYNONYMS = {
 }
 
 _stock: tuple[float, dict[str, int]] | None = None
+_stock_job: Future | None = None
+_pool = ThreadPoolExecutor(max_workers=1)
 _parts: tuple[float, list[dict]] | None = None
 
 
@@ -90,24 +94,38 @@ def _part_haystack(part: dict | None, text: str | None) -> str:
 
 def _fetch_stock() -> dict[str, int]:
     req = urllib.request.Request(STOCK_URL, headers={"User-Agent": "AlmasuBot/1.0"})
-    # The stock page is cached at the CDN (fast), except right after a deploy, when
-    # it scrapes STEMShop for seconds: then this search goes without shop results.
-    with urllib.request.urlopen(req, timeout=STOCK_WAIT) as res:
+    with urllib.request.urlopen(req, timeout=STOCK_FETCH_TIMEOUT) as res:
         data = json.load(res)
     return {sku_key(i["sku"]): int(i["qty"]) for i in data.get("items", []) if i.get("sku")}
 
 
-async def shop_stock() -> dict[str, int]:
-    global _stock
-    if _stock and time.monotonic() - _stock[0] < STOCK_TTL:
-        return _stock[1]
+def _take_finished() -> None:
+    global _stock, _stock_job
+    if _stock_job is None or not _stock_job.done():
+        return
+    job, _stock_job = _stock_job, None
     try:
-        stock = await asyncio.to_thread(_fetch_stock)
+        _stock = (time.monotonic(), job.result())
     except Exception:
         logging.warning("STEMShop stock unavailable for search")
-        return _stock[1] if _stock else {}
-    _stock = (time.monotonic(), stock)
-    return stock
+
+
+async def shop_stock() -> dict[str, int]:
+    """STEMShop stock, cached for 10 minutes. The stock page is fast from the CDN
+    cache but takes seconds to rebuild, so it loads in a thread that outlives one
+    message: a search waits for it briefly, then answers without shop results."""
+    global _stock_job
+    _take_finished()
+    if _stock and time.monotonic() - _stock[0] < STOCK_TTL:
+        return _stock[1]
+    if _stock_job is None:
+        _stock_job = _pool.submit(_fetch_stock)
+    try:
+        await asyncio.to_thread(_stock_job.result, STOCK_WAIT)
+    except Exception:
+        pass
+    _take_finished()
+    return _stock[1] if _stock else {}
 
 
 async def _catalog() -> list[dict]:
