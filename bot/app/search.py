@@ -16,6 +16,7 @@ from app import db
 
 STOCK_URL = "https://silkroad-bot.vercel.app/api/stock"
 STOCK_TTL = 600
+STOCK_WAIT = 1.5
 MAX_LISTINGS = 5
 MAX_SHOP = 3
 
@@ -89,7 +90,9 @@ def _part_haystack(part: dict | None, text: str | None) -> str:
 
 def _fetch_stock() -> dict[str, int]:
     req = urllib.request.Request(STOCK_URL, headers={"User-Agent": "AlmasuBot/1.0"})
-    with urllib.request.urlopen(req, timeout=8) as res:
+    # The stock page is cached at the CDN (fast), except right after a deploy, when
+    # it scrapes STEMShop for seconds: then this search goes without shop results.
+    with urllib.request.urlopen(req, timeout=STOCK_WAIT) as res:
         data = json.load(res)
     return {sku_key(i["sku"]): int(i["qty"]) for i in data.get("items", []) if i.get("sku")}
 
