@@ -41,9 +41,19 @@ export function paramsFromState(state) {
   return params;
 }
 
-/** Which program a listing belongs to: its team's, else its part's, else FTC. */
+// LEGO names in a part typed as free text: an FLL part, whoever posts it.
+const FLL_WORDS = /\b(lego|ev3|nxt|spike|technic|mindstorms|wedo)\b|лего|техник/i;
+
+/**
+ * Which program a listing belongs to: the catalog part's, else FLL when the
+ * free text names LEGO, else the team's, else FTC.
+ */
 export function listingProgram(listing) {
-  return listing.team.program ?? listing.have?.part?.program ?? listing.want?.part?.program ?? 'FTC';
+  const sides = [listing.have?.part, listing.want?.part].filter(Boolean);
+  const fromCatalog = sides.find((p) => p.program)?.program;
+  if (fromCatalog) return fromCatalog;
+  if (sides.some((p) => FLL_WORDS.test(`${p.brand ?? ''} ${p.name}`))) return 'FLL';
+  return listing.team.program ?? 'FTC';
 }
 
 /** Number of narrowing filters in use (search, sort and the FTC / FLL switch excluded). */
