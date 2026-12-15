@@ -423,3 +423,46 @@ export async function loadShopStock(cfg) {
 export function shopUrl(sku, cfg) {
   return `${cfg.shopSearchUrl}${encodeURIComponent(sku)}`;
 }
+
+// ---- STEMShop's own products (data/stemshop.json, from scripts/stemshop_catalog.py) ----
+
+const SHOP_IMAGE_BASE = 'https://cdn.insales-shop.ru/images/products/';
+const SHOP_IMAGE_PATH = /^[A-Za-z0-9_./-]+\.(?:jpe?g|png|webp)$/i;
+const SHOP_PERMALINK = /^[A-Za-z0-9_.-]{1,120}$/;
+
+/**
+ * STEMShop's public product list, checked like any other outside data. Empty
+ * outside Kazakhstan or when the file can't be read: the catalog works without it.
+ * @returns {Promise<{ fetched: string|null, items: { name: string, brand: string, sku: string|null, program: 'FTC'|'FLL'|null, price: number|null, url: string, image: string|null }[] }>}
+ */
+export async function loadShopCatalog() {
+  if (!hasShop) return { fetched: null, items: [] };
+  try {
+    const res = await fetch('data/stemshop.json');
+    if (!res.ok) throw new Error(`STEMShop catalog: HTTP ${res.status}`);
+    return normalizeShopCatalog(await res.json());
+  } catch (err) {
+    console.warn(err);
+    return { fetched: null, items: [] };
+  }
+}
+
+export function normalizeShopCatalog(raw) {
+  const items = [];
+  for (const i of Array.isArray(raw?.items) ? raw.items : []) {
+    const name = cleanText(i?.t, 160);
+    const brand = cleanText(i?.b, 40) ?? 'Other';
+    if (!name || typeof i?.u !== 'string' || !SHOP_PERMALINK.test(i.u)) continue;
+    items.push({
+      name,
+      brand,
+      sku: cleanText(i.s, 60),
+      program: i.p === 'FTC' || i.p === 'FLL' ? i.p : null,
+      price: Number.isInteger(i.r) && i.r > 0 && i.r < 100_000_000 ? i.r : null,
+      url: `https://www.stemshop.kz/product/${encodeURIComponent(i.u)}`,
+      image: typeof i.i === 'string' && SHOP_IMAGE_PATH.test(i.i) && !i.i.includes('..') ? SHOP_IMAGE_BASE + i.i : null,
+    });
+  }
+  const fetched = typeof raw?.fetched === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(raw.fetched) ? raw.fetched : null;
+  return { fetched, items };
+}

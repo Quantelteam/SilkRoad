@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co https://cdn11.bigcommerce.com https://andymark.com https://www.pitsco.com https://limelightvision.io https://resource.logitech.com https://resource.logitechg.com https://gmedia.playstation.com https://assets.education.lego.com; connect-src 'self' https://*.supabase.co https://silkroad-bot.vercel.app https://va.vercel-scripts.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co https://cdn11.bigcommerce.com https://andymark.com https://www.pitsco.com https://limelightvision.io https://resource.logitech.com https://resource.logitechg.com https://gmedia.playstation.com https://assets.education.lego.com https://cdn.insales-shop.ru; connect-src 'self' https://*.supabase.co https://silkroad-bot.vercel.app https://va.vercel-scripts.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Parts catalog, Almasu</title>
   <meta name="description" content="Standard names and part numbers for common FTC parts (goBILDA, REV Robotics, Studica and others) and FLL parts (LEGO Education SPIKE), with the listings for each part.">
   <meta name="theme-color" content="#E7ECF6" media="(prefers-color-scheme: light)">
@@ -43,7 +43,7 @@
       </nav>
       <div class="hero">
         <h1 data-i18n="catalog.title">Parts catalog</h1>
-        <p class="hero-sub" id="catalog-sub" data-i18n="catalog.sub">The bot offers these names when a team posts, so the same motor is called the same thing in every listing. Anything missing can still be posted as free text.</p>
+        <p class="hero-sub" id="catalog-sub" data-i18n="catalog.sub">Parts from teams’ listings and STEMShop products in one place. The bot offers these names when a team posts, so the same motor is called the same everywhere.</p>
         <form class="search" role="search" id="catalog-search">
           <label for="cq" data-i18n="catalog.searchLabel">Filter the catalog</label>
           <div class="search-field">
@@ -56,14 +56,29 @@
   </header>
 
   <main class="catalog" id="catalog" tabindex="-1">
-    <div class="program-switch" role="group" aria-label="Program" data-i18n-aria-label="program.group">
-      <button type="button" class="program-btn" data-program="" aria-pressed="true" data-i18n="common.all">All</button>
-      <button type="button" class="program-btn" data-program="FTC" aria-pressed="false" data-i18n="catalog.ftc">FTC parts</button>
-      <button type="button" class="program-btn" data-program="FLL" aria-pressed="false" data-i18n="catalog.fll">FLL parts (LEGO)</button>
+    <div class="catalog-bar">
+      <div class="program-switch" role="group" aria-label="Program" data-i18n-aria-label="program.group">
+        <button type="button" class="program-btn" data-program="" aria-pressed="true" data-i18n="common.all">All</button>
+        <button type="button" class="program-btn" data-program="FTC" aria-pressed="false" data-i18n="catalog.ftc">FTC parts</button>
+        <button type="button" class="program-btn" data-program="FLL" aria-pressed="false" data-i18n="catalog.fll">FLL parts (LEGO)</button>
+      </div>
+      <nav class="brand-nav" aria-label="Brands" id="brand-nav" data-i18n-aria-label="catalog.brands"></nav>
+      <div class="catalog-tools">
+        <label class="catalog-check shop-only"><input type="checkbox" id="f-stock"> <span data-i18n="catalog.inStock">In stock at STEMShop</span></label>
+        <label class="catalog-check"><input type="checkbox" id="f-listings"> <span data-i18n="catalog.withListings">Teams have it</span></label>
+        <label class="catalog-sort"><span data-i18n="catalog.sortLabel">Sort</span>
+          <select id="f-sort">
+            <option value="" data-i18n="catalog.sort.relevant">Recommended</option>
+            <option value="price-asc" class="shop-only" data-i18n="catalog.sort.priceAsc">Price: low to high</option>
+            <option value="price-desc" class="shop-only" data-i18n="catalog.sort.priceDesc">Price: high to low</option>
+            <option value="name" data-i18n="catalog.sort.name">Name</option>
+          </select>
+        </label>
+      </div>
     </div>
-    <nav class="brand-nav" aria-label="Brands" id="brand-nav" data-i18n-aria-label="catalog.brands"></nav>
     <p class="results-count" id="catalog-count" aria-live="polite" data-i18n="catalog.loading">Loading catalog…</p>
-    <div id="brands"></div>
+    <ul class="product-grid" id="products"></ul>
+    <button type="button" class="cta cta-ghost catalog-more" id="catalog-more" hidden></button>
     <div class="empty" id="catalog-empty" hidden>
       <h2 data-i18n="catalog.emptyTitle">No parts match</h2>
       <p data-i18n="catalog.emptyText">Try the part number from the vendor’s site, or a shorter name. Parts that aren’t in the catalog can still be posted in the bot as free text.</p>
@@ -73,6 +88,7 @@
 
   <footer class="footer">
     <p data-i18n="footer.partNumbers">Part numbers are copied from the vendors’ sites. If one is wrong or a part is missing, tell the channel admins.</p>
+    <p class="shop-only" id="shop-note"></p>
     <p data-i18n="footer.photosCatalog">Product photos load from each maker’s own website and belong to that maker.</p>
     <p><a href="privacy.html" data-i18n="footer.privacy">Privacy</a></p>
     <a class="partner" href="https://www.stemshop.kz" target="_blank" rel="noopener">
