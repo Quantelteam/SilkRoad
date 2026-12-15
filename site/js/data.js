@@ -404,7 +404,9 @@ export function skuKey(sku) {
 export async function loadShopStock(cfg) {
   if (!cfg?.shopStockUrl || !hasShop) return new Map();
   try {
-    const res = await fetch(cfg.shopStockUrl);
+    let res = await fetch(cfg.shopStockUrl);
+    // The CRM is slow and now and then misses the server's time limit; a second try usually gets through.
+    if (!res.ok) res = await fetch(cfg.shopStockUrl);
     if (!res.ok) throw new Error(`Shop stock: HTTP ${res.status}`);
     const data = await res.json();
     const stock = new Map();
