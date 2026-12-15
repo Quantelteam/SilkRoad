@@ -1136,6 +1136,8 @@ select {
   min-height: 72px;
 }
 .part-row + .part-row { border-top: 1px solid var(--line); }
+/* Rows off screen skip layout and paint until they scroll near: the catalog has hundreds. */
+.part-row { content-visibility: auto; contain-intrinsic-size: auto 72px; }
 
 .part-thumb {
   grid-row: span 2;
@@ -1657,8 +1659,8 @@ a.band-link:hover { text-decoration: underline; }
   --saffron: #d9472b;
   --saffron-ink: #ffffff;
   --focus: #1f5fbf;
-  --grid: rgb(31 95 191 / 0.07);
-  --grid-major: rgb(31 95 191 / 0.14);
+  /* The sheet's grid as one 120px tile: far cheaper to draw than four repeating gradients. */
+  --sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='rgb%2831%2C95%2C191%29' shape-rendering='crispEdges'%3E%3Crect x='0' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='24' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='48' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='72' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='96' width='1' height='120' fill-opacity='0.07'/%3E%3Crect y='0' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='24' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='48' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='72' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='96' width='120' height='1' fill-opacity='0.07'/%3E%3Crect width='1' height='120' fill-opacity='0.14'/%3E%3Crect width='120' height='1' fill-opacity='0.14'/%3E%3C/svg%3E");
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-display: var(--font-mono);
   --display-weight: 700;
@@ -1682,15 +1684,14 @@ a.band-link:hover { text-decoration: underline; }
     --free: #8fdc9a;
     --free-soft: #1d4a3a;
     --focus: #9fd0ff;
-    --grid: rgb(214 232 255 / 0.07);
-    --grid-major: rgb(214 232 255 / 0.15);
+    --sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='rgb%28214%2C232%2C255%29' shape-rendering='crispEdges'%3E%3Crect x='0' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='24' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='48' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='72' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='96' width='1' height='120' fill-opacity='0.07'/%3E%3Crect y='0' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='24' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='48' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='72' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='96' width='120' height='1' fill-opacity='0.07'/%3E%3Crect width='1' height='120' fill-opacity='0.15'/%3E%3Crect width='120' height='1' fill-opacity='0.15'/%3E%3C/svg%3E");
   }
 }
 :root[data-theme='dark'] {
   --bg: #0f2f5c; --surface: #123566; --plate: #0f2f5c; --ink: #eaf2ff; --ink-2: #b3c7e3;
   --line: #46699c; --tile: #9fd0ff; --tile-ink: #0f2f5c; --tile-soft: #1b4278;
   --saffron: #ff9a7d; --saffron-ink: #0f2f5c; --free: #8fdc9a; --free-soft: #1d4a3a; --focus: #9fd0ff;
-  --grid: rgb(214 232 255 / 0.07); --grid-major: rgb(214 232 255 / 0.15);
+  --sheet: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' fill='rgb%28214%2C232%2C255%29' shape-rendering='crispEdges'%3E%3Crect x='0' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='24' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='48' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='72' width='1' height='120' fill-opacity='0.07'/%3E%3Crect x='96' width='1' height='120' fill-opacity='0.07'/%3E%3Crect y='0' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='24' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='48' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='72' width='120' height='1' fill-opacity='0.07'/%3E%3Crect y='96' width='120' height='1' fill-opacity='0.07'/%3E%3Crect width='1' height='120' fill-opacity='0.15'/%3E%3Crect width='120' height='1' fill-opacity='0.15'/%3E%3C/svg%3E");
 }
 
 /* Corner ticks for frames: four L-shapes in the accent colour. */
@@ -1709,12 +1710,8 @@ a.band-link:hover { text-decoration: underline; }
 /* The sheet: a 24px grid with a heavier line every 120px. */
 body {
   background-color: var(--bg);
-  background-image:
-    linear-gradient(var(--grid-major) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-major) 1px, transparent 1px),
-    linear-gradient(var(--grid) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
-  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+  background-image: var(--sheet);
+  background-size: 120px 120px;
   background-position: -1px -1px;
 }
 

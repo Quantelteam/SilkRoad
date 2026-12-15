@@ -58,6 +58,26 @@ export function safePartImage(value) {
 }
 
 /** Any https URL (vendor product pages), or null. */
+/**
+ * The vendor's own smaller copy of a catalog photo, for thumbnails: their CDNs
+ * resize on request (BigCommerce by path, Shopify by ?width=). Other hosts keep
+ * the photo as it is.
+ * @param {string} url @param {number} width
+ */
+export function sizedImage(url, width) {
+  try {
+    const u = new URL(url);
+    if (u.hostname === 'cdn11.bigcommerce.com') {
+      u.pathname = u.pathname.replace(/\/stencil\/\d+w\//, `/stencil/${width}w/`);
+    } else if (u.hostname === 'andymark.com' && u.searchParams.has('width')) {
+      u.searchParams.set('width', String(width));
+    }
+    return u.href;
+  } catch {
+    return url;
+  }
+}
+
 export function safeHttpsUrl(value) {
   if (typeof value !== 'string') return null;
   try {

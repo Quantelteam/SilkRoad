@@ -1,5 +1,5 @@
 import { config } from './config.js';
-import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, botStartLink } from './data.js';
+import { loadCatalog, loadListings, loadShopStock, skuKey, shopUrl, botStartLink, sizedImage } from './data.js';
 import {
   h, svg, byId as $, debounce, showError, drawIconPlaceholders, imageOrFallback, replaceUrl, SEARCH_DEBOUNCE_MS,
 } from './dom.js';
@@ -132,7 +132,7 @@ function partRow(part, count, inShop) {
   const glyph = () => h('span', { class: 'part-thumb is-glyph' }, svg(iconForCategory(part.category), { size: 24 }));
   // The part name sits right next to the thumbnail, so the image itself is decorative (alt="").
   const thumb = part.image
-    ? imageOrFallback({ src: part.image, alt: '', loading: 'lazy', width: 56, height: 56 }, h('span', { class: 'part-thumb' }), glyph)
+    ? imageOrFallback({ src: sizedImage(part.image, 200), alt: '', loading: 'lazy', width: 56, height: 56 }, h('span', { class: 'part-thumb' }), glyph)
     : glyph();
   return h('li', { class: 'part-row' },
     thumb,

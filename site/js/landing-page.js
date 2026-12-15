@@ -2,7 +2,7 @@
 // the catalog. Listings live on listings.html; old links to the root with a query
 // (the bot's "?listing=17", shared searches) are sent there unchanged.
 import { config } from './config.js';
-import { loadCatalog, loadListings, telegramLink } from './data.js';
+import { loadCatalog, loadListings, telegramLink, sizedImage } from './data.js';
 import { h, byId as $, drawIconPlaceholders, imageOrFallback, svg, teamNode } from './dom.js';
 import { iconForCategory, UI_ICONS } from './icons.js';
 import { TYPE_LABELS, formatAge, haveLabel, wantLabel, budgetLabel, teamLabel, partLabel } from './format.js';
@@ -85,7 +85,7 @@ function renderTeaser(catalog) {
   $('teaser').replaceChildren(...parts.map((p) => {
     const glyph = () => h('div', { class: 'teaser-glyph' }, svg(iconForCategory(p.category), { size: 56 }));
     return h('li', null, h('a', { class: 'teaser-card', href: 'catalog.html' },
-      imageOrFallback({ src: p.image, alt: '', loading: 'eager', width: 240, height: 240 },
+      imageOrFallback({ src: sizedImage(p.image, 480), alt: '', loading: 'eager', width: 240, height: 240 },
         h('div', { class: 'teaser-img' }), glyph),
       h('span', { class: 'teaser-name' }, partLabel(p))));
   }));
