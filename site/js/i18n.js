@@ -51,6 +51,10 @@ export const DICT = {
     'footer.partNumbers': 'Part numbers are copied from the vendors’ sites. If one is wrong or a part is missing, tell the channel admins.',
     'footer.community1': 'A community project by FTC teams in Kazakhstan. Not affiliated with',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics or Studica.',
+    'cofounders.kicker': 'Co-founders',
+    'cofounders.title': 'Almasu Thailand is co-founded by Minerva and Gamma',
+    'cofounders.sub': 'Two FTC teams from Chiang Mai. Together with Quattuor from Astana, they set up Almasu for Thai teams.',
+    'footer.credit@TH': 'by FTC teams Quattuor, Minerva and Gamma',
     'footer.credit': 'by FTC team Quattuor #24881',
 
     // Country
@@ -392,6 +396,9 @@ export const DICT = {
     'footer.partNumbers': 'Артикулы взяты с сайтов производителей. Если какой-то неверен или детали не хватает, напишите администраторам канала.',
     'footer.community1': 'Некоммерческий проект FTC-команд Казахстана. Не связан с',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics и Studica.',
+    'cofounders.kicker': 'Сооснователи',
+    'cofounders.title': 'Almasu в Таиланде основали вместе с Minerva и Gamma',
+    'cofounders.sub': 'Две FTC-команды из Чиангмая. Вместе с Quattuor из Астаны они запустили Almasu для команд Таиланда.',
     'footer.credit': 'Сделано FTC-командой Quattuor #24881',
 
     // Country
@@ -717,6 +724,9 @@ export const DICT = {
     'footer.partNumbers': 'Артикулдар өндірушілердің сайттарынан алынған. Қате тапсаңыз немесе бөлшек жетіспесе, арна әкімшілеріне жазыңыз.',
     'footer.community1': 'Қазақстандағы FTC командаларының коммерциялық емес жобасы.',
     'footer.community2': ', LEGO®, goBILDA, REV Robotics және Studica компанияларына қатысы жоқ.',
+    'cofounders.kicker': 'Бірлескен негізін қалаушылар',
+    'cofounders.title': 'Almasu Таиландта Minerva және Gamma командаларымен бірге құрылды',
+    'cofounders.sub': 'Чиангмайдан екі FTC командасы. Астанадағы Quattuor командасымен бірге олар Almasu-ды Таиланд командаларына ашты.',
     'footer.credit': 'Жасаған: FTC Quattuor #24881 командасы',
 
     // Country

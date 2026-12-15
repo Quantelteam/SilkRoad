@@ -6,6 +6,10 @@ import { t } from './i18n.js';
 
 export function mountCountry() {
   if (!hasShop) for (const el of document.querySelectorAll('.partner-band, .partner')) /** @type {HTMLElement} */ (el).hidden = true;
+  // Blocks for one country only, such as the Thai co-founders on the landing page.
+  for (const el of document.querySelectorAll('[data-country]')) /** @type {HTMLElement} */ (el).hidden = /** @type {HTMLElement} */ (el).dataset.country !== country;
+  // Outside Kazakhstan the footer credits three teams, so Quattuor's own mark steps aside.
+  if (country !== 'KZ') for (const el of document.querySelectorAll('.quattuor-mark')) /** @type {HTMLElement} */ (el).hidden = true;
 
   const options = Object.entries(COUNTRIES).map(([code, c]) => {
     const btn = h('button', { type: 'button', class: 'country-option', 'aria-pressed': String(chosenCountry === code) },
