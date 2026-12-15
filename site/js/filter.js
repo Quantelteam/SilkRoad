@@ -52,7 +52,8 @@ export function listingProgram(listing) {
   const sides = [listing.have?.part, listing.want?.part].filter(Boolean);
   const fromCatalog = sides.find((p) => p.program)?.program;
   if (fromCatalog) return fromCatalog;
-  if (sides.some((p) => FLL_WORDS.test(`${p.brand ?? ''} ${p.name}`))) return 'FLL';
+  const words = [listing.have, listing.want].map((side) => `${side?.part?.brand ?? ''} ${side?.part?.name ?? ''} ${side?.text ?? ''}`).join(' ');
+  if (FLL_WORDS.test(words)) return 'FLL';
   return listing.team.program ?? 'FTC';
 }
 
