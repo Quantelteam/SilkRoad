@@ -1954,7 +1954,31 @@ main { counter-reset: view; }
 .cofounders-band { padding-top: 8px; padding-bottom: 8px; }
 .cofounders-band[hidden], .quattuor-mark[hidden] { display: none; }
 .cofounders-teams { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.cofounders-teams li { display: grid; gap: 2px; padding: 10px 14px; border: 1px solid var(--line); background: var(--surface); }
+.cofounders-teams li {
+  display: grid;
+  grid-template-columns: 56px auto;
+  align-items: center;
+  gap: 2px 12px;
+  padding: 10px 14px 10px 10px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.cofounders-logo {
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line);
+  object-fit: contain;
+}
+.cofounders-logo.is-quattuor { background: #1b1b1d; box-shadow: none; }
+img.cofounders-logo { box-sizing: border-box; padding: 7px; }
+.cofounders-logo.is-quattuor img { width: 26px; height: auto; }
+.cofounders-name { align-self: end; }
+.cofounders-meta { align-self: start; }
 .cofounders-name { font-family: var(--font-display); font-size: var(--step-0); letter-spacing: 0.04em; }
 .cofounders-meta { font-family: var(--font-mono); font-size: var(--step--1); color: var(--ink-2); }
 @media (min-width: 720px) {
