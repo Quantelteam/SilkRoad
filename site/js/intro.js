@@ -3,8 +3,11 @@
 // It plays muted while on screen, at every width, with its own Pause and Sound buttons.
 import { byId } from './dom.js';
 import { t } from './i18n.js';
+import { country } from './country.js';
 
-const SRC = 'assets/intro.mp4';
+// Thailand gets its own cut: from Kazakhstan to "Now in Thailand", with Minerva and Gamma.
+const SRC = country === 'TH' ? 'assets/intro-th.mp4' : 'assets/intro.mp4';
+const POSTER = country === 'TH' ? 'assets/intro-th-poster.jpg' : 'assets/intro-poster.jpg';
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
 const figure = byId('intro');
@@ -27,6 +30,8 @@ video.addEventListener('loadeddata', () => {
 }, { once: true });
 // A missing file just leaves the intro hidden.
 video.addEventListener('error', () => { figure.hidden = true; openBtn.hidden = true; }, { once: true });
+video.poster = POSTER;
+dialogVideo.poster = POSTER;
 video.src = SRC;
 
 /** Plays only while the video is on screen. */

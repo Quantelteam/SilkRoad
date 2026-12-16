@@ -2,13 +2,18 @@
 // runs through "How it works" as you scroll, and a strip lists the brands and cities.
 // Without JavaScript, or with "reduce motion" on, the page is the same page, standing still.
 import { h } from './dom.js';
+import { country } from './country.js';
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 // navigator.deviceMemory is Chromium-only; elsewhere only the core count is known.
 
+const CITIES = {
+  KZ: ['Almaty', 'Astana', 'Shymkent', 'Karaganda', 'Aktobe', 'Pavlodar'],
+  TH: ['Bangkok', 'Chiang Mai', 'Khon Kaen', 'Samut Prakan', 'Chiang Rai', 'Surat Thani'],
+};
 const STRIP = [
   'goBILDA', 'REV Robotics', 'LEGO SPIKE', 'Studica', 'Yellow Jacket', 'Control Hub',
-  'Viper-Slide', 'Axon', 'Almaty', 'Astana', 'Shymkent', 'Karaganda', 'Aktobe', 'Pavlodar',
+  'Viper-Slide', 'Axon', ...(CITIES[country] ?? CITIES.KZ),
 ];
 
 /** Sets a CSS custom property. CSSOM writes are allowed by the strict CSP; style attributes are not. */

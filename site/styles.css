@@ -1402,6 +1402,17 @@ a.band-link:hover { text-decoration: underline; }
 }
 :root:lang(ru) .hero h1, :root:lang(kk) .hero h1 { letter-spacing: -0.005em; line-height: 1.15; }
 :root:lang(ru) .eyebrow, :root:lang(kk) .eyebrow { font-weight: 600; letter-spacing: 0.14em; }
+/* Thai: Exo 2 keeps the Latin, Noto Sans Thai sets the Thai, and Thai text loses the
+   wide letter-spacing and capitals meant for Latin (they pull its marks apart). */
+:root:lang(th) {
+  --font-body: 'Exo 2', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Exo 2', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Noto Sans Thai', ui-monospace, monospace;
+  --display-weight: 700;
+}
+:root:lang(th) .hero h1, :root:lang(th) h1, :root:lang(th) h2, :root:lang(th) h3 { letter-spacing: 0; line-height: 1.35; }
+:root:lang(th) .eyebrow, :root:lang(th) .nav-links a, :root:lang(th) .band-link, :root:lang(th) .cta,
+:root:lang(th) .partner-kicker, :root:lang(th) .product-brand { letter-spacing: 0.02em; }
 
 /* KZ / RU / EN in the top bar. */
 .lang-switch {
@@ -1561,7 +1572,8 @@ a.band-link:hover { text-decoration: underline; }
   .lang-switch, .country-btn { order: 2; }
 }
 :root:lang(ru) .footer .quattuor .footer-credit,
-:root:lang(kk) .footer .quattuor .footer-credit { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
+:root:lang(kk) .footer .quattuor .footer-credit,
+:root:lang(th) .footer .quattuor .footer-credit { font-family: var(--font-body); font-weight: 700; letter-spacing: 0; }
 
 /* ---- Phones and tablets: touch sizes ------------------------------------ */
 

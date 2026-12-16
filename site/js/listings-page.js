@@ -14,6 +14,7 @@ import {
 } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
 import { mountCountry } from './country-ui.js';
+import { COUNTRIES, country } from './country.js';
 
 /** @type {import('./data.js').Catalog} */
 let catalog;
@@ -58,6 +59,10 @@ async function init() {
 
 function renderBotCta() {
   const el = $('bot-cta');
+  if (COUNTRIES[country].web) {
+    el.append(h('a', { href: 'sell.html' }, t('bot.web')));
+    return;
+  }
   if (!config.botUsername) {
     el.textContent = t('bot.missing');
     return;

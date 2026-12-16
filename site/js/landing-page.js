@@ -8,6 +8,7 @@ import { iconForCategory, UI_ICONS } from './icons.js';
 import { TYPE_LABELS, formatAge, haveLabel, wantLabel, budgetLabel, teamLabel, partLabel } from './format.js';
 import { t, applyStatic, bindLangSwitch } from './i18n.js';
 import { mountCountry } from './country-ui.js';
+import { COUNTRIES, country } from './country.js';
 import { initLandingMotion } from './motion.js';
 
 // ?lang= is for this page (i18n.js has already saved it); anything else goes to listings.
@@ -27,6 +28,7 @@ bindLangSwitch();
 mountCountry();
 drawIconPlaceholders(UI_ICONS);
 botLinks();
+$('stat-fees').textContent = '0\u00a0' + COUNTRIES[country].currency;
 initLandingMotion();
 start();
 
@@ -58,6 +60,11 @@ function setStat(name, n) {
 }
 
 function botLinks() {
+  if (COUNTRIES[country].web) {
+    for (const a of document.querySelectorAll('a.bot-link')) a.setAttribute('href', 'sell.html');
+    $('bot-cta').append(h('a', { href: 'sell.html' }, t('bot.web')));
+    return;
+  }
   const href = config.botUsername ? telegramLink(config.botUsername) : null;
   for (const a of document.querySelectorAll('a.bot-link')) {
     if (href) a.setAttribute('href', href);

@@ -15,9 +15,10 @@ export function formatPrice(kzt) {
 }
 
 const DAY = 86_400_000;
-const DATE_LOCALES = { en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ' };
+const DATE_LOCALES = { en: 'en-GB', ru: 'ru-RU', kk: 'kk-KZ', th: 'th-TH' };
 
 const CYRILLIC = /\p{Script=Cyrillic}/u;
+const THAI = /\p{Script=Thai}/u;
 
 /**
  * Intl output in Russian or Kazakh, or null when the browser lacks that language's
@@ -26,7 +27,7 @@ const CYRILLIC = /\p{Script=Cyrillic}/u;
  */
 function intlText(code, format) {
   const text = format();
-  return code === 'en' || CYRILLIC.test(text) ? text : null;
+  return code === 'en' || (code === 'th' ? THAI : CYRILLIC).test(text) ? text : null;
 }
 
 /** "today", "yesterday", "5 days ago" (in the page language), then a date after a month. */

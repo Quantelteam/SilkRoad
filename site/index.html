@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/landing-page.js"></script>
   <script type="module" src="js/intro.js"></script>
@@ -42,6 +42,7 @@
         <div class="lang-switch" role="group" aria-label="Language" data-i18n-aria-label="lang.group">
           <button type="button" class="lang-btn" data-lang="kk" lang="kk" title="Қазақша" aria-pressed="false">KZ</button>
           <button type="button" class="lang-btn" data-lang="ru" lang="ru" title="Русский" aria-pressed="false">RU</button>
+          <button type="button" class="lang-btn" data-lang="th" lang="th" title="ไทย" aria-pressed="false">ไทย</button>
           <button type="button" class="lang-btn" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
         </div>
       </nav>
@@ -84,7 +85,7 @@
       <div class="stat"><span class="stat-num" id="stat-listings">–</span><span class="stat-label" id="stat-listings-label" data-i18n="stats.listings">listings live now</span></div>
       <div class="stat"><span class="stat-num" id="stat-parts">–</span><span class="stat-label" id="stat-parts-label" data-i18n="stats.parts">parts in the catalog</span></div>
       <div class="stat"><span class="stat-num" id="stat-brands">–</span><span class="stat-label" id="stat-brands-label" data-i18n="stats.brands">brands, from goBILDA to LEGO</span></div>
-      <div class="stat"><span class="stat-num">0&nbsp;₸</span><span class="stat-label" data-i18n="stats.fees">fees: teams deal directly</span></div>
+      <div class="stat"><span class="stat-num" id="stat-fees">0&nbsp;₸</span><span class="stat-label" data-i18n="stats.fees">fees: teams deal directly</span></div>
     </section>
 
     <section class="band partner-band" aria-labelledby="partner-title">

@@ -12,6 +12,7 @@ test('language: ?lang, then the saved choice, then the first kk/ru browser langu
   assert.equal(resolveLang({ stored: null, languages: ['de-DE', 'kk-KZ', 'ru-RU'] }), 'kk');
   assert.equal(resolveLang({ languages: ['en-US', 'ru'] }), 'ru');
   assert.equal(resolveLang({ languages: ['de', 'fr'] }), 'en');
+  assert.equal(resolveLang({ languages: ['th-TH', 'en'] }), 'th');
   // English in the browser list doesn't stop the search for kk/ru further down.
   assert.equal(resolveLang({ languages: ['en-GB', 'kk'] }), 'kk');
 });

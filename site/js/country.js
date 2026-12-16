@@ -6,7 +6,8 @@
 
 export const COUNTRIES = /** @type {const} */ ({
   KZ: { flag: '🇰🇿', currency: '₸', langs: ['kk', 'ru', 'en'], shop: true },
-  TH: { flag: '🇹🇭', currency: '฿', langs: ['en'], shop: false },
+  // Thai teams post on the website (Google sign-in) and are reached on LINE, Instagram or phone.
+  TH: { flag: '🇹🇭', currency: '฿', langs: ['th', 'en'], shop: false, web: true },
 });
 const STORAGE_KEY = 'almasu-country';
 
