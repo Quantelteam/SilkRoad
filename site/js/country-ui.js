@@ -2,9 +2,17 @@
 // by itself on the first visit. Also hides the STEMShop partner outside Kazakhstan.
 import { COUNTRIES, chosenCountry, country, hasShop, setCountry } from './country.js';
 import { h } from './dom.js';
+import { config } from './config.js';
 import { t } from './i18n.js';
 
 export function mountCountry() {
+  // Only Thailand posts on the website (Google sign-in); Kazakhstan posts through the bot.
+  if (!COUNTRIES[country].web) {
+    for (const a of document.querySelectorAll('a.nav-post')) {
+      a.setAttribute('href', `https://t.me/${config.botUsername}`);
+      a.setAttribute('rel', 'noopener');
+    }
+  }
   if (!hasShop) for (const el of document.querySelectorAll('.partner-band, .partner')) /** @type {HTMLElement} */ (el).hidden = true;
   // Blocks for one country only, such as the Thai co-founders on the landing page.
   for (const el of document.querySelectorAll('[data-country]')) /** @type {HTMLElement} */ (el).hidden = /** @type {HTMLElement} */ (el).dataset.country !== country;

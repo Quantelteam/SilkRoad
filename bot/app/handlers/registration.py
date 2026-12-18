@@ -14,6 +14,7 @@ from app.keyboards import (TEAM, inline, join_team_kb, kind_kb, language_kb, mai
                            switch_confirm_kb, team_kb)
 from app.handlers.moderation import USTEM_TEAMS, notify_new_member, team_label
 from app.states import Registration
+from app.switch import send_switch
 
 router = Router()
 
@@ -39,6 +40,7 @@ async def _start_flow(message: Message, state: FSMContext, user: dict | None,
     """What /start does once the language is known. `message` is where to answer,
     `tg_user` is who it is for (they differ when coming from a button)."""
     await state.clear()
+    await send_switch(message, "wave")
     if user:
         team = user.get("team")
         text = (t("already_registered", lang,

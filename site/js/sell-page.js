@@ -401,6 +401,12 @@ async function googleEnabled() {
 }
 
 async function start() {
+  // Google sign-in is for Thailand only: in Kazakhstan every listing goes through the bot.
+  if (!COUNTRIES[country].web) {
+    /** @type {HTMLAnchorElement} */ ($('bot-only-link')).href = `https://t.me/${config.botUsername}`;
+    $('bot-only').hidden = false;
+    return;
+  }
   const redirect = takeRedirect();
   if (redirect === 'failed') say(t('sell.err.signinFailed'));
   updateTypeFields();

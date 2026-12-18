@@ -43,6 +43,7 @@ async function init() {
     ({ listings, demo } = await loadListings(catalog, config));
   } catch (err) {
     console.error(err);
+    $('results-count').removeAttribute('data-loading');
     $('results-count').textContent = '';
     showError('error', t('error.listings'));
     return;
@@ -218,6 +219,7 @@ function setFiltersOpen(open) {
 function render() {
   const shown = applyFilters(listings, state, textIndex);
   const total = listings.length;
+  $('results-count').removeAttribute('data-loading');
   $('results-count').textContent = shown.length === total
     ? t('count.listings', { n: total })
     : t('results.someOf', { shown: shown.length, n: total });

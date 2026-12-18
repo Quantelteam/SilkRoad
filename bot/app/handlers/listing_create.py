@@ -15,6 +15,7 @@ from app.keyboards import (NEW_LISTING, website_kb, condition_kb, confirm_kb, li
 from app.photos import upload_telegram_photos
 from app.states import NewListing
 from app.texts import format_listing
+from app.switch import send_switch
 
 router = Router()
 
@@ -269,6 +270,7 @@ async def publish(call: CallbackQuery, state: FSMContext, bot: Bot, user: dict, 
 
 async def send_published(message: Message, full: dict, lang: str) -> None:
     shown = format_listing(full, lang)
+    await send_switch(message, "cheer")
     await message.answer(f"{t('published', lang)}\n\n{shown}", reply_markup=main_menu(lang))
     kb = website_kb(lang, t("btn_view_on_website", lang), full["id"])
     if kb:

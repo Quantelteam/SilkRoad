@@ -5,7 +5,7 @@ command menu. Call it once after each deploy that changes the domain:
 
 Add ?check to only read the webhook status. Telegram rate-limits setWebhook,
 so use ?check for repeated checks. Add ?avatar to also set the bot's profile
-photo to assets/avatar.jpg (the team's logo).
+photo to assets/avatar.jpg (Switch, Quattuor's mascot).
 """
 
 import asyncio

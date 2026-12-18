@@ -40,6 +40,7 @@ class handler(BaseHTTPRequestHandler):
         if origin in ALLOWED_ORIGINS:
             self.send_header("Access-Control-Allow-Origin", origin)
         self.send_header("Vary", "Origin")
+        self.send_header("X-Bot-Build", "switch")  # which deploy answered; checked after a push
         self.send_header("Content-Length", str(len(data)))
         self.end_headers()
         self.wfile.write(data)

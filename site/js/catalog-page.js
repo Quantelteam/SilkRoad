@@ -31,6 +31,7 @@ async function init() {
     catalog = await loadCatalog();
   } catch (err) {
     console.error(err);
+    $('catalog-count').removeAttribute('data-loading');
     $('catalog-count').textContent = '';
     showError('catalog-error', t('error.catalog'));
     return;
@@ -86,6 +87,8 @@ async function init() {
       && (!state.withListings || (i.part && counts.get(i.part.id)))
       && tokens.every((tok) => i.text.includes(tok)));
     sortItems(shown, state.sort, counts, qty);
+
+    $('catalog-count').removeAttribute('data-loading');
 
     $('catalog-count').textContent = shown.length === items.length
       ? t('count.parts', { n: items.length })

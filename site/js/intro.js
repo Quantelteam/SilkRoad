@@ -23,16 +23,13 @@ let userPaused = reduceMotion.matches; // people who asked for less motion start
 const saveData = Boolean(/** @type {any} */ (navigator).connection?.saveData);
 
 video.addEventListener('loadeddata', () => {
-  figure.hidden = false;
-  openBtn.hidden = false;
   watchVisibility();
   sync();
 }, { once: true });
-// A missing file just leaves the intro hidden.
+// A missing file hides the intro again.
 video.addEventListener('error', () => { figure.hidden = true; openBtn.hidden = true; }, { once: true });
 video.poster = POSTER;
 dialogVideo.poster = POSTER;
-video.src = SRC;
 
 /** Plays only while the video is on screen. */
 function watchVisibility() {
@@ -81,6 +78,7 @@ video.addEventListener('play', sync);
 video.addEventListener('pause', sync);
 
 toggle.addEventListener('click', () => {
+  if (!video.src) video.src = SRC;
   userPaused = !video.paused;
   if (userPaused) video.pause();
   else video.play().catch(() => {});
@@ -103,3 +101,18 @@ openBtn.addEventListener('click', () => {
 byId('intro-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => dialogVideo.pause());
+
+// The poster shows at once; the 1.6 MB clip only loads when the visitor scrolls near it.
+figure.hidden = false;
+openBtn.hidden = false;
+sync();
+if ('IntersectionObserver' in window) {
+  const near = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    near.disconnect();
+    video.src = SRC;
+  }, { rootMargin: '300px 0px' });
+  near.observe(figure);
+} else {
+  video.src = SRC;
+}

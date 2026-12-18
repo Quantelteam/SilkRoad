@@ -56,6 +56,15 @@
   <main class="sell" id="sell" tabindex="-1">
     <p class="sell-status" id="sell-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
 
+    <section class="sell-card sell-bot" id="bot-only" hidden aria-labelledby="bot-only-title">
+      <img class="sell-bot-pose" src="assets/switch/laptop.webp" alt="" width="120" height="149" loading="lazy" decoding="async">
+      <div class="sell-bot-text">
+        <h2 id="bot-only-title" data-i18n="sell.botTitle">Post through the Telegram bot</h2>
+        <p class="sell-text" data-i18n="sell.botText">In Kazakhstan, teams post listings through the Telegram bot. It asks what you have, what you want for it, and for a photo.</p>
+        <a class="sell-btn" id="bot-only-link" href="https://t.me/almasu_ex_bot" rel="noopener" data-i18n="sell.botOpen">Open @almasu_ex_bot</a>
+      </div>
+    </section>
+
     <section class="sell-card" id="signin" hidden aria-labelledby="signin-title">
       <h2 id="signin-title" data-i18n="sell.signinTitle">Sign in</h2>
       <p class="sell-text" data-i18n="sell.signinText">Google only tells us which listings are yours.</p>
@@ -102,10 +111,10 @@
             <label for="pf-program" data-i18n="sell.program">Program</label>
             <select id="pf-program" name="program"><option value="FTC">FTC</option><option value="FLL">FLL</option></select>
           </div>
-          <div class="sell-field">
+          <!-- Posting from the website is for Thailand only; Kazakhstan posts through the bot. -->
+          <div class="sell-field" hidden>
             <label for="pf-country" data-i18n="sell.country">Country</label>
             <select id="pf-country" name="country">
-              <option value="KZ" data-i18n="country.KZ">Kazakhstan</option>
               <option value="TH" data-i18n="country.TH">Thailand</option>
             </select>
           </div>

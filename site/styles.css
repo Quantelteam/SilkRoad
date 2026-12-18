@@ -1894,6 +1894,28 @@ h3 { font-weight: 700; }
 .country-option { box-shadow: inset 0 0 0 1px var(--line), 0 6px 0 var(--edge-soft); }
 .country-option:hover { box-shadow: inset 0 0 0 2px var(--tile), 0 8px 0 var(--edge-soft); }
 
+/* Pixel Switch: small reactions. Drawn at 2-3x their size, so they stay sharp. */
+.stat { position: relative; }
+.stat-px { position: absolute; top: 12px; right: 12px; width: 40px; height: auto; }
+.results-count[data-loading] { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.results-count[data-loading]::before {
+  content: ''; width: 44px; height: 60px; flex: none;
+  background: url('assets/switch/px/run.webp') center / contain no-repeat;
+}
+.error:not([hidden]) { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; }
+.error::before { content: ''; width: 56px; height: 78px; background: url('assets/switch/px/oops.webp') center / contain no-repeat; }
+@media (prefers-reduced-motion: reduce) {
+  .results-count[data-loading]::before { background-image: url('assets/switch/px/run.png'); }
+}
+
+/* Kazakhstan on sell.html: post through the bot. */
+.sell-bot { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 20px; }
+.sell-bot[hidden] { display: none; }
+.sell-bot-pose { width: 110px; height: auto; }
+.sell-bot-text { display: grid; gap: 12px; justify-items: start; }
+.sell-bot .sell-btn { text-decoration: none; }
+@media (max-width: 479.98px) { .sell-bot { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; } .sell-bot-text { justify-items: center; } }
+
 /* 404: Switch is lost too. */
 .notfound { display: grid; justify-items: center; gap: 14px; max-width: 34rem; margin: 0 auto; padding: 48px var(--gutter) 72px; text-align: center; }
 .notfound-pose { width: 220px; height: auto; margin-bottom: 8px; }
@@ -2228,4 +2250,59 @@ img.cofounders-logo { box-sizing: border-box; padding: 7px; }
   .product-name { font-size: 0.9375rem; }
   .catalog-sort { margin-left: 0; }
   .catalog-sort select { min-width: 0; }
+}
+
+/* ---- Phones -----------------------------------------------------------------
+   The menu moves to a tab bar at the bottom, like an app, so the top of the
+   screen is the page itself. Lighter shadows and no filters on moving parts. */
+@media (max-width: 719.98px) {
+  body { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+  .topbar { flex-wrap: nowrap; gap: 8px; padding: 10px 0; }
+  .wordmark { margin-right: auto; gap: 8px; font-size: 1rem; letter-spacing: 0.08em; min-width: 0; }
+  .wordmark-logo { width: 32px; height: 32px; }
+  .nav-links {
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0;
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+    background: rgb(26 11 46 / 0.97); border-top: 1px solid #4a2d72;
+  }
+  .nav-links a {
+    flex-direction: column; justify-content: center; gap: 3px;
+    width: 100%; min-height: 54px; padding: 4px 2px;
+    color: #d4bfe6; font-size: 0.7rem; font-weight: 600; line-height: 1.15; text-align: center;
+    border-radius: 12px; box-shadow: none;
+  }
+  .nav-links a::before { content: ''; width: 22px; height: 22px; flex: none; background: currentColor; -webkit-mask: var(--tab) center / contain no-repeat; mask: var(--tab) center / contain no-repeat; }
+  .nav-links a[href$='listings.html'] { --tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='7' height='7' rx='2'/%3E%3Crect x='14' y='3' width='7' height='7' rx='2'/%3E%3Crect x='3' y='14' width='7' height='7' rx='2'/%3E%3Crect x='14' y='14' width='7' height='7' rx='2'/%3E%3C/svg%3E"); }
+  .nav-links a[href$='catalog.html'] { --tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 8 12 3 3 8v8l9 5 9-5z'/%3E%3Cpath d='m3 8 9 5 9-5M12 13v8'/%3E%3C/svg%3E"); }
+  .nav-links a[href$='#how'] { --tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1'/%3E%3C/svg%3E"); }
+  .nav-links a.nav-post { --tab: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 5v14M5 12h14'/%3E%3C/svg%3E"); }
+  .nav-links a:hover { background: none; }
+  .nav-links a[aria-current='page'] { color: #fff; background: rgb(255 255 255 / 0.1); box-shadow: none; }
+  .nav-links a.nav-post { color: #fff; background: var(--pink); box-shadow: 0 3px 0 #a3005f; }
+  .nav-links a.nav-post[aria-current='page'] { box-shadow: inset 0 0 0 2px #fff, 0 3px 0 #a3005f; }
+
+  .hero { padding: 8px 0 32px; }
+  .landing .hero { padding-bottom: 56px; }
+  .hero h1 { font-size: clamp(1.7rem, 1.2rem + 3.6vw, 2.2rem); }
+  .landing-hero h1 { font-size: clamp(2.3rem, 1.5rem + 5vw, 3rem); }
+  .cta-row { flex-wrap: nowrap; gap: 8px; }
+  .cta-row .cta { flex: 1 1 0; min-width: 0; min-height: 50px; padding: 6px 10px; font-size: 0.95rem; text-align: center; line-height: 1.2; }
+  .stats { gap: 8px; transform: translateY(-28px); }
+  .stat { padding: 14px; gap: 2px; }
+  .stat-num { font-size: 1.7rem; }
+  .band { padding-top: 24px; padding-bottom: 32px; }
+  .steps li { padding: 16px; }
+  .steps li > .step-pose { height: 80px; }
+  .card, .stat, .latest-card, .teaser-card, .program-card, .partner-card, .product, .sell-card, .steps li { box-shadow: 0 3px 0 var(--edge-soft); }
+  .mascot-hero img, .mascot-side { filter: none; }
+  .sell { padding-top: 20px; }
+}
+@media (max-width: 359.98px) {
+  .wordmark { font-size: 0; gap: 0; }
+}
+@media (pointer: coarse) {
+  .country-btn { min-height: 44px; min-width: 44px; }
+  .lang-btn { min-height: 38px; }
+  .intro-btn { width: 44px; height: 44px; min-height: 44px; }
 }

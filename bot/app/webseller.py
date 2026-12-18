@@ -22,7 +22,8 @@ from app.config import settings
 KINDS = ("trade", "sell", "wanted", "give")
 CONDITIONS = ("new", "used", "broken")
 PROGRAMS = ("FTC", "FLL")
-COUNTRIES = ("KZ", "TH")
+# Posting from the website (Google sign-in) is for Thailand only; Kazakhstan posts through the bot.
+COUNTRIES = ("TH",)
 CONTACT_RE = {
     "line": re.compile(r"^[A-Za-z0-9._-]{2,40}$"),
     "instagram": re.compile(r"^[A-Za-z0-9._]{1,30}$"),
@@ -170,6 +171,8 @@ async def create_listing(bot: Bot, user: dict, body: dict) -> dict:
     profile = await db.get_web_seller(user["id"])
     if not profile:
         raise Problem(409, "profile")
+    if profile.get("country") not in COUNTRIES:
+        raise Problem(403, "country")
     since = (datetime.now(timezone.utc) - timedelta(days=1)).isoformat()
     active, recent = await db.web_listing_counts(user["id"], since)
     if active >= MAX_ACTIVE or recent >= MAX_PER_DAY:
