@@ -19,6 +19,7 @@ from app import db
 
 STOCK_URL = "https://silkroad-bot.vercel.app/api/stock"
 PRODUCTS_URL = "https://almasu.app/data/stemshop.json"
+STOCK_COPY_URL = "https://almasu.app/data/stemshop-stock.json"  # daily copy, for when the CRM is down
 PRODUCTS_TTL = 6 * 3600
 SHOP_SEARCH = "https://www.stemshop.kz/search?q="
 PERMALINK = re.compile(r"[A-Za-z0-9_.-]{1,120}")
@@ -109,9 +110,15 @@ def _part_haystack(part: dict | None, text: str | None) -> str:
 
 
 def _fetch_stock() -> dict[str, int]:
-    req = urllib.request.Request(STOCK_URL, headers={"User-Agent": "AlmasuBot/1.0"})
-    with urllib.request.urlopen(req, timeout=STOCK_FETCH_TIMEOUT) as res:
-        data = json.load(res)
+    try:
+        req = urllib.request.Request(STOCK_URL, headers={"User-Agent": "AlmasuBot/1.0"})
+        with urllib.request.urlopen(req, timeout=STOCK_FETCH_TIMEOUT) as res:
+            data = json.load(res)
+    except Exception:
+        logging.warning("live STEMShop stock unavailable, using the daily copy")
+        req = urllib.request.Request(STOCK_COPY_URL, headers={"User-Agent": "AlmasuBot/1.0"})
+        with urllib.request.urlopen(req, timeout=10) as res:
+            data = json.load(res)
     return {sku_key(i["sku"]): int(i["qty"]) for i in data.get("items", []) if i.get("sku")}
 
 

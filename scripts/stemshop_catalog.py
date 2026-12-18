@@ -6,7 +6,7 @@ part number, brand, FIRST program, price, product page and photo. Free stock
 stays live from the CRM through the bot's api/stock.
 
 Run from the repository root:  python3 scripts/stemshop_catalog.py
-.github/workflows/stemshop-prices.yml runs it every Monday and commits the
+.github/workflows/stemshop-prices.yml runs it every morning and commits the
 file when prices change; the website and the bot's search read it.
 """
 

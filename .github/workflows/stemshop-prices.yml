@@ -1,12 +1,14 @@
-# Every Monday: download STEMShop's public product list (names, prices, links)
-# into site/data/stemshop.json and commit it when something changed. Vercel then
-# redeploys the site, and the bot's search picks the new file up within 6 hours.
-# Free stock is not stored here: it stays live from the bot's api/stock.
-name: STEMShop prices
+# Every morning: download STEMShop's public product list (names, prices, links)
+# into site/data/stemshop.json, and save a copy of the free stock into
+# site/data/stemshop-stock.json, then commit whatever changed. Vercel redeploys
+# the site; the bot's search picks the files up within 6 hours.
+# Stock is live from the bot's api/stock (about hourly); the copy is only used
+# when the CRM doesn't answer.
+name: STEMShop prices and stock
 
 on:
   schedule:
-    - cron: "17 1 * * 1" # Mondays 01:17 UTC (06:17 in Astana)
+    - cron: "17 1 * * *" # every day 01:17 UTC (06:17 in Astana)
   workflow_dispatch:
 
 permissions:
@@ -29,15 +31,27 @@ jobs:
       - name: Download the product list
         run: python3 scripts/stemshop_catalog.py
 
-      - name: Commit if it changed
+      # A stock failure must not block the prices, and the other way round.
+      - name: Save a copy of the stock
+        if: ${{ always() }}
+        run: python3 scripts/stemshop_stock.py
+
+      - name: Commit what changed
+        if: ${{ always() }}
         run: |
-          # The file always carries today's date; commit only when the products changed.
-          if git show HEAD:site/data/stemshop.json | python3 -c 'import json,sys; old=json.load(sys.stdin)["items"]; new=json.load(open("site/data/stemshop.json"))["items"]; sys.exit(0 if old == new else 1)'; then
-            echo "No price or product changes."
+          # Both files carry a date; commit a file only when its items changed.
+          same() {
+            git cat-file -e "HEAD:$1" 2>/dev/null || return 1
+            git show "HEAD:$1" | python3 -c 'import json,sys; old=json.load(sys.stdin)["items"]; new=json.load(open(sys.argv[1]))["items"]; sys.exit(0 if old == new else 1)' "$1"
+          }
+          for f in site/data/stemshop.json site/data/stemshop-stock.json; do
+            if same "$f"; then git checkout -- "$f" 2>/dev/null || true; else git add "$f"; fi
+          done
+          if git diff --cached --quiet; then
+            echo "No price, product or stock changes."
             exit 0
           fi
           git config user.name "almasu-prices"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/stemshop.json
-          git commit -m "STEMShop prices for $(date -u +%Y-%m-%d)"
+          git commit -m "STEMShop prices and stock for $(date -u +%Y-%m-%d)"
           git push
