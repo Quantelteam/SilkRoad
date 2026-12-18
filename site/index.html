@@ -8,8 +8,8 @@
   <meta name="description" content="Almasu is where FTC and FLL teams in Kazakhstan buy, sell and exchange spare robot parts: goBILDA, REV, Studica, LEGO SPIKE and more. Post through the Telegram bot, find parts here, agree in a private chat.">
   <meta property="og:title" content="Almasu">
   <meta property="og:description" content="Spare FTC parts from teams across Kazakhstan. Search by part, city or team, then message the team on Telegram.">
-  <meta name="theme-color" content="#E7ECF6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#020D2B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1A0B2E" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A0B2E" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -21,7 +21,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/landing-page.js"></script>
   <script type="module" src="js/intro.js"></script>
@@ -68,13 +68,8 @@
           </button>
         </div>
 
-        <!-- Intro video: shown only once assets/intro.mp4 loads (export it from the Motion film). -->
-        <figure class="intro" id="intro" hidden>
-          <video class="intro-video" id="intro-video" poster="assets/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Almasu intro video" data-i18n-aria-label="intro.label"></video>
-          <div class="intro-controls">
-            <button type="button" class="intro-btn" id="intro-toggle" aria-pressed="false" aria-label="Pause"></button>
-            <button type="button" class="intro-btn" id="intro-sound" aria-pressed="false" aria-label="Sound on"></button>
-          </div>
+        <figure class="mascot-hero" aria-hidden="true">
+          <img src="assets/switch/jump.webp" alt="" width="440" height="432" fetchpriority="high" decoding="async">
         </figure>
       </div>
     </div>
@@ -86,6 +81,17 @@
       <div class="stat"><span class="stat-num" id="stat-parts">–</span><span class="stat-label" id="stat-parts-label" data-i18n="stats.parts">parts in the catalog</span></div>
       <div class="stat"><span class="stat-num" id="stat-brands">–</span><span class="stat-label" id="stat-brands-label" data-i18n="stats.brands">brands, from goBILDA to LEGO</span></div>
       <div class="stat"><span class="stat-num" id="stat-fees">0&nbsp;₸</span><span class="stat-label" data-i18n="stats.fees">fees: teams deal directly</span></div>
+    </section>
+
+    <section class="band intro-band">
+      <!-- Shown only once the intro video loads. -->
+      <figure class="intro" id="intro" hidden>
+        <video class="intro-video" id="intro-video" poster="assets/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Almasu intro video" data-i18n-aria-label="intro.label"></video>
+        <div class="intro-controls">
+          <button type="button" class="intro-btn" id="intro-toggle" aria-pressed="false" aria-label="Pause"></button>
+          <button type="button" class="intro-btn" id="intro-sound" aria-pressed="false" aria-label="Sound on"></button>
+        </div>
+      </figure>
     </section>
 
     <section class="band partner-band" aria-labelledby="partner-title">
@@ -128,14 +134,17 @@
       <h2 id="how-title" data-i18n="how.title">How it works</h2>
       <ol class="steps">
         <li>
+          <img class="step-pose" src="assets/switch/laptop.webp" alt="" width="96" height="119" loading="lazy" decoding="async">
           <h3 data-i18n="how.step1.title">Post in the Telegram bot</h3>
           <p data-i18n="how.step1.landing">The bot asks what you have, what you want for it, and for a photo. No photo? Use the official catalog one. Your team name and city come from your team’s registration.</p>
         </li>
         <li>
+          <img class="step-pose" src="assets/switch/search.webp" alt="" width="96" height="114" loading="lazy" decoding="async">
           <h3 data-i18n="how.step2.title">Teams find it here</h3>
           <p data-i18n="how.step2.text">Every active listing shows on this site. Anyone can search by part, city or team, without an account.</p>
         </li>
         <li>
+          <img class="step-pose" src="assets/switch/wrench.webp" alt="" width="96" height="100" loading="lazy" decoding="async">
           <h3 data-i18n="how.step3.title">Agree in a private chat</h3>
           <p data-i18n="how.step3.text">Tap Message on a listing to open a Telegram chat with that team. You agree on the price and the hand-over between yourselves.</p>
         </li>
@@ -179,8 +188,8 @@
     <p><span data-i18n="footer.community1">A community project by FTC teams in Kazakhstan. Not affiliated with</span> <i>FIRST</i>®<span data-i18n="footer.community2">, LEGO®, goBILDA, REV Robotics or Studica.</span></p>
     <div class="quattuor">
       <div class="quattuor-inner">
-        <span class="quattuor-mark"><img src="assets/quattuor.svg" alt="" width="30" height="37"></span>
-        <p class="footer-credit" data-i18n="footer.credit">by FTC team Quattuor #24881</p>
+        <img class="quattuor-mark" src="assets/switch/wave.webp" alt="" width="64" height="79" loading="lazy" decoding="async">
+        <p class="footer-credit"><span data-i18n="footer.credit">by FTC team Quattuor #24881</span><span class="footer-mascot" data-i18n="footer.mascot">Switch is Quattuor’s mascot.</span></p>
       </div>
     </div>
   </footer>

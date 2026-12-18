@@ -6,8 +6,8 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://va.vercel-scripts.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.supabase.co https://cdn11.bigcommerce.com https://andymark.com https://www.pitsco.com https://limelightvision.io https://resource.logitech.com https://resource.logitechg.com https://gmedia.playstation.com https://assets.education.lego.com https://cdn.insales-shop.ru; connect-src 'self' https://*.supabase.co https://silkroad-bot.vercel.app https://va.vercel-scripts.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <title>Post a listing, Almasu</title>
   <meta name="description" content="Sign in with Google and post a spare robot part on Almasu: sell it, trade it, give it away or ask for one.">
-  <meta name="theme-color" content="#E7ECF6" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#020D2B" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#1A0B2E" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1A0B2E" media="(prefers-color-scheme: dark)">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="64x64">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/sell-page.js"></script>
 </head>
@@ -42,9 +42,13 @@
           <button type="button" class="lang-btn" data-lang="en" lang="en" title="English" aria-pressed="true">EN</button>
         </div>
       </nav>
-      <div class="hero">
-        <h1 data-i18n="sell.title">Post a listing</h1>
-        <p class="hero-sub" data-i18n="sell.sub">Sign in with Google, add how buyers reach you, then post. The listing shows on the site right away.</p>
+      <div class="hero-row has-mascot">
+        <div class="hero">
+          <h1 data-i18n="sell.title">Post a listing</h1>
+          <p class="hero-sub" data-i18n="sell.sub">Sign in with Google, add how buyers reach you, then post. The listing shows on the site right away.</p>
+        </div>
+
+        <img class="mascot-side" src="assets/switch/wave.webp" alt="" width="150" height="184" decoding="async">
       </div>
     </div>
   </header>
@@ -184,8 +188,8 @@
     <p><span data-i18n="footer.community1">A community project by FTC teams in Kazakhstan. Not affiliated with</span> <i>FIRST</i>®<span data-i18n="footer.community2">, LEGO®, goBILDA, REV Robotics or Studica.</span></p>
     <div class="quattuor">
       <div class="quattuor-inner">
-        <span class="quattuor-mark"><img src="assets/quattuor.svg" alt="" width="30" height="37"></span>
-        <p class="footer-credit" data-i18n="footer.credit">by FTC team Quattuor #24881</p>
+        <img class="quattuor-mark" src="assets/switch/wave.webp" alt="" width="64" height="79" loading="lazy" decoding="async">
+        <p class="footer-credit"><span data-i18n="footer.credit">by FTC team Quattuor #24881</span><span class="footer-mascot" data-i18n="footer.mascot">Switch is Quattuor’s mascot.</span></p>
       </div>
     </div>
   </footer>

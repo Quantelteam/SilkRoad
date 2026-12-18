@@ -85,10 +85,11 @@ async function handleAuthError(err) {
   return false;
 }
 
-/** @param {string} text */
-function say(text) {
+/** @param {string} text @param {boolean} [win] Switch cheers next to the message. */
+function say(text, win = false) {
   status.textContent = text;
   status.hidden = !text;
+  status.classList.toggle('is-win', win);
 }
 
 // ---- Rendering -------------------------------------------------------------
@@ -339,7 +340,7 @@ listingForm.addEventListener('submit', async (event) => {
     renderPhotos();
     updateTypeFields();
     renderMine();
-    say(t('sell.published'));
+    say(t('sell.published'), true);
     status.focus();
   } catch (err) {
     if (!(await handleAuthError(err))) showError(listingForm, errorText(err));

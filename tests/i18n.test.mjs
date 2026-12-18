@@ -81,7 +81,7 @@ test('ages and "or" read naturally in each language', () => {
 });
 
 test('every data-i18n key in the pages exists, and the English fallback in the HTML matches', () => {
-  for (const page of ['index', 'listings', 'catalog']) {
+  for (const page of ['index', 'listings', 'catalog', '404']) {
     const html = readFileSync(new URL(`../site/${page}.html`, import.meta.url), 'utf8');
     for (const [, key] of html.matchAll(/data-i18n(?:-placeholder|-aria-label|-title)?="([^"]+)"/g)) {
       assert.ok(key in DICT.en, `${page}.html: unknown key ${key}`);
@@ -92,7 +92,7 @@ test('every data-i18n key in the pages exists, and the English fallback in the H
       const expected = typeof entry === 'object' ? entry.other : entry;
       assert.equal(text.replace(/\s+/g, ' ').trim(), expected.trim(), `${page}.html: ${key}`);
     }
-    const pageKey = page === 'index' ? 'landing' : page;
+    const pageKey = page === 'index' ? 'landing' : page === '404' ? 'notfound' : page;
     assert.match(html, new RegExp(`data-page="${pageKey}"`));
     assert.ok(html.includes(`<title>${DICT.en[`meta.${pageKey}.title`]}</title>`), `${page}.html title`);
   }
