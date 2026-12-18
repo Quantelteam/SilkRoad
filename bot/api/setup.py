@@ -18,10 +18,9 @@ from urllib.parse import parse_qs, urlparse
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-import aiohttp  # noqa: E402
-
+from app import db  # noqa: E402
+from app.avatar import AVATAR_VERSION, SETTING, set_avatar  # noqa: E402
 from app.bootstrap import make_bot, set_profile  # noqa: E402
-from app.config import settings  # noqa: E402
 from app.i18n import BRAND  # noqa: E402
 
 SECRET = os.environ.get("WEBHOOK_SECRET", "")
@@ -30,19 +29,6 @@ SECRET = os.environ.get("WEBHOOK_SECRET", "")
 # and short description (profile and empty chat screen) are set in English,
 # Russian and Kazakh by app.bootstrap.set_profile, texts in app/i18n.py.
 BOT_NAME = BRAND
-AVATAR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets", "avatar.jpg")
-
-
-async def _set_avatar() -> dict:
-    """setMyProfilePhoto, sent as multipart: the photo is a new upload each time."""
-    form = aiohttp.FormData()
-    form.add_field("photo", json.dumps({"type": "static", "photo": "attach://avatar"}))
-    with open(AVATAR, "rb") as f:
-        form.add_field("avatar", f.read(), filename="avatar.jpg", content_type="image/jpeg")
-    url = f"https://api.telegram.org/bot{settings.bot_token}/setMyProfilePhoto"
-    async with aiohttp.ClientSession() as http, http.post(url, data=form) as resp:
-        body = await resp.json()
-    return {"ok": body.get("ok"), "description": body.get("description")}
 
 
 async def _setup(host: str, check_only: bool, avatar: bool = False) -> dict:
@@ -64,7 +50,9 @@ async def _setup(host: str, check_only: bool, avatar: bool = False) -> dict:
                "can_join_groups": me.can_join_groups,
                "reads_all_group_messages": me.can_read_all_group_messages}
         if avatar:
-            out["avatar"] = await _set_avatar()
+            out["avatar"] = await set_avatar()
+            if out["avatar"].get("ok"):
+                await db.set_setting(SETTING, AVATAR_VERSION)
         return out
     finally:
         await bot.session.close()

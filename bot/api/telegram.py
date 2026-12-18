@@ -15,6 +15,7 @@ from http.server import BaseHTTPRequestHandler
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+from app.avatar import ensure_avatar  # noqa: E402
 from app.bootstrap import make_bot, make_dispatcher  # noqa: E402
 from app.fsm_storage import SupabaseStorage  # noqa: E402
 
@@ -29,6 +30,7 @@ async def _process(update: dict) -> None:
     bot = make_bot()  # its HTTP session belongs to this event loop, so one per request
     try:
         await _dp.feed_raw_update(bot, update)
+        await ensure_avatar()  # once per process: a new assets/avatar.jpg goes live by itself
     finally:
         await bot.session.close()
 
