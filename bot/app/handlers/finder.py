@@ -18,7 +18,7 @@ from app import db, search
 from app.config import ALERTS_ENABLED
 from app.country import DEFAULT, listing_country, user_country
 from app.i18n import t
-from app.keyboards import contact_link
+from app.keyboards import FIND, contact_link
 from app.texts import listing_title, price_label, type_label
 
 router = Router()
@@ -90,6 +90,14 @@ async def answer(message: Message, bot: Bot, text: str, lang: str, *, quiet: boo
     await message.reply("\n".join(lines), reply_markup=InlineKeyboardMarkup(inline_keyboard=rows) if rows else None,
                         disable_web_page_preview=True)
     return True
+
+
+@router.message(F.text.in_(FIND))
+async def find_button(message: Message, state: FSMContext, lang: str) -> None:
+    """The menu button: ask what to look for. The next plain message is the search,
+    as any message outside a flow is in a private chat."""
+    await state.clear()
+    await message.answer(t("find_ask", lang))
 
 
 @router.message(Command("find"))

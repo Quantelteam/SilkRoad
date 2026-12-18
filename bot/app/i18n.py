@@ -40,6 +40,16 @@ _TEXTS: dict[str, dict[str, str]] = {
         "ru": "➕ Новое объявление",
         "kk": "➕ Жаңа хабарландыру",
     },
+    "btn_find": {
+        "en": "🔎 Find a part",
+        "ru": "🔎 Найти деталь",
+        "kk": "🔎 Бөлшек іздеу",
+    },
+    "find_ask": {
+        "en": "What are you looking for? Write the part's name or number, for example: motor 312, Control Hub, 5203-2402-0019.",
+        "ru": "Что ищете? Напишите название или номер детали, например: мотор 312, Control Hub, 5203-2402-0019.",
+        "kk": "Не іздейсіз? Бөлшектің атауын немесе нөмірін жазыңыз, мысалы: мотор 312, Control Hub, 5203-2402-0019.",
+    },
     "btn_my_listings": {
         "en": "📋 My listings",
         "ru": "📋 Мои объявления",

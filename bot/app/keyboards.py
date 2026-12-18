@@ -11,6 +11,7 @@ from app.texts import CONDITIONS, LISTING_TYPES, condition_label, type_label
 # the user's keyboard may still show the labels of the previous language.
 NEW_LISTING = all_translations("btn_new_listing")
 MY_LISTINGS = all_translations("btn_my_listings")
+FIND = all_translations("btn_find")
 WEBSITE = all_translations("btn_website")
 LANGUAGE = all_translations("btn_language")
 TEAM = all_translations("btn_team")
@@ -18,7 +19,7 @@ ALERTS = all_translations("btn_alerts")
 
 
 def main_menu(lang: str) -> ReplyKeyboardMarkup:
-    rows = [[KeyboardButton(text=t("btn_new_listing", lang))],
+    rows = [[KeyboardButton(text=t("btn_new_listing", lang)), KeyboardButton(text=t("btn_find", lang))],
             [KeyboardButton(text=t("btn_my_listings", lang)), KeyboardButton(text=t("btn_team", lang))]]
     if ALERTS_ENABLED:
         rows.append([KeyboardButton(text=t("btn_alerts", lang))])
