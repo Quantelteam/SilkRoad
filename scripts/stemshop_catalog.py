@@ -6,6 +6,8 @@ part number, brand, FIRST program, price, product page and photo. Free stock
 stays live from the CRM through the bot's api/stock.
 
 Run from the repository root:  python3 scripts/stemshop_catalog.py
+.github/workflows/stemshop-prices.yml runs it every Monday and commits the
+file when prices change; the website and the bot's search read it.
 """
 
 import json
@@ -103,6 +105,12 @@ def main() -> None:
         if key not in seen:
             seen.add(key)
             unique.append(i)
+    # A store outage or a broken page must not wipe the catalog: keep the old file
+    # if the new list is much shorter (the weekly GitHub Action then fails loudly).
+    if OUT.exists():
+        before = len(json.loads(OUT.read_text()).get("items") or [])
+        if len(unique) < before * 0.8:
+            raise SystemExit(f"only {len(unique)} items, had {before}: keeping the old file")
     OUT.write_text(json.dumps({"fetched": date.today().isoformat(), "image": IMAGE_PREFIX, "items": unique},
                               ensure_ascii=False, separators=(",", ":")))
     print(f"wrote {len(unique)} items to {OUT} ({OUT.stat().st_size // 1024} KB)")

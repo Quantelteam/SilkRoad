@@ -8,7 +8,6 @@ it found something, so ordinary chat stays quiet. Messages are not stored.
 
 import re
 from html import escape
-from urllib.parse import quote
 
 from aiogram import Bot, F, Router
 from aiogram.filters import Command, CommandObject
@@ -20,11 +19,10 @@ from app.config import ALERTS_ENABLED
 from app.country import DEFAULT, listing_country, user_country
 from app.i18n import t
 from app.keyboards import contact_link
-from app.texts import listing_title, part_label, price_label, type_label
+from app.texts import listing_title, price_label, type_label
 
 router = Router()
 
-SHOP_SEARCH = "https://www.stemshop.kz/search?q="
 MAX_QUERY = 80
 REQUEST_START = re.compile(
     r"^\s*(ищу|ищем|нужен|нужна|нужны|нужно|надо|куплю|у\s+кого\s+(есть|нибудь)|кто\s+(продаст|отдаст)|"
@@ -45,6 +43,19 @@ def _line(listing: dict, lang: str) -> str:
     who = f"{team['program']} #{team['number']}" if team else ""
     tail = " · ".join(x for x in (escape(where), who) if x)
     return f"• <b>{escape(listing_title(listing))}</b> — {what}" + (f" · {tail}" if tail else "")
+
+
+def _shop_name(product: dict) -> str:
+    """The product's name, with the brand in front unless the name already starts with it."""
+    name, brand = product["name"], product.get("brand") or ""
+    return name if not brand or name.lower().startswith(brand.lower()) else f"{brand} {name}"
+
+
+def _shop_line(product: dict, qty: int | None, lang: str) -> str:
+    bits = [price_label(product["price"], lang, "KZ")] if product.get("price") else []
+    if qty:
+        bits.append(t("find_qty", lang, n=qty))
+    return f"• {escape(_shop_name(product))}" + (f" — {' · '.join(bits)}" if bits else "")
 
 
 async def answer(message: Message, bot: Bot, text: str, lang: str, *, quiet: bool,
@@ -71,9 +82,8 @@ async def answer(message: Message, bot: Bot, text: str, lang: str, *, quiet: boo
     if shop:
         lines.append("")
         lines.append(t("find_shop", lang))
-        lines += [f"• {escape(part_label(p))} — {t('find_qty', lang, n=qty)}" for p, qty in shop]
-        rows += [[InlineKeyboardButton(text=f"🛒 {part_label(p)[:32]}", url=SHOP_SEARCH + quote(p["sku"]))]
-                 for p, _ in shop]
+        lines += [_shop_line(p, qty, lang) for p, qty in shop]
+        rows += [[InlineKeyboardButton(text=f"🛒 {_shop_name(p)[:32]}", url=p["url"])] for p, _ in shop]
     if state is not None and ALERTS_ENABLED and not listings:
         await state.update_data(find_query=query)
         rows.append([InlineKeyboardButton(text=t("btn_find_alert", lang), callback_data="fd:alert")])

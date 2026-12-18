@@ -1047,7 +1047,7 @@ _TEXTS: dict[str, dict[str, str]] = {
         "ru": "🔎 «{query}» пока никто не выставил.",
         "kk": "🔎 «{query}» әзірге ешкім шығармады.",
     },
-    "find_shop": {"en": "🛒 New at STEMShop:", "ru": "🛒 Новые в STEMShop:", "kk": "🛒 STEMShop-та жаңа:"},
+    "find_shop": {"en": "🛒 At STEMShop:", "ru": "🛒 В STEMShop:", "kk": "🛒 STEMShop-та:"},
     "find_qty": {"en": "{n} in stock", "ru": "{n} шт.", "kk": "{n} дана"},
     "btn_find_alert": {
         "en": "🔔 Tell me when it shows up",
