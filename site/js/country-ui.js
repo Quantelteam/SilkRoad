@@ -36,7 +36,7 @@ export function mountCountry() {
   const dialog = h('dialog', { class: 'country-picker', 'aria-labelledby': 'country-pick-title' },
     close,
     h('div', { class: 'country-inner' },
-      h('img', { class: 'country-mascot', src: 'assets/switch/wave.webp', alt: '', width: '120', height: '147' }),
+      h('img', { class: 'country-mascot', src: 'assets/switch/wave-128.webp', alt: '', width: '96', height: '118' }),
       h('div', { class: 'country-brand' },
         h('img', { src: 'assets/logo-mark.png', alt: '', width: '44', height: '44' }), 'ALMASU'),
       // Focus starts on the question, so neither country looks preselected.

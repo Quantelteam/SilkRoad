@@ -1573,6 +1573,7 @@ export function setLang(code) {
  */
 export function applyStatic(root = document) {
   document.documentElement.lang = lang;
+  document.documentElement.removeAttribute('data-i18n-pending'); // see js/lang-early.js
   const page = document.body?.dataset.page;
   if (page) {
     document.title = t(`meta.${page}.title`);

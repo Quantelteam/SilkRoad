@@ -1407,7 +1407,7 @@ a.band-link:hover { text-decoration: underline; }
 :root:lang(th) {
   --font-body: 'Exo 2', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-display: 'Exo 2', 'Noto Sans Thai', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Noto Sans Thai', ui-monospace, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Noto Sans Thai', monospace;
   --display-weight: 700;
 }
 :root:lang(th) .hero h1, :root:lang(th) h1, :root:lang(th) h2, :root:lang(th) h3 { letter-spacing: 0; line-height: 1.35; }
@@ -1680,7 +1680,7 @@ a.band-link:hover { text-decoration: underline; }
   /* The edge a keycap sits on. */
   --edge: #61228d;
   --edge-soft: #e2d0f2;
-  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
   --font-display: 'Exo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --display-weight: 800;
   --radius-s: 10px;
@@ -1894,12 +1894,21 @@ h3 { font-weight: 700; }
 .country-option { box-shadow: inset 0 0 0 1px var(--line), 0 6px 0 var(--edge-soft); }
 .country-option:hover { box-shadow: inset 0 0 0 2px var(--tile), 0 8px 0 var(--edge-soft); }
 
+/* js/lang-early.js: hidden until the page is in the visitor's language (at most 1.2 s). */
+html[data-i18n-pending] body { visibility: hidden; animation: i18n-reveal 0s 1.2s forwards; }
+@keyframes i18n-reveal { to { visibility: visible; } }
+
+/* Space kept for what loads later, so nothing jumps when it arrives. */
+.results-count { min-height: 44px; }
+.catalog .brand-nav { min-height: 44px; }
+main:has(.results-count[data-loading]) :is(#cards, .product-grid) { min-height: 70vh; }
+
 /* Pixel Switch: small reactions. Drawn at 2-3x their size, so they stay sharp. */
 .stat { position: relative; }
 .stat-px { position: absolute; top: 12px; right: 12px; width: 40px; height: auto; }
-.results-count[data-loading] { display: flex; align-items: center; gap: 12px; min-height: 64px; }
+.results-count[data-loading] { display: flex; align-items: center; gap: 10px; }
 .results-count[data-loading]::before {
-  content: ''; width: 44px; height: 60px; flex: none;
+  content: ''; width: 32px; height: 44px; flex: none;
   background: url('assets/switch/px/run.webp') center / contain no-repeat;
 }
 .error:not([hidden]) { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 16px; align-items: center; }
@@ -2298,11 +2307,46 @@ img.cofounders-logo { box-sizing: border-box; padding: 7px; }
   .mascot-hero img, .mascot-side { filter: none; }
   .sell { padding-top: 20px; }
 }
+/* Phones, continued: on the listings and the catalog the results matter more than
+   the introduction, so the title gets smaller and the sentence under it goes. */
+@media (max-width: 719.98px) {
+  body:is([data-page='listings'], [data-page='catalog']) .hero { padding-bottom: 20px; }
+  body:is([data-page='listings'], [data-page='catalog']) .hero h1 { font-size: 1.45rem; line-height: 1.15; max-width: none; }
+  body:is([data-page='listings'], [data-page='catalog']) .hero-sub { display: none; }
+  body:is([data-page='listings'], [data-page='catalog']) .search label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  body:is([data-page='listings'], [data-page='catalog']) .search { margin-top: 12px; }
+  .search input { min-height: 50px; }
+
+  /* Results toolbar: Filters and Sort share one row; "Sort" stays for screen readers. */
+  .results-head { gap: 8px; margin-bottom: 12px; }
+  .results-tools { flex-wrap: nowrap; width: 100%; }
+  .results-tools .sort { flex: 1 1 auto; min-width: 0; }
+  .results-tools .sort > span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .results-tools .sort select { width: 100%; min-width: 0; }
+
+  /* FTC / FLL switch: one line that scrolls sideways instead of wrapping. */
+  .program-switch { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .program-switch::-webkit-scrollbar { display: none; }
+  .program-btn { flex: none; padding: 0 14px; white-space: nowrap; }
+  .catalog-tools { gap: 0 16px; }
+
+  /* The listing dialog: the Message button stays in reach at the bottom. */
+  .detail { width: calc(100% - 16px); max-height: calc(100dvh - 16px); }
+  .detail-actions {
+    position: sticky; bottom: 0; z-index: 1;
+    margin: 16px -20px -24px; padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--surface); border-top: 1px solid var(--line);
+  }
+  .detail-actions .contact { flex: 1 1 100%; justify-content: center; min-height: 48px; }
+}
+
 @media (max-width: 359.98px) {
   .wordmark { font-size: 0; gap: 0; }
 }
 @media (pointer: coarse) {
   .country-btn { min-height: 44px; min-width: 44px; }
-  .lang-btn { min-height: 38px; }
+  .lang-btn { min-height: 44px; }
   .intro-btn { width: 44px; height: 44px; min-height: 44px; }
 }

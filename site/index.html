@@ -14,6 +14,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="apple-touch-icon" href="assets/icon-180.png">
   <meta name="apple-mobile-web-app-title" content="Almasu">
+  <script src="js/lang-early.js"></script>
   <script src="js/analytics.js"></script>
   <script defer src="/_vercel/insights/script.js"></script>
   <meta name="mobile-web-app-capable" content="yes">
@@ -21,7 +22,8 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Noto+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,400;0,500;0,600;0,700;0,800;1,800&family=Michroma&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600;700&display=optional">
   <link rel="stylesheet" href="styles.css">
   <script type="module" src="js/landing-page.js"></script>
   <script type="module" src="js/intro.js"></script>
@@ -77,16 +79,16 @@
 
   <main id="main">
     <section class="stats" aria-label="Almasu in numbers" data-i18n-aria-label="stats.label">
-      <div class="stat"><img class="stat-px" src="assets/switch/px/laptop.webp" alt="" width="40" height="53" decoding="async"><span class="stat-num" id="stat-listings">–</span><span class="stat-label" id="stat-listings-label" data-i18n="stats.listings">listings live now</span></div>
-      <div class="stat"><img class="stat-px" src="assets/switch/px/wrench.webp" alt="" width="40" height="49" decoding="async"><span class="stat-num" id="stat-parts">–</span><span class="stat-label" id="stat-parts-label" data-i18n="stats.parts">parts in the catalog</span></div>
-      <div class="stat"><img class="stat-px" src="assets/switch/px/trophy.webp" alt="" width="40" height="43" decoding="async"><span class="stat-num" id="stat-brands">–</span><span class="stat-label" id="stat-brands-label" data-i18n="stats.brands">brands, from goBILDA to LEGO</span></div>
-      <div class="stat"><img class="stat-px" src="assets/switch/px/heart.webp" alt="" width="40" height="48" decoding="async"><span class="stat-num" id="stat-fees">0&nbsp;₸</span><span class="stat-label" data-i18n="stats.fees">fees: teams deal directly</span></div>
+      <div class="stat"><img class="stat-px" src="assets/switch/px/laptop-80.webp" alt="" width="40" height="53" decoding="async"><span class="stat-num" id="stat-listings">–</span><span class="stat-label" id="stat-listings-label" data-i18n="stats.listings">listings live now</span></div>
+      <div class="stat"><img class="stat-px" src="assets/switch/px/wrench-80.webp" alt="" width="40" height="49" decoding="async"><span class="stat-num" id="stat-parts">–</span><span class="stat-label" id="stat-parts-label" data-i18n="stats.parts">parts in the catalog</span></div>
+      <div class="stat"><img class="stat-px" src="assets/switch/px/trophy-80.webp" alt="" width="40" height="43" decoding="async"><span class="stat-num" id="stat-brands">–</span><span class="stat-label" id="stat-brands-label" data-i18n="stats.brands">brands, from goBILDA to LEGO</span></div>
+      <div class="stat"><img class="stat-px" src="assets/switch/px/heart-80.webp" alt="" width="40" height="48" decoding="async"><span class="stat-num" id="stat-fees">0&nbsp;₸</span><span class="stat-label" data-i18n="stats.fees">fees: teams deal directly</span></div>
     </section>
 
     <section class="band intro-band">
       <!-- Shown only once the intro video loads. -->
       <figure class="intro" id="intro" hidden>
-        <video class="intro-video" id="intro-video" poster="assets/intro-poster.jpg" muted loop playsinline preload="metadata" aria-label="Almasu intro video" data-i18n-aria-label="intro.label"></video>
+        <video class="intro-video" id="intro-video" muted loop playsinline preload="metadata" aria-label="Almasu intro video" data-i18n-aria-label="intro.label"></video>
         <div class="intro-controls">
           <button type="button" class="intro-btn" id="intro-toggle" aria-pressed="false" aria-label="Pause"></button>
           <button type="button" class="intro-btn" id="intro-sound" aria-pressed="false" aria-label="Sound on"></button>
@@ -134,17 +136,17 @@
       <h2 id="how-title" data-i18n="how.title">How it works</h2>
       <ol class="steps">
         <li>
-          <img class="step-pose" src="assets/switch/laptop.webp" alt="" width="96" height="119" loading="lazy" decoding="async">
+          <img class="step-pose" src="assets/switch/laptop-192.webp" alt="" width="96" height="119" loading="lazy" decoding="async">
           <h3 data-i18n="how.step1.title">Post in the Telegram bot</h3>
           <p data-i18n="how.step1.landing">The bot asks what you have, what you want for it, and for a photo. No photo? Use the official catalog one. Your team name and city come from your team’s registration.</p>
         </li>
         <li>
-          <img class="step-pose" src="assets/switch/search.webp" alt="" width="96" height="114" loading="lazy" decoding="async">
+          <img class="step-pose" src="assets/switch/search-192.webp" alt="" width="96" height="114" loading="lazy" decoding="async">
           <h3 data-i18n="how.step2.title">Teams find it here</h3>
           <p data-i18n="how.step2.text">Every active listing shows on this site. Anyone can search by part, city or team, without an account.</p>
         </li>
         <li>
-          <img class="step-pose" src="assets/switch/wrench.webp" alt="" width="96" height="100" loading="lazy" decoding="async">
+          <img class="step-pose" src="assets/switch/wrench-192.webp" alt="" width="96" height="100" loading="lazy" decoding="async">
           <h3 data-i18n="how.step3.title">Agree in a private chat</h3>
           <p data-i18n="how.step3.text">Tap Message on a listing to open a Telegram chat with that team. You agree on the price and the hand-over between yourselves.</p>
         </li>
@@ -188,14 +190,14 @@
     <p><span data-i18n="footer.community1">A community project by FTC teams in Kazakhstan. Not affiliated with</span> <i>FIRST</i>®<span data-i18n="footer.community2">, LEGO®, goBILDA, REV Robotics or Studica.</span></p>
     <div class="quattuor">
       <div class="quattuor-inner">
-        <img class="quattuor-mark" src="assets/switch/wave.webp" alt="" width="64" height="79" loading="lazy" decoding="async">
+        <img class="quattuor-mark" src="assets/switch/wave-128.webp" alt="" width="64" height="79" loading="lazy" decoding="async">
         <p class="footer-credit"><span data-i18n="footer.credit">by FTC team Quattuor #24881</span><span class="footer-mascot" data-i18n="footer.mascot">Switch is Quattuor’s mascot.</span></p>
       </div>
     </div>
   </footer>
 
   <dialog class="intro-dialog" id="intro-dialog" aria-label="Almasu intro video" data-i18n-aria-label="intro.label">
-    <video class="intro-video" id="intro-dialog-video" poster="assets/intro-poster.jpg" controls playsinline preload="none"></video>
+    <video class="intro-video" id="intro-dialog-video" controls playsinline preload="none"></video>
     <button type="button" class="detail-close" id="intro-close" aria-label="Close" data-i18n-aria-label="common.close">
       <span data-icon="close"></span>
     </button>

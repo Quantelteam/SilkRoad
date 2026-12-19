@@ -28,8 +28,6 @@ video.addEventListener('loadeddata', () => {
 }, { once: true });
 // A missing file hides the intro again.
 video.addEventListener('error', () => { figure.hidden = true; openBtn.hidden = true; }, { once: true });
-video.poster = POSTER;
-dialogVideo.poster = POSTER;
 
 /** Plays only while the video is on screen. */
 function watchVisibility() {
@@ -102,17 +100,26 @@ byId('intro-close').addEventListener('click', () => dialog.close());
 dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
 dialog.addEventListener('close', () => dialogVideo.pause());
 
-// The poster shows at once; the 1.6 MB clip only loads when the visitor scrolls near it.
+// Nothing loads until the video comes near the screen: then the poster, and the
+// 1.6 MB clip too, unless the phone is on a slow or data-saving connection, where
+// the clip waits for the Play button.
+const connection = /** @type {any} */ (navigator).connection;
+const slow = saveData || /(^|-)2g$|^3g$/.test(connection?.effectiveType ?? '');
 figure.hidden = false;
 openBtn.hidden = false;
 sync();
+function comeNear() {
+  video.poster = POSTER;
+  dialogVideo.poster = POSTER;
+  if (!slow) video.src = SRC;
+}
 if ('IntersectionObserver' in window) {
   const near = new IntersectionObserver(([entry]) => {
     if (!entry.isIntersecting) return;
     near.disconnect();
-    video.src = SRC;
-  }, { rootMargin: '300px 0px' });
+    comeNear();
+  }, { rootMargin: '150px 0px' });
   near.observe(figure);
 } else {
-  video.src = SRC;
+  comeNear();
 }
